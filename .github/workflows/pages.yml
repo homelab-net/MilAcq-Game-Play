@@ -1,0 +1,46 @@
+name: Public player page
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+env:
+  RELEASE_TAG: preview-20261214-c04
+  ARCHIVE_SHA256: 86ba99d873f78383af3340fcea49f195c7759eef7480b2aea72455537eab5bf6
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Fetch the reviewed player artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern public-pages.zip --dir payload
+      - name: Verify archive and extract only game assets
+        run: |
+          python3 - <<'PY'
+          import os, hashlib, zipfile, re, stat
+          from pathlib import Path
+          archive = Path('payload/public-pages.zip')
+          assert hashlib.sha256(archive.read_bytes()).hexdigest() == os.environ['ARCHIVE_SHA256'], 'Archive hash mismatch'
+          with zipfile.ZipFile(archive) as z:
+              names = z.namelist()
+              assert len(names) == len(set(names)) == 372, 'Unexpected artifact count'
+              assert 'index.html' in names
+              for info in z.infolist():
+                  assert info.filename == 'index.html' or re.fullmatch(r'audio/[A-Za-z0-9_-]+\.opus', info.filename), 'Unexpected artifact path'
+                  assert not stat.S_ISLNK(info.external_attr >> 16), 'Symlink is forbidden'
+              z.extractall('site')
+          PY
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - name: Publish the public player page
+        id: deployment
+        uses: actions/deploy-pages@v4
