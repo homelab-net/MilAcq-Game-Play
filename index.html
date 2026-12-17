@@ -4648,6 +4648,140 @@ root.MilAcqMission=Object.freeze(content);if(typeof module!=="undefined")module.
 })(globalThis);
 
 </script>
+  <style>
+.program-dash{min-width:0;flex:1;color:#ebf4f5;background:#112334;border:1px solid #4c697d;border-radius:6px;font:14px/1.35 system-ui;overflow:hidden}
+.program-dash[hidden],.program-dash [hidden]{display:none!important}
+.dash-top{display:flex;align-items:center;padding:5px 9px;gap:10px;flex-wrap:wrap}
+.dash-top span{margin-right:auto;color:#b7d2e3;font-size:13px}
+.program-dash .dash-top button{background:none;color:#b6ebdc;border:0;font:600 13px system-ui;padding:4px}
+.program-dash .dash-top button:hover{text-decoration:underline}
+.program-dash .dash-top button:focus-visible{outline:2px solid #ffda92}
+.dash-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.dash-cards>div{background:#192f43;padding:7px 10px;overflow-wrap:anywhere}
+.dash-cards small,.dash-cards span{display:block;color:#d0dee8;font-size:12px}
+.dash-cards small{font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.dash-cards b{display:block;color:#a8e1ce;font-size:clamp(15px,1.2vw,19px)}
+.dash-cards .warn b{color:#ffd290}
+#dash-work{margin:6px 14px}
+#dash-board{margin:8px 0}
+#dash-work.dash-workbench:has(.dash-cards:not([hidden]))+#activity-body .c2-meters{display:none}
+@media(max-width:1050px){.dash-cards>div{padding:6px}.dash-top{gap:4px}}
+@media(max-width:850px){.dash-cards{grid-template-columns:repeat(2,minmax(0,1fr))}#dash-office{width:100%}}
+
+</style>
+  <script>
+"use strict";
+// Read-only projections. Monetary inputs are in thousands, time in weeks.
+function programSummary(){
+  if(scenario==="planning"){
+    if(reportingForDuty() || activeSlot!=="campaign")return null;
+    const s=planning.study,stage=s.stage,estimate=s.funding;
+    const task=stage==="strategy"?"Routing":stage==="funding"?"Funding profile":planning.requirementsStarted?"Requirement":"Crew priority";
+    const recorded=studyReviewIsRouted();
+    return {title:"Planning",cards:[
+      ["Current decision",task,recorded?"Routing endorsed":"Study assignment"],
+      ["Development funds","Pending",estimate?"Proposal recorded":"No release"],
+      ["Evidence",planning.requirement?.label||priorities[planning.decision?.priority]?.label||"Exercise records",planning.requirement?"Draft for review":planning.decision?"Priority recorded":"Inspect observations"],
+      ["Review",stage==="strategy"?"SPD":stage==="funding"?"Finance":planning.requirementsStarted?"Operator & Test":"Senior PM",
+        recorded?"Review the decision":stage==="strategy"?"Reviews routing":stage==="funding"?"Check the estimate":planning.requirementsStarted?"Agree on proof":"Endorses the priority"]
+    ]};
+  }
+  if(scenario!=="prototype"||isRioPractice())return null;
+  const a=activePrototypeAttempt(),w=a.work,outcome=w.outcome,current=a.route==="current";
+  const ledger=prototypeLedger(a),released=a.funding.release,model=prototypeExecutionModelFor(a);
+  const money=studyMoney,weeks=prototypeWeeks;
+  const balance=["Actual balance",money(ledger.balance),released?(current?"Existing support only":"Unobligated"):current?"Limits pending":"Release pending"];
+  const title="Attempt "+prototypeRun.attempts.length;
+  if(outcome){
+    const slot=outcome.window;
+    return {title:title+" · Recorded",cards:[balance,
+      ["Obligated",money(ledger.obligated),money(ledger.spent)+" spent"],
+      ["Remaining margin",current?"Duty shift":weeks(prototypeScheduleMargin(a)),current?"Existing support":"After decision delays"],
+      ["Execution",current?"Shift check":slot?"Week "+slot.week:"No separate slot",
+        slot?slot.duration:a.brief.disposition?"See decision log":"Result recorded"]
+    ]};
+  }
+  if(current)return {title:title+" · Current service",cards:[balance,
+    ["Funding",released?"Limits recorded":"Pending","No new allocation"],
+    ["Schedule","Duty shift","No separate window"],
+    ["Service check",w.action==="roster"?"Roster":w.action==="handoff"?"Handoff":"To select","Not committed"]
+  ]};
+  if(a.step!=="work" || !w.action){
+    const pending=a.funding.review?.scopeDecision?.status==="pending";
+    const assumed=a.map.exchanges?.filter(x=>x.status==="assumed").length||0;
+    return {title,cards:[balance,["Release",released?money(ledger.released):"Pending",released?"Eligible funds":pending?"Scope decision due":a.step==="funding"?"Proposal due":"Finance decision due"],
+      ["Time available",weeks(model.baseMarginWeeks-prototypePreWorkSlip(a)),"Before proposed work"],
+      a.step==="work"?["Next action","Stage work","Choose primary work"]:["Evidence",assumed?assumed+" assumed":"Open",a.step==="triage"?"Review risk evidence":"No work committed",!!assumed]
+    ]};
+  }
+  const plan=prototypeWorkPlan(a,model),slot=prototypeWindow(a,model);
+  const after=ledger.balance-plan.cost,expired=!!rehearsalSlotIssue(plan);
+  return {title:title+" · Draft",cards:[balance,
+    [after<0?"Over budget":"After commitment",after<0?money(-after)+" over":money(after),money(plan.cost)+" proposed",after<0],
+    ["Projected margin",weeks(plan.margin),weeks(plan.weeks)+" of work",plan.margin<0],
+    [slot?"Week "+slot.week+" slot":"Access",!slot?"No separate slot":expired?"Unavailable":w.window?"Confirmed":"Offered",
+      !slot?"No rehearsal":expired?"Revise the plan":w.window?slot.duration:"Confirmation due",!!slot&&(expired||!w.window)]
+  ]};
+}
+
+function mountProgramDashboard(){
+  const hosts=["office","work","board"].map(id=>{
+    const root=document.createElement("section");
+    root.id="dash-"+id;
+    root.className="program-dash";
+    root.setAttribute("aria-label","Program dashboard");
+    root.hidden=true;
+    root.innerHTML='<div class="dash-top"><button type="button" aria-controls="'+root.id+'-cards"></button><span></span></div><div class="dash-cards" id="'+root.id+'-cards"></div>';
+    const toggle=root.querySelector("button"),grid=root.lastElementChild;
+    const visibility=expanded=>{
+      if(grid.hidden!==!expanded)grid.hidden=!expanded;
+      toggle.setAttribute("aria-expanded",String(expanded));
+      const text=expanded?"− Program dashboard":"+ Program dashboard";
+      if(toggle.textContent!==text)toggle.textContent=text;
+    };
+    if(id==="office") {
+      office.querySelector(".masthead").append(root);
+      for(const [label,action] of [["Program board",()=>openBoard("overview",document.activeElement)],["Current task",()=>objectiveAction.click()]]){
+        const b=document.createElement("button");b.type="button";b.textContent=label;
+        b.addEventListener("click",action);root.firstElementChild.append(b);
+      }
+    }else if(id==="board")document.getElementById("board-kpis").before(root);
+    else activityBody.before(root);
+    let choice=null,last="";
+    toggle.addEventListener("click",()=>{choice=grid.hidden;visibility(choice);});
+    const cells=Array.from({length:4},()=>{
+      const cell=document.createElement("div");cell.innerHTML="<small></small><b></b><span></span>";
+      grid.append(cell);return cell;
+    });
+    return summary=>{
+      const hidden=!summary;
+      if(root.hidden!==hidden)root.hidden=hidden;
+      if(hidden){last="";return;}
+      const workbench=id==="work"&&activePrototypeAttempt().step==="work";
+      root.classList.toggle("dash-workbench",workbench);
+      const key=JSON.stringify(summary);
+      if(key===last)return;
+      if(!last || choice===null)visibility(choice??(id==="office" || workbench));
+      root.querySelector(".dash-top span").textContent=summary.title;
+      summary.cards.forEach(([label,value,note,warning],i)=>{
+        const cell=cells[i],changed=cell.children[1].textContent!==value;
+        cell.classList.toggle("warn",!!warning);
+        [label,value,note].forEach((v,j)=>{if(cell.children[j].textContent!==v)cell.children[j].textContent=v;});
+        if(changed&&last&&cell.animate&&!document.documentElement.hasAttribute("data-reduce-motion")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)
+          cell.animate([{backgroundColor:"#376250"},{backgroundColor:"#192f43"}],{duration:350});
+      });
+      last=key;
+    };
+  });
+  return ()=>{
+    const summary=programSummary();
+    hosts[0](summary);
+    hosts[1](activityDialog.open&&scenario==="prototype"?summary:null);
+    hosts[2](board.open?summary:null);
+  };
+}
+
+</script>
   <script>
 (function(root){
   'use strict';
@@ -4668,10 +4802,11 @@ root.MilAcqMission=Object.freeze(content);if(typeof module!=="undefined")module.
   });
   const text=(node,value)=>{if(node.textContent!==String(value??''))node.textContent=String(value??'');};
   function descriptor(input){return Object.freeze({version:rules.version,...input});}
-  function mount({document,getTask,openTask,voice,openOptions}){
+  function mount({document,getTask,renderDashboard,openTask,voice,openOptions}){
     const headers=new WeakMap();
     const render=()=>{
       const task=getTask();if(!task)return;
+      renderDashboard?.();
       text(document.getElementById('objective'),task.objective);
       text(document.getElementById('objective-note'),task.status);
       const next=document.getElementById('objective-action');
@@ -4715,7 +4850,7 @@ root.MilAcqMission=Object.freeze(content);if(typeof module!=="undefined")module.
     };
     let queued=false;
     const observer=new MutationObserver(records=>{
-      if(records.every(r=>r.target.closest?.('.interaction-task,.voice-dock')))return;
+      if(records.every(r=>r.target.closest?.('.interaction-task,.voice-dock,.program-dash')))return;
       if(!queued){queued=true;queueMicrotask(()=>{queued=false;render();});}
     });
     observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['open','hidden']});
@@ -10131,12 +10266,12 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       if (area !== ambientArea) {
         ambientArea = area;
         ambientLine = null;
-        hallQuip.hidden = true;
+        if (!hallQuip.hidden) hallQuip.hidden = true;
         ambientCooldown = Math.max(ambientCooldown, 1.5);
       }
       if (!bank || office.hidden || (isStakeholderOpen() || isReturnReviewOpen() || resumeCodes?.loadDialog.open || optionsDialog.open || modulesDialog.open) || activeMeeting || dialog.open || board.open || meetingPlanner.open || completionDialog.open || activityDialog.open) {
         ambientLine = null;
-        hallQuip.hidden = true;
+        if (!hallQuip.hidden) hallQuip.hidden = true;
         return;
       }
       ambientCooldown = Math.max(0, ambientCooldown - elapsed);
@@ -10144,7 +10279,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         ambientLine.remaining -= elapsed;
         if (ambientLine.remaining > 0 && Math.hypot(ambientLine.actor.x - player.x, ambientLine.actor.y - player.y) < bank.range + 35) return;
         ambientLine = null;
-        hallQuip.hidden = true;
+        if (!hallQuip.hidden) hallQuip.hidden = true;
       }
       if (ambientCooldown > 0) return;
       let passer;
@@ -12697,10 +12832,15 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       return weeks + (Math.abs(weeks) === 1 ? " week" : " weeks");
     }
 
+    function rehearsalSlotIssue(plan) {
+      return plan.resourceProblems.find(problem => problem.code === "slot");
+    }
+
     function renderLegacyPrototypeWork(attempt) {
       const { work, route, scope } = attempt;
       const plan = prototypeWorkPlan(attempt);
       const slot = prototypeWindow(attempt);
+      const unavailable = rehearsalSlotIssue(plan);
       const methods = route === "current" ? ["handoff", "roster"] : ["focus", "redesign", "carry"];
       const choices = methods.map(key => {
         const [label, cost, weeks, detail] = prototypeActions[key];
@@ -12712,7 +12852,9 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const rehearsal = route === "current" ? "" :
         '<div class="c2-fields">' + activitySelect("Add a rehearsal", "work.rehearsal", Object.fromEntries(
           Object.entries(prototypeRehearsals).map(([key, [text, cost]]) => [key, text + " · " + studyMoney(cost)])), work.rehearsal) +
-        '</div>' + (slot ? '<p>' + escapePrototype(rehearsalScope + " " +
+        '</div>' + (unavailable ? '<p class="ov-error">'+escapePrototype(unavailable.text)+'</p>'
+          : !work.action && work.rehearsal!=="none" ? '<p>Choose primary work to see when this rehearsal could fit.</p>'
+          : slot ? '<p>' + escapePrototype(rehearsalScope + " " +
           (work.window ? "Confirmed" : "Offered") + " for week " + slot.week + " · " + slot.duration +
           (slot.concurrent ? ". The crew uses a separate shift alongside the focused test." : ". The baseline already reserves this window. It stays off the critical path.")) +
           '</p>' + activityCheck(scope === "study" ? "Confirm the lab scheduler’s offered window" : "Confirm the network owner’s offered window",
@@ -12726,14 +12868,13 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         studyMoney(prototypeLedger(attempt).released - plan.cost) + '</strong><span>Available after commitment</span></div><div><strong>' +
         prototypeWeeks(plan.margin) + '</strong><span>Schedule margin</span></div></div>' +
         (route !== "current" ? '<ol class="c2-weeks" aria-label="Work timeline">' +
-          [1, 2, 3, 4, ...(work.schedule && work.action === "redesign" ? [5] : [])].map(week =>
+          Array.from({length:plan.limit+prototypePreWorkSlip(attempt)},(_,i)=>i+1).map(week =>
             '<li class="' + (week <= plan.weeks ? 'c2-busy' : '') + '">Week ' + week + ' · ' +
-            (week <= plan.weeks ? "Primary work" : week > 4 + Number(work.schedule && work.action === "redesign") - prototypePreWorkSlip(attempt)
-              ? "Lost to recorded PAE decisions" : slot?.week === week ? "Baseline slot" : "Margin") +
-            (slot?.week === week ? '<br>' + (work.window ? "Confirmed" : "Tentative") + ' rehearsal · ' + slot.duration : "") +
+            (week > plan.limit ? "Lost to recorded PAE decisions" : week <= plan.weeks ? "Primary work" : slot?.week === week ? "Baseline slot" : "Margin") +
+            (slot?.week === week ? '<br>' + (unavailable ? "Unavailable" : work.window ? "Confirmed" : "Tentative") + ' rehearsal · ' + slot.duration : "") +
             '</li>').join("") + '</ol>' : "") +
-        (work.rehearsal === "short" ? activityLine("Test Lead", "The shorter session can check the handoff. I would still bring the full crew back for any recovery behavior it leaves open.") : "") +
-        (work.rehearsal === "full" ? activityLine("Ground-Network Owner", scope === "study"
+        (!unavailable && slot && work.rehearsal === "short" ? activityLine("Test Lead", "The shorter session can check the handoff. I would still bring the full crew back for any recovery behavior it leaves open.") : "") +
+        (!unavailable && slot && work.rehearsal === "full" ? activityLine("Ground-Network Owner", scope === "study"
           ? "The lab can stage an interruption and give the crew a chance to respond. The live network stays on its normal shift plan."
           : "The full rehearsal gives the receiving crew time to try a recovery. We can use the agreed network configuration during the confirmed window.") : "") +
         '<div class="c2-fields">' + activitySelect("Who owns the work or control?", "work.owner", activityRoles(), work.owner) +
@@ -13366,6 +13507,10 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         event.target.value = attempt.funding.method;
         return;
       }
+      if(field==="work.window" && value && (!prototypeWindow(attempt) || rehearsalSlotIssue(prototypeWorkPlan(attempt)))) {
+        renderPrototypeActivity("work.rehearsal");
+        return;
+      }
       target[keys.at(-1)] = value;
       if (field === "funding.method") attempt.funding.rephased = "";
       if (field === "work.rehearsal") {
@@ -13793,7 +13938,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const next=nextBriefAction();
       return MilAcqInteraction.descriptor({...common,title:"Ground-test practice",objective:"Decide whether to take the ground-test slot",status:next.message,nextIntent:"Open the ground-test board",substep:boardState.hold?"hold":progress.briefed?"recorded":"readiness",decisionId:"ground-brief",actionType:"Recommend / Coordinate",authority:"Network owner confirms access; Senior PM records go or hold",blockedReason:remainingEvidence().length?next.message:""});
     }
-    const refreshInteractionChrome=MilAcqInteraction.mount({document,getTask:currentInteractionTask,voice:dialogueVoice,
+    const refreshInteractionChrome=MilAcqInteraction.mount({document,renderDashboard:mountProgramDashboard(),getTask:currentInteractionTask,voice:dialogueVoice,
       openTask(){closeGameViews();objectiveAction.click();},
       openOptions(){optionsDialog.showModal();document.getElementById("voice-enabled").focus();}
     });
