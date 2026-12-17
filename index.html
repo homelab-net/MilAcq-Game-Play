@@ -4265,6 +4265,137 @@ function replacedCarryDraftsView(a){return (a.carryForward?.archives??[]).map((v
 @media(max-height:760px){.interaction-task{padding:7px 12px;gap:10px;}.interaction-task strong{font-size:14px;}.interaction-task p{font-size:12px;}.voice-dock{padding:6px 10px;}.voice-dock .voice-controls button{font-size:11px;padding:5px 7px;}.voice-dock .voice-passages{max-height:160px;}}
 
 </style>
+  <style>
+#school{width:min(1040px,95vw);max-height:94vh;background:var(--panel);color:var(--text);border:1px solid #6d8aa1;border-radius:16px;padding:0;font:18px/1.45 "Segoe UI",sans-serif}
+#school::backdrop{background:#071421eb}
+#school header,#school footer,#school nav,#school .plans,#school .shifts{display:flex;align-items:center;gap:14px}
+#school header{background:#101c26;color:var(--mint);padding:14px 30px;font-weight:700;justify-content:space-between;font-size:15px;letter-spacing:1.5px}
+#school section{padding:22px 30px}
+#school h2{margin:0;font-size:30px;outline:none}
+#school p{color:#dcecef;margin:14px 0}
+#school nav,#school .plans{align-items:stretch;margin:18px 0}
+#school button{color:var(--amber);background:transparent;padding:8px 12px;border:1px solid #627986;border-radius:6px;font-weight:600}
+#school button:hover{border-color:white;text-decoration:underline}
+#school button:focus-visible{outline:3px solid white;outline-offset:3px}
+#school nav button{flex:1;text-align:left;background:#263f50;border:0;border-top:4px solid #84a2b3;color:white}
+#school button.primary,#school button.current{background:var(--mint);color:#102721;border-color:var(--mint)}
+#school small{display:block;color:var(--mint);font:bold 14px/1.6 system-ui;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
+#school nav small{color:inherit;margin:0}
+#school article,#school .shifts b{flex:1;background:#101e28;border:1px solid #48616b;border-radius:10px;padding:17px 20px}
+#school .shifts{color:var(--mint);margin:14px 0}
+#school .late,#school [role=status]{color:var(--amber)}
+#school footer span{margin-right:auto;color:#ccd9df;font-size:16px}
+#school .orders{text-align:center;background:linear-gradient(145deg,#25445c,#0e1d2a);border:1px solid #64879c;border-radius:10px;padding:16px;margin-top:16px}
+#school .orders canvas{margin-inline:auto;width:144px;height:132px;image-rendering:pixelated}
+#school h3{color:var(--amber);font:34px Georgia;margin:8px}
+
+</style>
+  <script>
+"use strict";
+// IN01: exercise data never enters the campaign or its assessment.
+window.MilAcqSchool = (() => {
+  const exercise = {
+    version: "IN01/field-laundry-v1", trialSlots: 1,
+    plans: {
+      pickup: {
+        name: "Earlier delivery", action: "Test earlier delivery",
+        preview: "Keep the base laundry. Send the truck earlier. It also has to deliver supplies.",
+        onTime: [true,true,false],
+        observation: "A supply run delayed the last delivery.",
+        support: "Ask transport to protect the return trip. Test it again on a supply day."
+      },
+      trailer: {
+        name: "Mobile trailer", action: "Test the trailer",
+        preview: "Borrow a laundry trailer. Washing at camp avoids the drive but takes staff and water.",
+        onTime: [true,true,true],
+        observation: "The crew borrowed a water truck for the last wash.",
+        support: "Ask camp staff if they can supply water every shift and what it would cost."
+      }
+    }
+  };
+  const labels = ["Find the need","Compare plans","Run a trial","Field & support"];
+  const modal = document.createElement("dialog");
+  modal.id = "school";
+  modal.setAttribute("aria-labelledby","school-title");
+  document.body.append(modal);
+  const button = (action,label,kind="") =>
+    `<button type="button" class="${kind}" id="ots-${action}" data-school="${action}">${label}</button>`;
+  const next = (action,label) => button(action,label,"primary");
+  let trial, finish, paintGraduate;
+  function display(step) {
+    const plan = exercise.plans[trial];
+    const nav = labels.map((label,i) =>
+      button(i,`<small>0${i+1}</small>${label}`,i===step?"current":"")).join("");
+    let title, body, actions;
+    switch(step) {
+      case 0:
+        title = "Can the next shift start in clean uniforms?";
+        body = `<p>The squadron wants a mobile laundry trailer for field exercises. As the student program manager, find out why.</p>
+          <article><small>FIELD REPORT &nbsp; / &nbsp; EXERCISE CAMP</small>The base laundry finished washing the uniforms. The return truck reached camp after the next shift started.</article>
+          <p>Acquisition is how a team gets people what they need and keeps it working. You’ll compare options, test one and plan for support.</p>`;
+        actions = next("compare","Compare plans →"); break;
+      case 1:
+        title = "Which plan gets uniforms back before shift change?";
+        body = `<p>Count the shifts that get clean uniforms on time. The team can run one trial. No purchase is authorized.</p>
+          <div class="plans">${Object.entries(exercise.plans).map(([id,item]) =>
+            `<article><small>${item.name}</small><p>${item.preview}</p>${plan?"":next(id,item.action)}</article>`).join("")}</div>`;
+        actions = plan ? button("reset","Reset trial")+next("results","Review my trial") : button("back","Read field report"); break;
+      case 2:
+        title = "What did the trial prove?";
+        body = `<article><small>${plan.name} · ${plan.onTime.filter(Boolean).length} of ${plan.onTime.length} shifts on time</small>${plan.observation}</article>
+          <div class="shifts">${plan.onTime.map((ok,i)=>`<b class="${ok?'':'late'}">Shift ${i+1} · ${ok?'✓ On time':'× Late'}</b>`).join("")}</div>
+          <article><small>BEFORE THE NEXT EXERCISE</small>${plan.support}</article>`;
+        actions = button("reset","Reset and compare")+next("support","Plan for field use →"); break;
+      case 3:
+        title = "Who keeps the next shift covered?";
+        body = `<p>Wider use takes funding, approval and a plan to keep the service running.</p>
+          <div class="plans"><article><small>Base delivery</small>Transport needs a driver and a protected delivery window.</article>
+          <article><small>Mobile trailer</small>Camp staff need water, trained operators and a repair plan.</article></div>
+          <p>Your trial tested <strong>${plan.name.toLowerCase()}</strong>. ${plan.support}</p>`;
+        actions = next("graduate","Graduate from Officer Training School →"); break;
+      case 4:
+        title = "Congratulations, Second Lieutenant!";
+        body = `<div class="orders"><canvas width="48" height="44" aria-label="Your officer receives a gold bar"></canvas><small>OFFICER TRAINING SCHOOL &nbsp; / &nbsp; GRADUATION</small>
+          <h3>First assignment</h3>Space Systems Program Office<p>Report to the System Program Director (SPD) in the Briefing Room.</p></div>`;
+        actions = button("reset","Replay exercise")+next("report","Report for duty →"); break;
+    }
+    modal.innerHTML = `<header>OFFICER TRAINING SCHOOL &nbsp; / &nbsp; ${step===4?"ORDERS":"FIELD LAUNDRY"} ${step===4?"":button("skip","Skip school")}</header>
+      <section><h2 tabindex="-1" id="school-title">${title}</h2>
+      ${step===4?"":`<nav aria-label="Example program timeline">${nav}</nav>`}
+      ${body}<p role="status"></p>
+      <footer><span>Ungraded · Unsaved ${step===4?"":plan?"· Trial used":"· "+exercise.trialSlots+" trial available"}</span>${actions}</footer></section>`;
+    if(step===4) paintGraduate(modal.querySelector("canvas").getContext("2d"));
+    modal.querySelector("h2").focus();
+    modal.scrollTop=0;
+  }
+  modal.addEventListener("click",event=>{
+    const control=event.target.closest("button[data-school]");
+    if(!control || !modal.open)return;
+    const action=control.dataset.school;
+    if(action==="skip" || action==="report"){
+      modal.close();
+      finish();
+    } else if(action==="reset"){
+      trial=null;display(1);
+    } else if(Object.hasOwn(exercise.plans,action)){
+      if(!trial)trial=action;
+      display(2);
+    } else {
+      const step=({back:0,compare:1,results:2,support:3,graduate:4})[action]??Number(action);
+      if(step>=2 && !trial){
+        display(1);
+        modal.querySelector('[role=status]').textContent="Choose a trial first to see what happened.";
+      }else display(step);
+    }
+  });
+  return {start(onFinish,draw){
+    if(modal.open)return;
+    trial=null;finish=onFinish;paintGraduate=draw;
+    modal.showModal();display(0);
+  }};
+})();
+
+</script>
   <script>
 (function(root){
 "use strict";
@@ -4382,7 +4513,7 @@ root.MilAcqMission=Object.freeze(content);if(typeof module!=="undefined")module.
     document.addEventListener('toggle',event=>{
       const surface=event.target;
       if(surface.tagName!=='DIALOG'||!surface.open||!voice?.stableTransport)return;
-      if(['options-dialog','modules-dialog','meeting-planner','resume-load-dialog'].includes(surface.id)){voice.pause();return;}
+      if(['school','options-dialog','modules-dialog','meeting-planner','resume-load-dialog'].includes(surface.id)){voice.pause();return;}
       if(voice.dialog!==surface){voice.clear();voice.dialog=surface;voice.enhance(surface,surface);}
     },true);
     root.addEventListener?.('pageshow',render);
@@ -6478,6 +6609,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function planningChapterLabel(state = planning, slot = activeSlot) {
+      if (slot === "campaign" && state.arrival === "report") return "First assignment · Report for duty";
       if (slot === "replay") return state.decision ? "Chapter 1.1 practice complete" : "Chapter 1.1 · Practice replay";
       const { stage, funding } = state.study;
       if (stage === "strategy") return studyReviewIsRouted(state)
@@ -6509,7 +6641,8 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
     function missionDialogueContext() {
       if(scenario!=="planning")return '';
-      if(activeScene===scenes.welcome)return '<details data-mission-controls><summary>'+MilAcqMission.ui.controls+'</summary><p data-speaker="Senior PM">'+safeNote(MilAcqMission.controls)+'</p></details>';
+      if(activeScene===scenes.welcome)return (planning.arrival === "briefing" ?
+        '<p class="mission-record"><strong>Find the need</strong> → Draft a measurable requirement → Compare options → Brief the SPD</p><p>Bring the Senior PM one crew problem, the observation behind it and what the crew needs to do.</p>' : '') + '<details data-mission-controls><summary>'+MilAcqMission.ui.controls+'</summary><p data-speaker="Senior PM">'+safeNote(MilAcqMission.controls)+'</p></details>';
       if(activeScene===scenes.planningPriority||(activeScene===scenes.planningOperator&&!planning.priority&&!planning.decision))return '<details data-mission-records><summary>'+MilAcqMission.ui.records+'</summary>'+Object.values(priorities).map(p=>'<h4>'+safeNote(p.label)+'</h4>'+p.reasons.map(([label,text])=>'<p><strong>'+safeNote(label)+'</strong> · '+safeNote(text)+'</p>').join('')).join('')+'</details>';
       if(activeScene===scenes.planningRecommendation){const p=priorities[planning.priority];return '<div class="mission-record"><strong>Recommendation: '+safeNote(p.label)+'</strong><p>'+safeNote(priorities[planning.need].need)+'</p><p>Support: '+safeNote(p.reasons[planning.reason][0])+'</p><p>Still open: '+safeNote(p.tradeoff)+'</p></div>';}
       if(activeScene===scenes.requirementDraftDiscussion)return '<p class="mission-record">Recorded need: '+safeNote(planning.decision.need)+'</p>';
@@ -7123,7 +7256,15 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       </div>${studyLog(showDebrief)}${meetingNotes}`;
     }
 
+    function reportingForDuty() {
+      return scenario === "planning" && activeSlot === "campaign" && planning.arrival === "report";
+    }
+
     function planningGuide() {
+      if (reportingForDuty()) return {
+        action:"planning-brief", label:"Go to the Briefing Room",
+        message:"Walk out of the lobby, turn right and enter the Briefing Room. Press F near the director, or use the button below."
+      };
       if (activeSlot === "replay" && planning.decision) return {
         message: "The practice recommendation is recorded. Review your evidence and follow-up in the Decision Log.",
         label: "Open Practice Decision Log", action: "page", page: "planning-log"
@@ -7619,6 +7760,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function openBoard(page = "overview", focus = document.activeElement) {
+      if (reportingForDuty()) return openRoom("brief",focus,"brief");
       if (board.open || meetingPlanner.open || travel) return;
       if (dialog.open) dialog.close();
       priorFocus = focus;
@@ -7809,6 +7951,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     });
 
     function planningMilestones() {
+      if (reportingForDuty()) return [{label:"Meet the SPD in the Briefing Room",done:false}];
       if (planning.study.stage !== "requirements") return [
         { label: "Study priority endorsed", done: Boolean(planning.decision) },
         { label: "Requirement draft recorded", done: requirementDraftIsRecorded() },
@@ -7827,6 +7970,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function planningObjective() {
+      if (reportingForDuty()) return "Report to the System Program Director (SPD)";
       if (planning.study.stage === "strategy") return studyReviewIsRouted()
         ? "Planning package ready to route" : "Recommend an acquisition approach and approval route";
       if (planning.study.stage === "funding") return planning.study.funding
@@ -7878,7 +8022,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       scenarioSwitch.hidden = activeSlot === "replay";
       scenarioSwitch.textContent = inPlanning ? "Open ground-test practice" : "Return to Chapter 1";
 
-      let briefingStatus = "";
+      let briefingStatus = reportingForDuty() ? "★ SPD" : "";
       if (inPlanning && planning.study.stage !== "strategy") {
         if (planning.study.funding) briefingStatus = "Ready to brief";
         else if (planning.decision) briefingStatus = "1.1 recorded";
@@ -7911,7 +8055,9 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 
     document.querySelector("#scenario-switch").addEventListener("click", () => {
       if (travel || meetingPlanner.open) return;
-      openRun(scenario === "planning" ? "ground" : "campaign");
+      if (scenario === "planning") openRun("ground");
+      else if (readRun("campaign").saved) openRun("campaign");
+      else { showTitleMenu(); startCampaign(); }
     });
 
     const navStep = 8;
@@ -8085,15 +8231,18 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       canvas.focus();
     }
 
+    function lobbyLocation() { return { x:164, y:478, direction:0 }; }
+
     function defaultRunLocation(slot) {
       if (isPrototypeSlot(slot)) {
         const [x, y] = roomsById.finance.anchor;
         return { x, y: y + 22, direction: 0 };
       }
-      return slot === "ground" ? { x: 164, y: 478, direction: 0 } : { x: 452, y: 201, direction: 0 };
+      return slot === "ground" ? lobbyLocation() : { x: 452, y: 201, direction: 0 };
     }
 
     function finishOrientation() {
+      if (planning.arrival === "briefing") planning.arrival = "complete";
       orientationPending = false;
       closeConversation.hidden = false;
     }
@@ -8158,7 +8307,30 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       }
     }
 
-    function openRun(slot, restart = false, retainedTabDraft = false) {
+    function startCampaign(restart = false) {
+      const initial = readRun("campaign");
+      if (!restart && initial.saved) return openRun("campaign");
+      if (!restart && initial.error) {
+        if (!window.confirm(initial.error + " Start this module with a fresh attempt?")) return;
+        restart = true;
+      }
+      MilAcqSchool.start(() => {
+        // Never replace a checkpoint created in another tab during school.
+        if (readRun("campaign").source !== initial.source) {
+          refreshModules();
+          return startCampaign();
+        }
+        openRun("campaign",restart,false,true);
+      }, art => {
+        const paint = (x,y,w,h,color) => {art.fillStyle=color;art.fillRect(x,y,w,h);};
+        paintPersonSprite(paint,16,38,"#ffd290","#e0bf9c","#41323a",0,0,-5,-5,null);
+        paint(31,10,11,24,"#b48239");
+        paint(32,11,9,22,"#ffcf79");
+        paint(32,11,2,21,"#ffecb7");
+      });
+    }
+
+    function openRun(slot, restart = false, retainedTabDraft = false, fromSchool = false) {
       closeReturnedForNavigation();
       closeStakeholdersForNavigation();
       if (!office.hidden) saveGame();
@@ -8183,15 +8355,18 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         [chapterTwo.assigned,chapterTwo.replay].includes(slot) ? preparedPrototypeEntry() : inheritedPrototypeEntry(campaign.planning)));
       if (prototypeSlot && slot === chapterTwo.replay && !checkpoint) prototypeRun = newFullReplayRun(preparedPrototypeEntry());
       Object.assign(planning, checkpoint?.planning ?? newPlanningState());
+      if (!checkpoint?.planning?.arrival) delete planning.arrival;
+      if (fromSchool && !checkpoint) planning.arrival = "report";
       Object.assign(progress, checkpoint?.ground?.progress ?? initialProgress);
       Object.assign(boardState, checkpoint?.ground?.board ?? newGroundBoard());
-      Object.assign(player, checkpoint?.location ?? defaultRunLocation(slot), { step: 0 });
+      Object.assign(player, checkpoint?.location ?? (reportingForDuty() ? lobbyLocation() : defaultRunLocation(slot)), { step: 0 });
       orientationPending = scenario === "planning" && (checkpoint?.orientationPending ?? true);
       closeConversation.hidden = orientationPending;
       saveStatus.textContent = "";
       showOffice();
       saveGame();
       resumeCodes?.changed();
+      if (reportingForDuty()) return;
       if (orientationPending) {
         openRoom("welcome", canvas);
       } else if (prototypeSlot) {
@@ -8208,6 +8383,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function campaignResumeDescription(checkpoint) {
+      if (checkpoint.planning?.arrival === "report") return planningChapterLabel(checkpoint.planning,"campaign");
       if (checkpoint.orientationPending) return "Chapter 1.1 · Attend the opening briefing";
       const state = checkpoint.planning;
       const { study } = state;
@@ -8285,6 +8461,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       } else if (scenario === "planning") {
         save.orientationPending = orientationPending;
         save.planning = {
+          arrival: planning.arrival,
           priority: planning.priority, reason: planning.reason, need: planning.need, note: planning.note,
           decisionId: planning.decision?.id ?? null, requirementsStarted: planning.requirementsStarted,
           requirementId: planning.requirement?.id ?? null, draft: planning.requirementDraft,
@@ -8492,6 +8669,13 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         requireSaveField(typeof orientationPending === "boolean" && (!legacy || !orientationPending || save.scenario === "planning"));
         checkpoint.orientationPending = orientationPending;
         checkpoint.planning = restorePlanning(save.planning);
+        const arrival = save.planning.arrival;
+        if (arrival !== undefined) {
+          requireSaveField(slot === "campaign" && ["report","briefing","complete"].includes(arrival));
+          requireSaveField(orientationPending === (arrival !== "complete"));
+          requireSaveField(!orientationPending || (!checkpoint.planning.priority && !checkpoint.planning.decision));
+          checkpoint.planning.arrival = arrival;
+        }
         requireSaveField(slot !== "replay" || !checkpoint.planning.requirementsStarted);
         if (legacy && save.scenario === "ground-test") checkpoint.location = defaultRunLocation(slot);
       }
@@ -8518,14 +8702,14 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     });
     document.querySelector("#open-modules").addEventListener("click", showModuleMenu);
     document.querySelector("#game-options").addEventListener("click", () => optionsDialog.showModal());
-    newGameButton.addEventListener("click", () => openRun("campaign"));
+    newGameButton.addEventListener("click", () => startCampaign());
     resumeButton.addEventListener("click", () => openRun(titleResumeSlot));
-    document.querySelector("#campaign-module").addEventListener("click", () => openRun("campaign"));
+    document.querySelector("#campaign-module").addEventListener("click", () => startCampaign());
     replayButton.addEventListener("click", () => openRun("replay"));
     groundButton.addEventListener("click", () => openRun("ground"));
     resetCampaignButton.addEventListener("click", () => {
       if (window.confirm("Reset the Chapter 1 campaign and its completion? Practice attempts will be kept.")) {
-        openRun("campaign", true);
+        startCampaign(true);
       }
     });
     document.querySelector("#completion-log").addEventListener("click", () => {
@@ -8704,7 +8888,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const beat = activeScene.beats?.[speechBeat] ?? activeScene;
       dialog.classList.toggle('mission-dialogue',scenario==='planning'&&['welcome','planningOperator','planningPriority','planningNeed','planningNeedMismatch','planningRecommendation','planningAccepted','requirementDraftDiscussion'].some(id=>activeScene===scenes[id]));
       const hasMore = speechBeat + 1 < (activeScene.beats?.length ?? 1);
-      speakerName.textContent = beat.speakerTitle ?? (activeMeeting ? beat.speaker.replace(" · Remote", "") : beat.speaker);
+      speakerName.textContent = activeScene === scenes.welcome && planning.arrival === "briefing" ? "System Program Director" : beat.speakerTitle ?? (activeMeeting ? beat.speaker.replace(" · Remote", "") : beat.speaker);
       speechText.textContent = typeof beat.text === "function" ? beat.text() : beat.text;
       dialoguePreview.hidden = !beat.preview;
       dialoguePreview.open = false;
@@ -8754,6 +8938,24 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 
     function openRoom(roomId, focus = document.activeElement, destination) {
       if ((isStakeholderOpen() || isReturnReviewOpen() || resumeCodes?.loadDialog.open || optionsDialog.open || modulesDialog.open) || dialog.open || board.open || meetingPlanner.open || activityDialog.open || travel) return;
+      if (reportingForDuty()) {
+        if (roomId !== "brief") {
+          walkStatus.textContent = "First report to the SPD. Choose Briefing Room in the Office Directory.";
+          walkStatus.hidden = false;
+          return;
+        }
+        const report = () => {
+          if (!reportingForDuty()) return;
+          planning.arrival = "briefing";
+          walkStatus.hidden = true;
+          updateObjective();
+          showDialogue("welcome", focus);
+          saveGame();
+        };
+        if (destination) walkToRoom("brief", report);
+        else report();
+        return;
+      }
       if (scenario === "prototype") {
         const { step } = activePrototypeAttempt();
         if (isRioPractice() && roomId !== "board") { openPrototypeActivity(step); return; }
@@ -9601,7 +9803,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function planningStaffTitle(name) {
-      return name === "Senior PM" && scenario === "planning" && planning.study.stage === "strategy"
+      return name === "Senior PM" && scenario === "planning" && (reportingForDuty() || planning.study.stage === "strategy")
         ? "System Program Director" : name;
     }
 
@@ -9621,7 +9823,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         entry: "read the morning note", operations: "speak with the receiving operator",
         brief: "speak with the " + planningStaffTitle("Senior PM")
       };
-      const action = nearbyRoom && (scenario === "prototype" ? prototypeRoomHint(nearbyRoom.id)
+      const action = nearbyRoom && (reportingForDuty() && nearbyRoom.id !== "brief" ? "check your reporting instructions" : scenario === "prototype" ? prototypeRoomHint(nearbyRoom.id)
         : scenario === "planning" ? planningHints[nearbyRoom.id] ?? nearbyRoom.hint : nearbyRoom.hint);
       const nextHint = action ? "Press F to " + action + "."
         : currentRoom ? "Walk through the colored threshold to return to the corridor."
