@@ -841,18 +841,16 @@
   </dialog>
 
   <main class="shell" id="office" hidden>
-    <header class="masthead">
-      <div class="scenario-switch">
-        <p class="mode" id="chapter-status">Chapter 1.1 · Planning</p>
-        <div class="game-actions">
-          <button type="button" id="save-game">Save Game</button>
-          <button type="button" id="title-menu">Modules</button>
-          <button type="button" id="voice-toolbar-toggle" aria-pressed="true">Voices on</button>
-        </div>
-        <p id="save-status" role="status"></p>
-        <button type="button" id="scenario-switch">Open ground-test practice</button>
-      </div>
-    </header>
+    <div id="game-tools" role="group" aria-label="Game controls">
+      <b class="game-brand">MilAcq</b>
+      <span id="chapter-status">Chapter 1.1 · Planning</span>
+      <span class="training-label">Chapter 0 · Training · Not saved</span>
+      <button type="button" id="save-game">Save</button>
+      <button type="button" id="game-settings">Settings</button>
+      <button type="button" id="game-fullscreen">Fullscreen</button>
+      <p id="save-status" role="status"></p>
+      <span id="screen-message" role="status"></span>
+    </div>
     <div class="layout">
       <section class="world" aria-label="Office map">
         <p id="location" class="location-status" role="status">Entry Hall</p>
@@ -861,13 +859,6 @@
           <canvas id="map-text" aria-hidden="true"></canvas>
           <p id="hall-quip" role="status" hidden></p>
         </div>
-        <div class="controls" aria-label="Keyboard controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span>
-          <span><kbd>F</kbd> Interact</span>
-          <span><kbd>1</kbd>–<kbd>4</kbd> Select response</span>
-        </div>
-        <p class="world-note" id="interaction-hint">Press F to read the directory.</p>
-        <p id="meeting-walk-status" role="status" hidden></p>
       </section>
       <aside class="side" aria-label="Program information">
         <section class="panel" aria-labelledby="objective">
@@ -875,13 +866,29 @@
           <h2 id="objective">Choose what the team tackles first</h2>
           <p id="objective-note" role="status">The operator's exercise notes are waiting on the Program Board.</p>
           <button type="button" id="objective-action"></button>
-          <ul id="checklist" class="checklist"></ul>
         </section>
+        <div class="masthead"></div>
         <nav class="panel" aria-labelledby="directory-title">
           <h2 class="panel-title" id="directory-title">Office directory</h2>
           <div class="directory" id="directory"></div>
         </nav>
+        <ul id="checklist" class="checklist"></ul>
+        <button type="button" id="scenario-switch">Open ground-test practice</button>
       </aside>
+    </div>
+    <div id="office-foot">
+        <div class="controls" aria-label="Keyboard controls">
+          <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span>
+          <span><kbd>F</kbd> Interact</span>
+          <span><kbd>1</kbd>–<kbd>4</kbd> Select response</span>
+        </div>
+        <div class="office-goal">
+          <strong class="window-goal"></strong>
+          <p class="world-note" id="interaction-hint">Press F to read the directory.</p>
+        </div>
+        <p id="meeting-walk-status" role="status" hidden></p>
+        <button type="button" id="title-menu">Modules</button>
+        <button type="button" id="voice-toolbar-toggle" aria-pressed="true">Voices on</button>
     </div>
   </main>
 
@@ -5155,7 +5162,7 @@ function mountAdvisor(){
       if(panel.open)panel.close();
     }
     context=c;
-    const host=c.target===office?office.querySelector(".side .panel"):c.target.querySelector(".voice-dock");
+    const host=c.target===office?office.querySelector("#office-foot"):c.target.querySelector(".voice-dock");
     if(!host){launcher.remove();return;}
     if(launcher.parentNode!==host)host.append(launcher);
     const state=c.disabled?"away":seen?"ready":misses>=cues.failedChecksPerStep?"hint":c.review&&lastReview!==c.review?"review":"advice";
@@ -5255,6 +5262,8 @@ function mountAdvisor(){
       const task=getTask();if(!task){advisor?.sync(null);return;}
       renderDashboard?.();
       text(document.getElementById('objective'),task.objective);
+      const officeGoal=document.querySelector('#office-foot .window-goal');
+      if(officeGoal)text(officeGoal,task.objective);
       text(document.getElementById('objective-note'),task.status);
       const next=document.getElementById('objective-action');
       text(next,task.nextIntent);next.hidden=false;
@@ -5278,6 +5287,15 @@ function mountAdvisor(){
         text(header.querySelector('[data-task-save]'),task.saveState||'Current tab');
         const button=header.querySelector('[data-task-open]');text(button,task.nextIntent);button.hidden=['chapter-two-activity','returned-dialog','conversation'].includes(surface.id);
         if(voice?.stableTransport&&!voice.exiting&&((voice.dialog!==surface&&!voice.dialog.open)||(voice.dialog===surface&&voice.controls.hidden)))voice.enhance(surface,surface);
+        const dock=surface.querySelector('.voice-dock');
+        if(dock&&['chapter-two-activity','program-board','conversation'].includes(surface.id)){
+          let goal=dock.querySelector('.window-goal');
+          if(!goal){
+            goal=document.createElement('strong');goal.className='window-goal';
+            dock.prepend(goal);
+          }
+          text(goal,task.objective);
+        }
       }
       for(const button of document.querySelectorAll('[data-c2-command]')){
         const command=button.dataset.c2Command,row=actions[command];if(!row)continue;
@@ -5667,6 +5685,190 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
   root.MilAcqVoicePlayer = MilAcqVoicePlayer;
   if (typeof module !== 'undefined' && module.exports) module.exports = {MilAcqVoicePlayer, normalizeText, normalizeSpeaker};
 })(globalThis);
+
+</script>
+  <style>
+/* A single camera footprint for every full-size playing surface. */
+:root {
+  --game-width:min(98vw, 170.66vh, 1440px);
+  --game-height:calc(var(--game-width) * 9 / 16);
+  --game-edge:#476880;
+}
+:fullscreen { --game-width:min(100vw,177.77vh) }
+:is(#title-screen,#office):not([hidden]),:is(#school,#chapter-two-activity,#program-board,#conversation)[open] {
+  position:fixed; inset:0; margin:auto; box-sizing:border-box;
+  width:var(--game-width); height:var(--game-height);
+  max-width:none; max-height:none; min-height:0;
+  border:1px solid var(--game-edge); border-radius:12px;
+  overflow:auto; overscroll-behavior:contain;
+}
+#title-screen:not([hidden]) { padding:clamp(20px,4vw,60px); align-items:safe center }
+#office:not([hidden]),#program-board[open],#school[open] { display:flex; flex-direction:column; padding:0; overflow:hidden }
+#office { background:#0e1d2a }
+#program-board[open] .board-frame { flex:1; min-height:0; height:auto }
+#school[open] section { overflow:auto; flex:1 }
+#school[open] header,#school[open] footer { flex:none }
+#game-tools,#office-foot {
+  display:flex; align-items:center; gap:7px; padding:6px 10px;
+  color:#f1f7ff; background:#1a3346; border-bottom:1px solid var(--game-edge);
+  font:13px/1.3 "Segoe UI",sans-serif; flex:none; color-scheme:dark;
+}
+#game-tools { position:sticky; top:0; z-index:9; flex-wrap:wrap; row-gap:3px }
+#game-tools button,#game-tools #resume-header button,#office-foot button:not(#advisor-toggle),#scenario-switch {
+  font:600 13px/1.2 "Segoe UI",sans-serif; border:1px solid #6489a2; border-radius:5px;
+  padding:7px 8px; color:#eff6ff; background:#203f55; cursor:pointer;
+}
+#game-tools button:disabled { opacity:.65; cursor:default }
+#game-tools button:hover:enabled,#game-tools #resume-header button:hover:enabled,#office-foot button:hover:enabled { border-color:#b4f8e3; background:#29536a }
+#game-tools :focus-visible,#office :focus-visible { outline:2px solid #ffdf92; outline-offset:1px }
+.game-brand { font-size:18px; font-weight:900; padding-right:10px; border-right:1px solid #648399; display:flex; align-items:center; gap:7px }
+.game-brand::before { content:""; width:23px; height:24px; background:linear-gradient(90deg,#a2e7d0 50%,#6fbfae 50%); clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%) }
+#chapter-status,.training-label { flex:1; font-weight:700; overflow-wrap:anywhere }
+#game-tools #resume-header { display:contents; font:inherit }
+#game-tools #resume-header input { padding:6px; width:36ch; border-radius:4px; font:12px Consolas,monospace }
+#game-tools:has(#resume-header) #chapter-status { display:none }
+#game-tools #resume-identity { flex:1; margin:0; color:#ecf6ff; font-size:14px; overflow-wrap:anywhere }
+#game-tools:not(.training)::after { content:""; order:1; flex-basis:100%; height:0; margin-top:-3px }
+#game-tools #resume-header label { font-size:12px; color:#d8e7f1 }
+#game-tools #resume-online-status { order:2; flex:1 1 35%; color:#d3e7f5 }
+#game-tools #save-status,#screen-message { order:3; max-width:none; font-size:12px; color:#a8ecd6 }
+#game-tools #save-status:not(:empty) { max-width:45% }
+#game-tools :is(#save-status,#screen-message):empty,#game-tools.training :is(#chapter-status,#resume-header,#save-status),#game-tools:not(.training) .training-label { display:none }
+#screen-message { color:#ffda91 }
+#office .layout { flex:1; min-height:0; grid-template-columns:minmax(0,1fr) minmax(260px,27%); gap:10px; padding:10px }
+#office .world { display:grid; place-items:center; container-type:size; min-height:0; background:#101a23 }
+#office .world,#office .side { border:1px solid var(--game-edge); border-radius:8px; overflow:auto }
+#office .map-frame { width:min(100%,calc((var(--game-height) - 160px) * 912 / 554)); border:0; padding:0 }
+@supports (width:1cqh) { #office .map-frame { width:min(100cqw,calc(100cqh * 912 / 554)) } }
+#office #map-text { inset:0; width:100%; height:100% }
+#office .side { display:flex; flex-direction:column; reading-flow:flex-visual; gap:10px; background:#193142; padding:12px; min-width:0 }
+#office .side>* { flex:none; min-width:0 }
+#office .panel { padding:0; background:none; border:0; box-shadow:none }
+#office .panel-title { color:#9ce2d0; font-weight:700 }
+#office #objective { font-size:19px; letter-spacing:-.02em }
+#office #objective-note { color:#d6e7ef; font-size:14px }
+#office #objective-action { width:100%; border:none; background:#9de4cd; color:#102638; padding:11px; font:bold 15px/1.3 "Segoe UI",sans-serif; text-align:left; border-radius:6px }
+#office #objective-action::after { content:" →" }
+#office #objective-action:hover { background:#bbf4dd }
+#office nav.panel { border-top:1px solid #456478; padding-top:10px }
+#office .directory { gap:4px; margin-top:7px }
+#office .directory button { min-height:29px; padding:5px 8px; background:#12293a; border-radius:4px; align-items:center }
+#office .directory button[aria-current="location"],#office .directory button:hover { background:#254b50 }
+#office .checklist { margin:0; gap:5px }
+#office .masthead:has(#dash-office[hidden]) { display:none }
+/* Keep the Board shortcut in sight and the full ledger below the directory. */
+#office .masthead,#office #dash-office:not([hidden]),#office .dash-top { display:contents }
+#office #dash-office .dash-cards { flex:none; order:2; grid-template-columns:repeat(2,minmax(0,1fr)) }
+#office .dash-top button { flex:none; order:1; background:#12293a; border:1px solid var(--game-edge); border-radius:4px; padding:7px }
+#office .dash-top button:nth-of-type(2) { order:0; color:#ebf5ff; margin-top:-4px }
+#office .dash-top span { order:1; font-weight:700 }
+#office #scenario-switch { order:3 }
+#office-foot { border-top:1px solid var(--game-edge); border-bottom:none; background:#162e40 }
+#office-foot .controls { order:1; padding:0; gap:6px }
+#office-foot button { order:2; margin:0 }
+#office-foot .office-goal { flex:1; min-width:170px }
+.window-goal { display:block; color:#f1f7ff; font:600 13px/1.3 "Segoe UI",sans-serif }
+.window-goal::before { content:"◆ OBJECTIVE  "; color:#ffda91; font-size:11px; letter-spacing:.06em }
+.voice-dock .window-goal { margin-bottom:4px }
+#office-foot .world-note { padding:0; background:none; border:0; min-height:auto; line-height:1.35 }
+#office-foot #meeting-walk-status:not([hidden]) { flex:1 }
+#office-foot:has(#meeting-walk-status:not([hidden])) .controls { display:none }
+#chapter-two-activity[open],#conversation[open] { display:flex; flex-direction:column; padding:0; scroll-padding-block:100px }
+:is(#chapter-two-activity,#conversation)[open]>* { flex:none }
+:is(#chapter-two-activity,#conversation)[open]>.interaction-task {
+  position:sticky; top:var(--toolbar-height,66px); align-items:center;
+  max-height:22vh; overflow:auto; padding-block:5px;
+}
+:is(#chapter-two-activity,#conversation,#program-board)[open]:has(.voice-dock .window-goal) .interaction-task [data-task-objective],
+:is(#chapter-two-activity,#conversation,#program-board)[open] > #game-tools ~ .interaction-task [data-task-save] { display:none }
+:is(#chapter-two-activity,#conversation)[open]>.interaction-task p { margin:0 }
+#office .directory [aria-current="location"] .room-status:empty::before { content:"● Here" }
+#office #map:focus-visible { outline-offset:-3px }
+#office .directory .room-status { font-size:12px }
+:is(#chapter-two-activity,#conversation)[open]>.voice-dock { margin-top:auto }
+#conversation[open] .dialog-content { width:min(100%,980px); margin:auto }
+#conversation[open] .dialog-scene { padding-block:12px }
+#program-board[open]>.interaction-task,#program-board[open]>.voice-dock { flex:none }
+@media(max-width:1130px),(max-height:655px) {
+  #office-foot .controls span:last-child { display:none }
+  #game-tools .game-brand { font-size:0; gap:0; padding-right:6px }
+  #game-tools { gap:4px }
+  #game-tools #resume-header label { display:none }
+}
+@media(max-width:950px),(max-height:550px) {
+  :root,:fullscreen { --game-width:98vw; --game-height:98vh; --game-height:98dvh }
+  #game-tools,:is(#chapter-two-activity,#conversation)[open]>.interaction-task { position:static; max-height:none }
+  #game-tools #resume-header input { max-width:calc(100% - 16px) }
+  #game-tools #resume-online-status { flex-basis:100% }
+  #office-foot { flex-wrap:wrap }
+  #game-tools #resume-identity { flex-basis:65% }
+  #office-foot .controls { display:none }
+  #office:not([hidden]),#school[open],#program-board[open] { overflow:auto }
+  #office .layout { flex:none; grid-template-columns:1fr }
+  #office .world { container-type:normal }
+  #office .map-frame { width:100% }
+  #office .side { overflow:visible }
+  #office .layout { order:1 }
+  #office-foot .office-goal { flex-basis:100% }
+  #school[open] section { overflow:visible }
+  #program-board[open] .board-frame { min-height:50vh }
+  :is(#chapter-two-activity,#conversation)[open]>.voice-dock { position:static }
+}
+
+</style>
+  <script>
+// One set of controls. Native modal dialogs make controls left behind in the office inert.
+function mountGameWindow() {
+  const byId=id=>document.getElementById(id);
+  const office=byId('office'), school=byId('school'), tools=byId('game-tools');
+  const save=byId('save-game'), fullscreen=byId('game-fullscreen'), message=byId('screen-message');
+  const resume=byId('resume-header');
+  if(resume) tools.insertBefore(resume,save);
+  byId('game-settings').addEventListener('click',()=>byId('game-options').click());
+
+  function showMode(){
+    const active=!!document.fullscreenElement;
+    fullscreen.textContent=active?'Exit fullscreen':'⛶ Fullscreen';
+    fullscreen.setAttribute('aria-pressed',String(active));
+    message.textContent='';
+  }
+  document.addEventListener('fullscreenchange',showMode);
+  fullscreen.addEventListener('click',async()=>{
+    try {
+      if(document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+      showMode();
+    } catch {
+      message.textContent=document.fullscreenElement?'Press Esc to exit fullscreen.':'Fullscreen unavailable. You can keep playing here.';
+    }
+  });
+  showMode();
+
+  // Keep feedback immediately below the toolbar even when names or save notices wrap.
+  if(window.ResizeObserver){
+    new ResizeObserver(()=>{
+      document.documentElement.style.setProperty('--toolbar-height',tools.offsetHeight+'px');
+    }).observe(tools);
+  }
+  const screens=[school,byId('chapter-two-activity'),byId('program-board'),byId('conversation')].filter(Boolean);
+  let stack=[];
+  function placeTools(records=[]){
+    for(const change of records){
+      if(change.attributeName!=='open')continue;
+      stack=stack.filter(d=>d!==change.target);
+      if(change.target.open)stack.push(change.target);
+    }
+    const host=stack.at(-1)||office;
+    if(host.firstElementChild!==tools)host.prepend(tools);
+    save.disabled=host===school;
+    tools.classList.toggle('training',host===school);
+  }
+  const watch=new MutationObserver(placeTools);
+  for(const host of screens){
+    watch.observe(host,{attributes:true,attributeFilter:['open'],childList:true});
+  }
+  placeTools();
+}
 
 </script>
   <script>
@@ -14488,6 +14690,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       getSnapshot:resumeSnapshot,validate:validateResumeSnapshot,label:resumeCheckpointLabel,
       currentSignature:resumeLocalSignature,restore:restoreResumeSnapshot,flush:()=>saveGame(),pauseMovement:()=>held.clear()
     });
+    mountGameWindow();
     drawOffice();
     showTitleMenu();
     requestAnimationFrame(frame);
