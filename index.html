@@ -2074,6 +2074,8 @@ function evidenceAllocationProblems(attempt, exchange, requirement, requireRevie
   const p = attempt.map.evidencePlan, v = p.allocations[exchange.id], issue = (text, field = "ov-proof-method|carry") => ({ text, field, exchangeId: exchange.id });
   if (!v || !Object.hasOwn(prototypeProofRules.methods, v.methodId)) return [issue("Choose a bounded evidence approach for " + exchange.id + ".")];
   const intent = evidenceIntent(attempt, exchange, v.methodId);
+  if(!intent && v.methodId==="crew" && attempt.route==="current" && exchange.type==="authority")
+    return [issue("A roster check cannot demonstrate who authorizes recovery. Choose the handoff exercise or carry this exchange as risk.","map.evidencePlan.dutyAction")];
   if (!intent || intent.id !== v.intentId) return [issue("This approach does not fit the current route, exchange or duty action. Revise this exchange or carry it explicitly.")];
   const errors = [];
   if (v.methodId === "crew" && attempt.route !== "current" && !prototypeProofRules.bindings.rehearsals.includes(p.rehearsal)) errors.push(issue("Choose the shared rehearsal scope.", "map.evidencePlan.rehearsal"));
@@ -2173,7 +2175,7 @@ function restorePrototypeEvidence(attempt, recorded, requirement) {
   }
   requireSaveField(validPrototypeEvidenceState(attempt));
   if (recorded) requireSaveField(Boolean(map.evidencePlan.record) && !prototypeEvidenceProblem(attempt, requirement));
-  else requireSaveField(map.evidencePlan.record === null);
+  else { requireSaveField(map.evidencePlan.record === null); syncDutyIntents(attempt); }
 }
 function validPrototypeEvidenceState(attempt) {
   const map = attempt.map, p = map.evidencePlan, object = v => v !== null && typeof v === "object" && !Array.isArray(v), string = v => typeof v === "string" && v.length <= prototypeDraftCap;
@@ -2223,7 +2225,7 @@ function renderPrototypeEvidencePlan(attempt, rail) {
     (requirement?.clauses ?? []).map(c => '<p><b>' + escapePrototype(c.id) + '</b> ' + escapePrototype(c.statement) + '</p><p>' + escapePrototype(c.verification) + '</p>').join("") +
     '<p>The diagram trace establishes represented handoffs only. Actual delivery, indication and timed restoration remain open.</p>');
   const selection = map.exchanges.find(x => x.id === p.selected), value = p.allocations[p.selected];
-  const error = map.error ? '<p class="ep-error" role="alert">' + escapePrototype(map.error.message) + '</p>' : '';
+  const error = map.error && !p.errors.some(e=>e.text===map.error.message) ? '<p class="ep-error" role="alert">' + escapePrototype(map.error.message) + '</p>' : '';
   const queue = '<nav class="ep-queue" aria-label="Your exchange plans">' + map.exchanges.map(x => {
     const v = p.allocations[x.id], checked = !evidenceAllocationProblems(attempt,x).length;
     return b(x.id + " · " + x.type + " · " + name(x.from) + " → " + name(x.to) + " · " + (v ? prototypeProofRules.methods[v.methodId] ?? "Choose approach" : "Choose approach") +
@@ -2277,6 +2279,16 @@ function prototypeEvidenceAction(attempt,command,value) {
   }
   renderPrototypeActivity(focus);saveGame();
 }
+function syncDutyIntents(attempt){
+  const p=attempt.map.evidencePlan;
+  if(attempt.route!=="current" || p.record)return;
+  for(const x of attempt.map.exchanges){
+    const v=p.allocations[x.id];
+    if(v?.methodId!=="crew")continue;
+    const id=evidenceIntent(attempt,x,v.methodId)?.id??"";
+    if(v.intentId!==id){v.intentId=id;v.reviewedSnapshot=null;}
+  }
+}
 function prototypeEvidenceField(attempt,event,field) {
   if(attempt.step!=="map"||!field.startsWith("map.evidencePlan.")||!hasPrototypeEvidencePlan(attempt.map))return false;
   const p=attempt.map.evidencePlan,key=field.slice("map.evidencePlan.".length),v=p.allocations[p.selected];let value=event.target.value;
@@ -2287,7 +2299,11 @@ function prototypeEvidenceField(attempt,event,field) {
   else if(key==="role"&&v&&["",...prototypeRoles,"Ops Lead"].includes(value))v.followUp.role=value;
   else if(key==="triggerId"&&v&&(value===""||Object.hasOwn(prototypeProofRules.triggers,value)))v.followUp.triggerId=value;
   else if(key==="rehearsal"&&["",...prototypeProofRules.bindings.rehearsals].includes(value))p.rehearsal=value;
-  else if(key==="dutyAction"&&["",...prototypeProofRules.bindings.dutyActions].includes(value))p.dutyAction=value;
+  else if(key==="dutyAction"&&["",...prototypeProofRules.bindings.dutyActions].includes(value)){
+    p.dutyAction=value;
+    syncDutyIntents(attempt);
+    p.errors=[];
+  }
   else return true;
   p.record=null;attempt.map.proof={};delete attempt.map.error;p.errors=p.errors.filter(e=>e.field!==field);
   if(storageCapped)p.errors.push({text:"Draft storage cap: "+prototypeDraftCap+" characters. Only the first "+prototypeDraftCap+" characters were retained; trim before recording.",field,exchangeId:p.selected});
@@ -2300,6 +2316,201 @@ function applyPrototypeEvidenceErrors(attempt,focusKey) {
   const errors=attempt.map.evidencePlan.errors;
   for(const e of errors){const field=[...activityBody.querySelectorAll('[data-c2-field]')].find(n=>n.dataset.c2Field===e.field);if(field){field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',((field.getAttribute('aria-describedby')??'')+' ep-plan-errors').trim());}}
   if(!focusKey&&errors.length){const e=errors[0],field=[...activityBody.querySelectorAll('[data-c2-field],[data-c2-command]')].find(n=>n.dataset.c2Field===e.field||n.dataset.c2Command+'|'+n.dataset.value===e.field);field?.focus({preventScroll:true});}
+}
+
+</script>
+  <style>
+.ov-guide-title,.ov-guide-columns,.ov-flow{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+.ov-guide-title b{font-size:clamp(1.05rem,1.5vw,1.35rem);flex:1}
+.ov-guide-title span,.ov-practice{color:#a8e1de;font-size:.92rem}
+.ov-flow{background:radial-gradient(#324c60 1px,transparent 1px) 0 0/15px 15px,#101f2e;border:1px solid #40647b;padding:1rem;flex-wrap:nowrap;border-radius:6px}
+.ov-flow strong{padding:.85rem .45rem;flex:1;min-width:0;text-align:center;border:2px dashed #ffd888;color:#ffdfa0;background:#1c3245;border-radius:6px;overflow-wrap:anywhere}
+.ov-flow .placed{border:2px solid #91dcd4;color:#edf9f8}
+.ov-lane{position:relative;color:#c2d6e5;font-size:.85rem;text-align:center;width:17%;padding-bottom:.4rem;border-bottom:2px dashed currentColor}
+.ov-lane.linked{color:#a8e1de;border-bottom-style:solid}
+.ov-lane:after{content:"";position:absolute;right:0;bottom:-6px;border:5px solid transparent;border-left:8px solid currentColor}
+.ov-guide-columns{align-items:stretch}
+.ov-guide-columns section,.ov-check{flex:1 1 19rem;background:#20384c;padding:.7rem .9rem;line-height:1.4;border-left:3px solid #a8e1de}
+.ov-guide-columns section:first-child{flex:1.5 1 26rem}
+.ov-guide-columns p,.ov-record{margin:0 0 .4rem}
+.ov-record b{display:block;color:#a8e1de;font-size:.88rem;margin-bottom:.25rem}
+.ov-guide-columns .board-button,.ov-check .board-button{margin:.15rem;min-height:36px;font-size:.92rem}
+.ov-check,.ov-clue{font-size:.9rem;color:#ffdf9e}
+.ov-check strong{color:#fff}
+.ov-guide-columns .ov-editor{margin-bottom:.4rem}
+@media(max-width:900px){.ov-flow{padding:.45rem;gap:.35rem}.ov-flow strong{font-size:.87rem}.ov-lane{font-size:.75rem}.ov-guide-title b{flex-basis:100%}}
+.ov-sprite{display:inline-block;width:2.3rem;height:2.3rem;flex:none;vertical-align:middle}
+.ov-flow strong{display:grid;justify-items:center;gap:.3rem;padding:.55rem}
+.ov-flow .ov-sprite{width:clamp(42px,6vh,64px);height:clamp(42px,6vh,64px)}
+.ov-guide-columns button[data-c2-command="ov-guide-node"]{display:inline-flex;align-items:center;gap:.5rem;min-height:48px}
+.ov-guide-columns button[data-c2-command="ov-guide-node"]:hover{border-color:#ffdb95;background:#30516a}
+.ov-packet{position:absolute;bottom:-6px;left:0;width:100%;height:10px;transform:translateX(88%);animation:ovTravel .65s ease-out both;pointer-events:none}
+.ov-packet:before{content:"";display:block;width:10px;height:10px;background:#fff;border:2px solid #63dacf;box-sizing:border-box}
+.ov-lane.linked~.ov-lane .ov-packet{animation-delay:.65s}
+@keyframes ovTravel{from{transform:translateX(0);opacity:0}10%{opacity:1}to{transform:translateX(88%);opacity:1}}
+[data-reduce-motion] .ov-packet{animation:none}
+@media(prefers-reduced-motion:reduce){.ov-packet{animation:none}}
+.ov-roles{display:flex;gap:.5rem;flex-wrap:wrap}
+.ov-role{display:flex;flex:1 1 24rem;align-items:center;gap:.5rem;font-size:.85rem;background:#20394d;padding:.4rem .6rem}
+.ov-role b{color:#ffd888;margin-left:auto}
+@media(max-height:760px){.ov-flow{padding:.45rem}.ov-flow strong{padding:.3rem}.ov-guide-columns section{padding:.5rem}.ov-guide-columns .ov-sprite{height:30px;width:30px}.ov-work{gap:.4rem}}
+@media(max-width:1100px){.ov-guide-columns section:first-child{flex-basis:22rem}.ov-guide-columns button[data-c2-command="ov-guide-node"]{font-size:.85rem}}
+
+</style>
+  <script>
+"use strict";
+// Original 32-unit pixel sprites from the approved Follow the signal frames.
+const ovTileArt=Object.freeze({
+  "unknown": "<path fill=\"#ffd186\" d=\"M8 5h16v3h3v8h-4v3h-5v3h-5v-7h6v-3h3V9H12v4H6V8h2zM13 25h5v4h-5z\"/>",
+  "crew": "<path fill=\"#7195ad\" d=\"M1 4h30v20H1zM13 24h6v3h6v2H7v-2h6z\"/><path fill=\"#0d2532\" d=\"M3 6h26v16H3z\"/><path fill=\"#99e6bd\" d=\"M5 14h6v-4h3v8h2v-5h4v-3h3v4h4v2h-6v-2h-2v6h-7v-6h-1v2H5z\"/>",
+  "source": "<path fill=\"#567c94\" d=\"M4 26h25v3H4zM10 22h12v4H10zM14 17h4v5h-4z\"/><path fill=\"#a2dce8\" d=\"M3 8h3v3h3v3h3v3h4v2h6v-2h3v-3h2v5h-3v2H10v-2H7v-3H5v-3H3z\"/><path fill=\"#ffd290\" d=\"M14 14h3v-3h3V8h3V5h4v4h-4v3h-3v3h-3v3h-3z\"/><path fill=\"#91dcc4\" d=\"M10 3h3v3h-3zM4 2h2v4H4zM24 23h4v2h-4z\"/>",
+  "ground": "<path fill=\"#507186\" d=\"M3 3h26v26H3z\"/><path fill=\"#b3d4dc\" d=\"M3 3h26v2H3zM3 12h26v2H3zM3 21h26v2H3z\"/><path fill=\"#0d2438\" d=\"M5 6h22v5H5zM5 15h22v5H5zM5 24h22v4H5z\"/><path fill=\"#94e1bb\" d=\"M7 7h3v3H7zM7 16h3v3H7zM7 25h3v2H7z\"/><path fill=\"#ffd481\" d=\"M14 8h10v1H14zM14 17h10v1H14zM14 25h10v1H14z\"/>",
+  "lead": "<path fill=\"#7197ae\" d=\"M6 21h20v9H6z\"/><path fill=\"#dba477\" d=\"M9 6h14v12H9zM13 18h6v4h-6z\"/><path fill=\"#473847\" d=\"M8 3h16v5H8zM8 7h3v5H8zM13 11h2v2h-2zM19 11h2v2h-2z\"/><path fill=\"#ffd58b\" d=\"M7 21h5v2H7zM20 21h5v2h-5zM15 24h2v4h-2z\"/>",
+  "support": "<path fill=\"#91d5e0\" d=\"M4 10h3V6h4V3h10v3h4v4h3v12h-7V12h4v-2h-3V7H10v3H7v2h4v10H4z\"/><path fill=\"#ffcf79\" d=\"M25 22h2v4h-4v2h-9v-5h6v2h4v-3z\"/>",
+  "satellite": "<path fill=\"#81bad7\" d=\"M0 11h9v10H0zM23 11h9v10h-9zM8 15h16v2H8z\"/><path fill=\"#ffd48a\" d=\"M11 8h10v16H11zM14 4h4v5h-4zM13 23h6v4h-6z\"/><path fill=\"#284b68\" d=\"M4 11h1v10H4zM27 11h1v10h-1zM0 15h9v1H0zM23 15h9v1h-9z\"/>",
+  "form": "<path fill=\"#d4e6e6\" d=\"M6 2h20v28H6z\"/><path fill=\"#427684\" d=\"M10 9h12v2H10zM10 15h12v2H10zM10 21h8v2h-8z\"/>",
+  "rig": "<path fill=\"#92afca\" d=\"M2 7h28v20H2z\"/><path fill=\"#152838\" d=\"M5 10h15v13H5z\"/><path fill=\"#ffc679\" d=\"M22 11h5v5h-5zM22 20h5v3h-5z\"/>"
+});
+function ovSprite(id,route){
+  const key=route==="satellite" && id==="source"?"satellite":route==="current" && id==="rig"?"form":id;
+  return '<svg class="ov-sprite" aria-hidden="true" viewBox="0 0 32 32" shape-rendering="crispEdges">'+ovTileArt[key]+'</svg>';
+}
+
+// Editor-only state. The authoritative work remains the normal, saved OV-1 draft.
+const ovEditors = new WeakMap();
+function ovEditor(map) {
+  if (!ovEditors.has(map)) ovEditors.set(map,{full: !map.trace || !!map.legacyDraft || !!map.traced, undo:null, hint:0});
+  return ovEditors.get(map);
+}
+function ovProgress(a) {
+  const cfg=prototypeMapConfig(a.route);
+  const edges=prototypeTraceEdges(a.map,cfg.exchanges);
+  const missing=edges.filter(e=>!e.fromPresent||!e.toPresent||!e.exchange?.status);
+  return {cfg,edges,missing,name:id=>cfg.nodes.find(n=>n.id===id)?.label||""};
+}
+function ovReadinessPanel(a){
+  const {edges,missing,name}=ovProgress(a);
+  const pending=missing.map(({expected:e,exchange:x})=>
+    (x?"Mark confidence":"Connect")+" · "+prototypeExchangeName(a.route,e)+" · "+name(e.from)+" → "+name(e.to));
+  return '<div class="ov-check"><strong>'+ (edges.length-missing.length)+' / '+edges.length+
+    ' handoffs mapped</strong> '+(pending.length?' · Picture incomplete. A trace only checks its selected path.'+
+    '<div>'+pending.map(escapePrototype).join('<br>')+'</div>'+activityButton("Repair picture","ov-phase","build"):
+    ' · Check the evidence behind each confidence mark.')+'</div>';
+}
+function ovClearSelection(map) {
+  activitySelection="";
+  map.draft={from:"",to:"",type:"data",label:"transfer"};
+}
+function ovGuide(a) {
+  const m=a.map,ui=ovEditor(m),b=activityButton,esc=escapePrototype;
+  const {cfg,edges,missing,name}=ovProgress(a);
+  const next=missing[0],d=m.draft;
+  if(ui.undo && ui.undo.after!==JSON.stringify(m))ui.undo=null;
+  const controls=b(ui.full?"Guided build":"Full editor","ov-toggle")+(ui.undo?b("Undo deletion","ov-undo"):"");
+  const goal={source:"Where does an update start?",display:"What happens after processing?",authority:"The feed drops. Who can authorize recovery?",support:"Who helps the crew restore service?"};
+  const key=next?.expected.key;
+  if(d.from && key)goal[key]=d.to?"Check the arrow and choose confidence":"Where does this handoff go?";
+  const heading='<div class="ov-guide-title"><b>'+(ui.full?"Select two nodes to connect them":goal[key]||"Review your handoffs")+
+    '</b><span>'+(edges.length-missing.length)+' / '+edges.length+' mapped</span>'+controls+'</div>';
+  if(ui.full)return heading;
+  const normal=edges.filter(e=>e.expected.type==="data");
+  const reached=normal.findIndex(e=>!e.exchange?.status);
+  const path=[normal[0].expected.from,...normal.map(e=>e.expected.to)];
+  const sprite=id=>ovSprite(id,a.route);
+  const tile=(id,label,placed)=>'<strong class="'+(placed?'placed':'')+'">'+sprite(id)+esc(label)+'</strong>';
+  const lane=(label,linked)=>'<span class="ov-lane '+(linked?'linked':'')+'">'+esc(label)+
+    (linked?'<span class="ov-packet" aria-hidden="true"></span>':'')+'</span>';
+  const normalFlow='<div class="ov-flow" aria-label="Normal update simulation">'+path.map((id,i)=>
+    (i?lane(prototypeExchangeName(a.route,normal[i-1].expected),reached<0||i<=reached):"")+
+    tile(m.at[id]||id==="crew"?id:"unknown",m.at[id]?name(id):["Choose a source","Next stop","Crew display · goal"][i],m.at[id])).join("")+'</div>';
+  const stop=reached===1?"Update reached processing. The crew needs a display handoff.":reached===-1?"Display reached in simulation. This does not test recovery.":"Follow one update to the crew. Choose who sends it first.";
+  const recovery=key==="authority"||key==="support";
+  const flow=recovery && (key!=="authority" || d.from)?'<div class="ov-flow">'+tile(d.from||"unknown",d.from?name(d.from):key==="authority"?"Who decides?":"Who helps?",d.from)+
+    lane(prototypeExchangeName(a.route,next.expected),false)+tile(d.to||"unknown",d.to?name(d.to):"Which system?",d.to)+'</div>':normalFlow;
+  const roles=edges.filter(x=>x.expected.type!=="data" && x.exchange?.status).map(({exchange:x})=>
+    '<div class="ov-role">'+sprite(x.from)+esc(name(x.from)+" → "+name(x.to))+'<b>'+esc(prototypeExchangeName(a.route,x)+" · "+x.status)+'</b></div>').join("");
+  const caption=recovery ? "The update reaches the display. Now the service drops. Who can act?" :
+    d.to ? "Check the arrow against the record before adding it." : d.from ? "Pick the receiving system." : stop;
+  const top=heading+flow+(roles?'<div class="ov-roles">'+roles+'</div>':'')+'<div class="ov-practice">'+caption+' · Free preview</div>';
+  if(!next){
+    const problem=prototypeMapReadiness(a);
+    const warnings=prototypeMapConfidenceIssues(a);
+    return top+'<div class="ov-check">'+(warnings.length?esc(warnings.join(" ")):"All handoffs mapped. Interpret the picture and run both traces.")+
+      '</div><div class="ov-actions">'+b("Interpret your picture","ov-phase","interpret",{primary:true})+
+      b("Trace and fix","ov-phase","drill")+(problem?.phase==="build"?b("Repair in full editor","ov-toggle"):"")+'</div>';
+  }
+  const evidence=cfg.evidence.find(e=>e.id=== (next.expected.type==="data"?"normal":key));
+  const record='<aside class="ov-record"><b>'+esc(evidence.title)+'</b>'+esc(evidence.text)+'</aside>';
+  const hints=[
+    "Which direction does this handoff go? Identify the sender, then the recipient.",
+    "Read "+evidence.title+". Look for what was actually observed or assigned.",
+    "At training camp, a delivery record confirmed a trip. A promise to help next time still depended on someone being available."
+  ];
+  const hint=ui.hint?'<p class="ov-clue">'+esc(hints[ui.hint-1])+'</p>':"";
+  const action=b(ui.hint>=hints.length?"Hide clue":"Mentor clue","ov-clue",String(hints.length));
+  let task="";
+  if(next.exchange){
+    task='<p>'+esc(name(next.expected.from)+" → "+name(next.expected.to))+' · What does the record support?</p>'+
+      ["confirmed","assumed"].map(v=>b(v==="confirmed"?"Confirmed":"Assumed","ov-status",next.exchange.id+":"+v)).join("");
+  }else if(!d.to){
+    const choices=cfg.nodes.filter(n=>n.id!==d.from && (d.from ? n.kind==="system" : next.expected.type==="data"?n.kind!=="person":n.kind==="person"));
+    task='<p>'+(d.from?esc(name(d.from))+" → Choose a destination.":"Choose the sender.")+'</p>'+
+      choices.map(n=>b(n.label,"ov-guide-node",n.id).replace(">",">"+sprite(n.id))).join("")+(d.from?b("Cancel","ov-cancel"):"");
+  }else{
+    task='<p>'+esc(name(d.from)+" → "+name(d.to))+'</p>'+
+      '<div class="ov-editor">'+activitySelect("Type","map.draft.type",{data:"Data",authority:"Authority",support:"Support"},d.type)+
+      activitySelect("Label","map.draft.label",{...prototypeExchangeLabels[d.type],...(d.type==="support"?{recover:cfg.supportLabel}:{})},d.label)+
+      b("Reverse","ov-reverse")+b("Cancel","ov-cancel")+'</div>'+
+      '<p>'+esc(name(d.from)+" sends "+(d.label?prototypeExchangeName(a.route,d):"…")+" to "+name(d.to)+".")+'</p>'+
+      b("Send as confirmed","ov-guide-add","confirmed",{primary:true})+b("Send as assumed","ov-guide-add","assumed");
+  }
+  return top+'<div class="ov-guide-columns"><section>'+task+'</section><section>'+record+hint+action+'</section></div>';
+}
+function ovGuideAction(a,cmd,value) {
+  const m=a.map,ui=ovEditor(m),{cfg,missing,name}=ovProgress(a),e=missing[0]?.expected;
+  const finish=(text,focus="ov-toggle|")=>{prototypeFeedback(text,focus);saveGame();};
+  if(cmd==="ov-toggle"){
+    ui.full=!ui.full;activitySelection="";
+    if(!ui.full && m.draft.from && m.draft.from!==e?.from)ovClearSelection(m);finish("");return true;
+  }
+  if(cmd==="ov-clue"){
+    ui.hint=(ui.hint+1)%(Number(value)+1);finish("","ov-clue|"+value);return true;
+  }
+  if(cmd==="ov-undo" && ui.undo){
+    const old=ui.undo;ui.undo=null;
+    if(JSON.stringify(m)!==old.after){finish("The picture changed. Keep your newer work.");return true;}
+    Object.assign(m,old.before);ovClearSelection(m);finish("Deletion undone. Review your restored links.");return true;
+  }
+  if(cmd==="ov-guide-node"&&e){
+    const from=!m.draft.from,expected=from?e.from:e.to;
+    if(value!==expected){
+      const clue={
+        ground:"Processing prepares data for display. Find the original source.",
+        crew:"The display receives processed updates. Check which system sends them.",
+        form:"Budget records support planning. Look for an operational handoff.",
+        rig:"This item helps document or test work. Find what supplies the actual update.",
+        support:"Providing assistance is different from authorizing recovery. Check the shift record.",
+        lead:"The shift lead authorizes recovery. Who supplies support?"
+      };
+      finish(from && clue[value]?clue[value]:"Check where "+prototypeExchangeName(a.route,e)+" should go. Try another tile or ask for a clue.",cmd+"|"+value);return true;
+    }
+    if(!m.at[value])prototypeMapPlace(m,value,({source:"src",ground:"gnd",crew:"crew",lead:"gnd",support:"src"})[value],a.route);
+    if(from)m.draft={from:value,to:"",type:"data",label:"transfer"};
+    else m.draft.to=value;
+    finish("",from?"ov-guide-node|"+cfg.nodes.find(n=>n.kind==="system"&&n.id!==value).id:"map.draft.type");return true;
+  }
+  if(cmd==="ov-guide-add"&&e){
+    const d=m.draft;
+    if(d.from!==e.from||d.to!==e.to){finish("Check which way the handoff travels. Reverse the arrow or cancel.");return true;}
+    if(d.type!==e.type||d.label!==e.label){finish("Check what passes between these endpoints. Choose the type and label that describe this handoff.","map.draft.type");return true;}
+
+    const result=prototypeMapConnect(m,d,a.route);
+    if(result.ok){prototypeMapSetStatus(m,result.id,value);ui.hint=0;}
+    const feedback=value===e.status?prototypeExchangeName(a.route,e)+" · "+value+".":
+      (value==="confirmed"?"The record does not confirm this handoff. Review its confidence in Full editor.":"The record supports this handoff. You can review the assumption in Full editor.");
+    finish(result.ok?feedback:result.message);return true;
+  }
+  return false;
 }
 
 </script>
@@ -11882,6 +12093,14 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       activityDrill = null;
       activityDrillGoal = "lab";
       activityStatus.textContent = "";
+      if(step==="map" && attempt.map.trace && hasPrototypeEvidencePlan(attempt.map) && attempt.map.phase==="proof"){
+        const issue=prototypeMapReadiness(attempt);
+        if(issue && issue.phase!=="proof"){
+          attempt.map.phase=issue.phase;
+          if(issue.phase==="build")ovEditor(attempt.map).full=true;
+          activityStatus.textContent=issue.message;
+        }
+      }
       renderPrototypeActivity();
       if (!activityDialog.open) activityDialog.showModal();
       dialogueVoice?.startInline(activityDialog);
@@ -12217,7 +12436,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const tray = '<div class="ov-tray" aria-label="Component tray" data-c2-drop="ov-zone:tray">' + cfg.nodes.filter(n => !Object.hasOwn(map.at, n.id)).map(n =>
         '<button type="button" class="ov-node ' + n.kind + '" draggable="true" data-c2-drag="ov-node:' + n.id +
         '" data-c2-command="ov-pick" data-value="' + n.id + '" aria-pressed="' + (activitySelection === n.id) + '">' + escapePrototype(n.label) + '</button>').join("") +
-        button("Return selected item to tray", "ov-place", "tray") + '</div>';
+        button("Return selected item to tray", "ov-place", "tray",{disabled:!Object.hasOwn(map.at,activitySelection)}) + '</div>';
       const links = map.exchanges.length ? '<div class="ov-links" aria-label="Typed exchanges">' + map.exchanges.map((x, i) =>
         '<div class="ov-link"><span><b>' + (map.trace ? x.id : i + 1) + ' · ' + escapePrototype(prototypeExchangeName(route, x)) + '</b><small>' +
         escapePrototype(x.type + " · " + nodeName(x.from) + " to " + nodeName(x.to)) + '</small></span>' +
@@ -12247,7 +12466,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
           (map.answers.q2 ? '<p class="ov-feedback">' + escapePrototype(q2.text) + '</p>' : "") + '</div></div><div class="ov-actions">' +
           button(map.trace ? "Inspect trace conditions" : "Run the outage drill", map.trace ? "ov-phase" : "ov-drill", map.trace ? "drill" : "", { primary: true }) + '<span class="ov-note">Answers are recorded, right or not. Revise your picture whenever needed.</span></div>';
       } else if (map.phase === "drill" && map.trace) {
-        task = renderPrototypeTraceTask(attempt);
+        task = ovReadinessPanel(attempt) + renderPrototypeTraceTask(attempt);
       } else if (map.phase === "drill") {
         const simulation = playback?.result ?? result;
         const steps = simulation?.steps.slice(0, playback ? playback.count : simulation.steps.length) ?? [];
@@ -12265,7 +12484,15 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
           '<div class="ov-actions">' + button("Record OV-1", "map", "", { primary: true }) + '<span class="ov-note">' + map.exchanges.filter(x => x.status === "assumed").length +
           ' assumed exchanges carry into triage. This records a plan, not passed test evidence.</span></div>';
       }
-      return '<div class="ov-work">' + rail + canvas + (map.error ? '<p class="ov-error" role="alert">' + escapePrototype(map.error.message) + '</p>' : "") + task + evidence +
+      let guide="";
+      if (map.trace && map.phase==="build") {
+        const ui=ovEditor(map);
+        if (pendingCarryLinks(attempt).length || map.error || (!ui.initialized && map.draft.from && !map.draft.to && map.draft.from!==ovProgress(attempt).missing[0]?.expected.from)) ui.full=true;
+        ui.initialized=true;
+        guide=ovGuide(attempt);
+        if (!ui.full) return '<div class="ov-work">'+rail+guide+'</div>';
+      }
+      return '<div class="ov-work">' + rail + guide + canvas + (map.error ? '<p class="ov-error" role="alert">' + escapePrototype(map.error.message) + '</p>' : "") + task + evidence +
         (map.legacyDraft ? '<p class="ov-note">Earlier map retained as a draft. Review the added actors, confidence marks and outage path; your previous evidence selections remain.</p>' : "") + '</div>';
     }
 
@@ -12331,14 +12558,42 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         if (command === "ov-trace-skip") { runPrototypeTrace(attempt, map.trace.view, true); return; }
         if (prototypeMapPlayback?.map === map) cancelPrototypeMapPlayback();
         if (["ov-trace-normal", "ov-trace-interruption"].includes(command)) { runPrototypeTrace(attempt, command.slice("ov-trace-".length)); return; }
-        if (command === "ov-trace-repair") { const r = prototypeTraceVisible(attempt); map.phase = "build"; prototypeFeedback("Keep the rest of your picture and revise this handoff.", r?.focus || "ov-phase|build"); saveGame(); return; }
+        if (command === "ov-trace-repair") { const r = prototypeTraceVisible(attempt); map.phase = "build"; ovEditor(map).full=true; prototypeFeedback("Keep the rest of your picture and revise this handoff.", r?.focus || "ov-phase|build"); saveGame(); return; }
         if (command === "ov-trace-summary") { map.trace.view = "summary"; prototypeFeedback("Review the represented paths and the evidence still needed.", "ov-phase|drill"); saveGame(); return; }
         if (command === "ov-trace-requirement") { openBoard("requirements", objectiveAction); return; }
       }
       if (prototypeMapPlayback?.map === map && command !== "ov-drill-skip") return;
       delete map.error;
+      const ui=ovEditor(map);
+      if(map.trace && ovGuideAction(attempt,command,value))return;
+      if(command==="ov-phase"){
+        activitySelection="";
+        if(value==="proof" && map.trace && hasPrototypeEvidencePlan(map)){
+          const issue=prototypeMapReadiness(attempt);
+          if(issue && issue.phase!=="proof"){
+            map.phase=issue.phase;
+            if(issue.phase==="build")ui.full=true;
+            prototypeFeedback(issue.message,issue.focus);saveGame();return;
+          }
+        }
+      }
+      const returning=command==="ov-return" || (command==="ov-place"&&value==="tray");
+      if(returning || command==="ov-remove"){
+        const node=command==="ov-return"?value:activitySelection;
+        if(returning && !Object.hasOwn(map.at,node))return;
+        const count=map.exchanges.filter(x=>x.from===node||x.to===node).length;
+        if(returning && count && !window.confirm("Return "+cfg.nodes.find(n=>n.id===node).label+" to the tray? This removes "+count+" connected handoff(s).")) {
+          activitySelection="";ovClearSelection(map);prototypeFeedback("Kept the picture.","ov-phase|build");saveGame();return;
+        }
+        const before=structuredClone(map);
+        if(returning)prototypeMapPlace(map,node,"tray",attempt.route);
+        else prototypeMapRemove(map,value);
+        map.phase="build";ovClearSelection(map);
+        ui.undo={before,after:JSON.stringify(map)};
+        prototypeFeedback("Removed. Undo before the next edit.",map.trace?"ov-undo|":"ov-phase|build");saveGame();return;
+      }
       if (command === "ov-phase" && ["build", "interpret", "drill", "proof"].includes(value)) { map.phase = value; focus = "ov-phase|" + value; }
-      if (command === "ov-pick" && cfg.nodes.some(n => n.id === value)) { activitySelection = activitySelection === value ? "" : value; focus = activitySelection ? "ov-place|src" : focus; }
+      if (command === "ov-pick" && cfg.nodes.some(n => n.id === value)) { if(map.draft.from)ovClearSelection(map); activitySelection = activitySelection === value ? "" : value; focus = activitySelection ? "ov-place|src" : focus; }
       if (command === "ov-place") {
         if (!activitySelection || !prototypeMapPlace(map, activitySelection, value, attempt.route)) message = "Select a tray item, then choose its zone.";
         else {
@@ -12346,7 +12601,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
           map.draft = { from: "", to: "", type: "data", label: "transfer" };
         }
       }
-      if (command === "ov-return") { prototypeMapPlace(map, value, "tray", attempt.route); map.phase = "build"; focus = "ov-pick|" + value; }
+
       if (command === "ov-node" && Object.hasOwn(map.at, value)) {
         map.phase = "build";
         if (!map.draft.from || map.draft.to || map.draft.from === value) map.draft = { from: map.draft.from === value ? "" : value, to: "", type: "data", label: "transfer" };
@@ -12357,10 +12612,10 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         const result = prototypeMapConnect(map, map.draft, attempt.route); message = result.message;
         if (result.ok) { focus = "ov-status|" + result.id + ":assumed"; activitySelection = ""; }
       }
-      if (command === "ov-reverse") { [map.draft.from, map.draft.to] = [map.draft.to, map.draft.from]; }
-      if (command === "ov-cancel") map.draft = { from: "", to: "", type: "data", label: "transfer" };
+      if (command === "ov-reverse") { [map.draft.from, map.draft.to] = [map.draft.to, map.draft.from]; activitySelection=""; }
+      if (command === "ov-cancel") {ovClearSelection(map);focus="ov-phase|build";}
       if (command === "ov-status") { const [id, status] = value.split(":"); prototypeMapSetStatus(map, id, status); }
-      if (command === "ov-remove") { prototypeMapRemove(map, value); focus = "ov-phase|build"; }
+
       if (command === "ov-answer") {
         const [q, id] = value.split(":");
         if (q === "q1" && ["lead", "support", "auto"].includes(id) || q === "q2" && (id === "missing" || map.exchanges.some(x => x.id === id))) {
@@ -12638,7 +12893,10 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       applyPrototypeEvidenceErrors(attempt, focusKey);
       if (!focusKey) executionResultFocus(attempt);
       if (!focusKey) paeJudgmentFocus(attempt);
-      if (page === "map" && attempt.map.version === 2) requestAnimationFrame(drawPrototypeMapWires);
+      if (page === "map" && attempt.map.version === 2) {
+        requestAnimationFrame(drawPrototypeMapWires);
+        if(target)target.scrollIntoView({block:"nearest",inline:"nearest"});
+      }
     }
 
     function finishPrototypeActivity(next) {
@@ -12876,7 +13134,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         // T03: an over-limit field gets the error and the focus; the player's text stays as typed.
         const over = prototypeOverLimit(attempt, step);
         const first = step === "funding" && attempt.funding.review ? attempt.funding.review.error?.field : step === "result" && work.outcome?.version === 2 ? (work.followUpBuild.error?.slot === "note" ? "work.followUp" : "ex-slot|" + work.followUpBuild.error?.slot) : step === "triage" && !over ? prototypeTriageProblems(attempt)[0]?.focus : step === "map" && map.version === 2 ? map.error?.focus : "";
-        prototypeFeedback(message, over?.field || first || undefined);
+        prototypeFeedback(step==="map" && map.version===2 && map.error ? "" : message, over?.field || first || undefined);
         if (step === "map" && map.version === 2) saveGame();
         if (over) activityBody.querySelector('[data-c2-field="' + over.field + '"]')?.setAttribute("aria-invalid", "true");
         return;
@@ -13089,7 +13347,10 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         else if (field === "map.draft.type" && (value === "" || Object.hasOwn(prototypeExchangeLabels, value))) {
           map.draft.type = value; map.draft.label = value ? Object.keys(prototypeExchangeLabels[value])[0] : "";
         } else if (field === "map.draft.label" && (value === "" || Object.hasOwn(prototypeExchangeLabels[map.draft.type] ?? {}, value))) map.draft.label = value;
-        else if (field === "map.requirement") { map.requirement = value; map.proof = {}; }
+        else if (field === "map.requirement") {
+          map.requirement=value; map.proof={};
+          if(map.evidencePlan)map.evidencePlan.errors=map.evidencePlan.errors.filter(e=>e.field!==field);
+        }
         else if (["map.checkout", "map.operational"].includes(field)) {
           const key = field.split(".")[1];
           if (!["", ...Object.keys(prototypeProof[key])].includes(value)) return;
@@ -13178,7 +13439,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
           attempt.map.phase = "build"; activitySelection = key; prototypeMapAction(attempt, "ov-place", value); return;
         }
         if (zone === "ov-node" && key !== value && [key, value].every(id => Object.hasOwn(attempt.map.at, id))) {
-          attempt.map.phase = "build"; attempt.map.draft = { from: key, to: value, type: "data", label: "transfer" };
+          activitySelection="";attempt.map.phase = "build"; attempt.map.draft = { from: key, to: value, type: "data", label: "transfer" };
           prototypeFeedback("Choose what passes on this directional exchange.", "map.draft.type"); saveGame(); return;
         }
         return;
