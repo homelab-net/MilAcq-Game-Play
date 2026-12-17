@@ -5025,6 +5025,210 @@ function pbLog(){
 }
 
 </script>
+  <style>
+#advisor-toggle{display:flex;gap:7px;align-items:center;justify-content:flex-start;text-align:left;background:#1c3547;color:#f2f7ff;border:1px solid #7293ab;border-radius:8px;padding:3px 7px 3px 3px;font:700 14px/1.2 system-ui;cursor:pointer;margin:9px 0 0 auto}
+#advisor-toggle canvas,#advisor-panel canvas{display:block;image-rendering:pixelated;width:38px;height:38px;border-radius:5px}
+#advisor-toggle small{display:block;color:#a6e6d2;font:600 12px/1.25 system-ui;margin-top:2px}
+#advisor-toggle:is([data-state=review],[data-state=hint]) small{color:#ffdb8b}
+#advisor-toggle[data-state=hint]{border-color:#ffdb8b}
+#advisor-toggle:disabled{background:#243340;filter:grayscale(1);cursor:default}
+.voice-dock:has(>#advisor-toggle){padding-right:144px;min-height:57px}
+.voice-dock>#advisor-toggle{position:absolute;right:9px;bottom:5px;margin:0}
+#advisor-panel{box-sizing:border-box;position:fixed;inset:auto 16px 16px auto;width:min(356px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:0;padding:0;border:2px solid #7098af;border-radius:12px;background:#102332;color:#eef7ff;box-shadow:0 10px 34px #07111c90;font:16px/1.4 system-ui;overflow:auto}
+#advisor-panel::backdrop{background:#06152640}
+#advisor-panel header{display:flex;align-items:center;gap:12px;background:#203e52;padding:12px}
+#advisor-panel canvas{width:54px;height:54px}
+#advisor-panel h2{font:700 19px/1.2 system-ui;color:#f6faff;margin:0}
+#advisor-panel small{color:#f2c9e6;font:700 12px/1.4 system-ui;letter-spacing:.06em}
+#advisor-panel header button{margin-left:auto;font:24px system-ui;width:38px;height:38px;padding:0}
+#advisor-panel .advisor-copy{border-left:4px solid #eabddd;padding:10px 14px;background:#253848;margin:12px;border-radius:5px}
+#advisor-panel .advisor-copy div{margin-top:5px;overflow-wrap:anywhere}
+#advisor-panel .advisor-options{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 12px}
+#advisor-panel button{border:1px solid #608597;border-radius:5px;background:#1c364a;color:#effaff;font:600 14px/1.25 system-ui;padding:8px;min-height:40px;cursor:pointer}
+#advisor-panel button[hidden]{display:none}
+#advisor-panel [data-help=review]{grid-column:1/-1}
+#advisor-panel button:is([aria-pressed=true],:hover),#advisor-toggle:hover:enabled{background:#a0e1ca;color:#102333}
+#advisor-toggle:hover:enabled small{color:#183847}
+#advisor-panel footer{padding:10px 12px;color:#c1d5e2;font-size:12px}
+#advisor-toggle:focus-visible,#advisor-panel button:focus-visible,.advisor-mark{outline:3px solid #ffda91!important;outline-offset:2px!important;box-shadow:0 0 0 5px #132735!important}
+@media(max-width:720px){.voice-dock:has(>#advisor-toggle){padding-right:9px}.voice-dock>#advisor-toggle{position:static;margin:5px 0 0 auto}}
+
+</style>
+  <script>
+"use strict";
+// G07. Only presentation state lives here. Consultations never submit a choice.
+function mountAdvisor(){
+  const cues={version:1,failedChecksPerStep:2};
+  const spoken=[
+    "What does the crew need to know before the next shift?",
+    "A reserved slot gives you time. Check whether you can afford the work.",
+    "Try changing one part of the plan. Watch what happens to the cost and the evidence.",
+    "Which part of the rehearsal would you lose if you cut it short?",
+    "You saw a sample arrive. What would you still need to see after an interruption?"
+];
+  // Silent study prompts, indexed by the current work product.
+  const topics={
+    "1A":["Crew priority","Compare what the operator saw with what the crew needed.","Pin one observation to the problem it explains.","A priority determines which problem gets studied first."],
+    "1B":["Testable requirement","Picture a passing run. What could the crew actually verify?","Compare the target with the evidence your test collects.","A visible alert and a restored service are different outcomes."],
+    "1C":["Funding proposal","Compare two scopes against the same baseline.","Check what moves outside the proposal when you narrow it.","The estimate sets expectations for the next review."],
+    "1D":["Director review","Which parts of your proposal still need a decision?","Trace each open request to the responsible office.","The director needs to know what the team can commit to."],
+    funding:["Funding request","What work would your request displace?","Compare the first year with the remaining years.","The timing of funds can change which work fits."],
+    release:["Authority","Who owns the decision that is still pending?","Compare the work in scope with the authority on record.","Program approval and available funds are separate checks."],
+    map:["Signal path","Follow one handoff from its sender to its receiver.","Check the first gap on the route. What should cross it?","A clear path on paper still needs supporting evidence."],
+    proof:["Evidence plan","Which handoff still relies on an assumption?","Compare each planned check with the claim it must support.","A plan records what you intend to learn."],
+    triage:["Investigate a finding","Has it happened yet? What changes if it does?","Compare the finding with its source and identify who can act.","The next owner needs a trigger they can recognize."],
+    work:["Cost and schedule","Which constraint limits your plan right now?","Change one choice and compare the forecast.","The work you select determines which questions you can answer."],
+    current:["Existing support","Which check fits the duty shift?","Compare what each check can establish with the crew’s need.","Existing support limits what the team can promise."],
+    result:["Follow-up","What did the team observe directly?","Match the action to someone who can perform it.","An accountable follow-up keeps an open question visible."],
+    brief:["Leadership brief","Which claim would be hardest to defend?","Find a recorded observation and name its limit.","Leadership needs to know what remains uncertain."],
+    debrief:["After action","Compare your recommendation with the decision.","Find one assumption you would revisit.","A sound recommendation can still lead to a return."]
+  };
+  const launcher=document.createElement("button"),panel=document.createElement("dialog");
+  launcher.type="button";launcher.id="advisor-toggle";launcher.setAttribute("aria-haspopup","dialog");
+  launcher.setAttribute("aria-controls","advisor-panel");
+  launcher.innerHTML='<canvas width="72" height="72" aria-hidden="true"></canvas><span>Advisor<small></small></span>';
+  // Reuse the existing portrait renderer without replacing the current speaker.
+  drawSpeaker("Senior PM",launcher.firstChild.getContext("2d"));
+  panel.id="advisor-panel";panel.setAttribute("aria-labelledby","advisor-heading");
+  panel.innerHTML=`<header><canvas width="72" height="72" aria-hidden="true"></canvas><div><small>ADVISOR</small><h2 id="advisor-heading">Senior PM</h2></div>
+    <button type="button" aria-label="Close Advisor" autofocus>×</button></header>
+    <div class="advisor-copy" aria-live="polite"><small></small><div></div></div>
+    <div class="advisor-options"></div><footer>Optional help · Esc to return</footer>`;
+  panel.querySelector("canvas").getContext("2d").drawImage(launcher.firstChild,0,0);
+  document.body.append(panel);
+  const label=launcher.querySelector("small"),copy=panel.querySelector(".advisor-copy"),options=panel.querySelector(".advisor-options");
+  const buttons={};
+  for(const [id,title] of Object.entries({advice:"Ask for advice",hint:"Give me a hint",why:"Why does it matter?",show:"Show me",review:"Review my decision"})){
+    const b=document.createElement("button");b.type="button";b.dataset.help=id;b.textContent=title;
+    buttons[id]=b;options.append(b);
+  }
+  let source,step,misses=0,seen=false,context,highlight,lastReview;
+  const surface=()=>activityDialog.open?activityDialog:board.open?board:dialog.open?dialog:office;
+  function blocked(a){
+    return Boolean(travel || (!a&&reportingForDuty()) || (dialog.open && [scenes.planningRecommendation,scenes.strategyRoles,scenes.strategyChoice,scenes.strategyRouting].includes(activeScene)) ||
+      (a?.step==="brief" && (dialog.open||activityDialog.open||activeMeeting?.arrived)));
+  }
+  function review(a){
+    if(!a){
+      if(studyReviewIsRouted())return "Routing endorsed. Check the remaining decisions in the log.";
+      if(planning.study.reviews.length)return "Director review recorded. Inspect the requested changes.";
+      if(planning.study.funding)return "Proposal recorded · "+studyOptions[planning.study.funding.option].label;
+      if(planning.requirement)return "Recorded draft · "+planning.requirement.label;
+      if(planning.decision)return "Crew priority · "+priorities[planning.decision.priority].label;
+      return "";
+    }
+    if(a.brief.disposition)return prototypeExitLabel(a.brief.disposition,a);
+    const o=a.work.outcome;
+    if(o)return a.route==="reuse"&&a.work.action==="focus"&&a.work.rehearsal==="short"&&a.scope==="full"&&o.version===2?
+      spoken[4]:o.headline;
+    if(a.triage.record || a.step==="work")return "Assessment recorded. Compare the open exposure with your next action.";
+    if(a.step==="triage")return "Signal path recorded. Check which handoffs still rely on assumptions.";
+    if(a.funding.release)return a.route==="current"?"Existing support limits recorded.":studyMoney(prototypeLedger(a).released)+" released · Check the work in scope.";
+    if(a.funding.proposal)return "Proposal submitted. Check the recorded scope and release separately.";
+    return "";
+  }
+  function describe(task){
+    const a=scenario==="prototype"?activePrototypeAttempt():null;
+    const id=a?.step||task.decisionId;
+    const name=id==="map"&&a.map.phase==="proof"?"proof":a?.route==="current"&&["funding","release","work"].includes(id)?"current":id;
+    const [title,advice,hint,why]=topics[name];
+    const rehearsal=id==="work"&&a.route!=="current"&&a.work.rehearsal!=="none";
+    const target=surface();
+    const mapStep=id==="map"?[a.map.exchanges?.length,a.map.draft?.from,a.map.draft?.to,a.map.evidencePlan?.selected,a.map.evidencePlan?.view].join(":"):"";
+    return {a,target,title,task,review:review(a),disabled:blocked(a),
+      advice:id==="1A"&&!planning.decision&&!reportingForDuty()?spoken[0]:rehearsal&&a.work.window?spoken[1]:advice,
+      hint:rehearsal?spoken[2]:hint,why:rehearsal?spoken[3]:why,
+      key:[task.slot,task.attempt,id,mapStep,task.substep,a?.step==="triage"?a.triage.draft?.stage:"",task.nextIntent].join("/")};
+  }
+  function clearMark(){
+    highlight?.classList.remove("advisor-mark");highlight=null;
+  }
+  function sync(task){
+    if(!task || !pbEnabled()){
+      if(panel.open)panel.close();
+      launcher.remove();source=null;context=null;return;
+    }
+    const c=describe(task),run=c.a||planning;
+    if(source!==run)lastReview=null;
+    if(source!==run||step!==c.key){
+      source=run;step=c.key;misses=0;seen=false;clearMark();
+      if(panel.open)panel.close();
+    }
+    context=c;
+    const host=c.target===office?office.querySelector(".side .panel"):c.target.querySelector(".voice-dock");
+    if(!host){launcher.remove();return;}
+    if(launcher.parentNode!==host)host.append(launcher);
+    const state=c.disabled?"away":seen?"ready":misses>=cues.failedChecksPerStep?"hint":c.review&&lastReview!==c.review?"review":"advice";
+    if(launcher.dataset.state===state)return;
+    launcher.dataset.state=state;
+    launcher.disabled=c.disabled;
+    label.textContent={away:"Unavailable",ready:"Senior PM",hint:"💡 Hint",review:"★ Review",advice:"● Ask me"}[state];
+    launcher.title=c.disabled?"Independent work or travel":"Consult the Senior PM";
+  }
+  function failed(){
+    if(!context||context.disabled||!activityDialog.open)return;
+    if(++misses===cues.failedChecksPerStep){seen=false;sync(currentInteractionTask());}
+  }
+  function locate(c){
+    const visible=(root,selectors)=>selectors.flatMap(s=>Array.from(root.querySelectorAll(s))).find(el=>!el.disabled&&el.getClientRects().length);
+    if(c.target===office)return objectiveAction;
+    if(c.target===dialog)return visible(dialog,["#advance-dialog","#responses button","button[aria-keyshortcuts]"])||title;
+    if(c.target===board)return visible(board,[".pb-hero button","#board-guide button","#board-nav button"])||boardNav;
+    const commands=names=>names.map(name=>'[data-c2-command="'+name+'"]');
+    const phases={
+      build:commands(["ov-guide-node","ov-guide-add","ov-pick","ov-node"]),
+      interpret:commands(["ov-answer"]),
+      drill:commands(["ov-trace-normal","ov-trace-interruption","ov-drill"]),
+      proof:commands(["ov-proof-method","ov-proof-keep","ov-proof-select"])
+    };
+    const fields={
+      work:c.a.work.action?['[data-c2-field="work.rehearsal"]','[data-c2-field="work.trigger"]']:['[data-c2-command="work-choice"]'],
+      map:phases[c.a.map.phase]||[],
+      triage:['[data-c2-command="rio-card"]','[data-c2-command="rio-rate"]','[data-c2-command="rio-owner-pick"]'],
+      result:['[data-c2-command^="ex-"]']
+    };
+    return visible(activityBody,['[aria-invalid="true"]',...(fields[c.a.step]||[]),'[data-c2-field]','[data-c2-command]'])||activityTitle;
+  }
+  function show(mode){
+    const c=context;
+    if(!c||c.disabled||!panel.open)return;
+    if(mode==="show"){
+      const el=locate(c);panel.close();clearMark();highlight=el;
+      el.classList.add("advisor-mark");el.focus({preventScroll:true});el.scrollIntoView({block:"center"});
+      el.addEventListener("blur",clearMark,{once:true});return;
+    }
+    for(const [id,b] of Object.entries(buttons))b.setAttribute("aria-pressed",String(id===mode));
+    if(mode==="review")lastReview=c.review;
+    copy.firstElementChild.textContent=mode==="review"?"Last recorded decision":c.title;
+    copy.lastElementChild.textContent=c[mode]||c.task.objective;
+    const text=copy.lastElementChild.textContent;
+    if(dialogueVoice?.dialog===panel)dialogueVoice.clear();
+    if(panel.open && dialogueVoice?.lookup.has(dialogueVoice.key("Senior PM",text))){
+      dialogueVoice.prepare("Senior PM",text,{surface:panel});
+    }
+  }
+  launcher.addEventListener("click",()=>{
+    sync(currentInteractionTask());if(!context||context.disabled||panel.open)return;
+    const state=launcher.dataset.state;
+    seen=true;held.clear();dialogueVoice?.pause();clearMark();
+    buttons.review.hidden=!context.review;
+    buttons.advice.textContent=({funding:"What competes for funds?",map:"Where do I start?",work:"What limits my plan?",result:"What did we prove?",brief:"How do I prepare?"})[context.a?.step]||"Ask for advice";
+    launcher.focus({preventScroll:true});panel.showModal();
+    show(state==="hint"?"hint":state==="review"?"review":"advice");
+    sync(currentInteractionTask());
+  });
+  panel.querySelector("header button").onclick=()=>panel.close();
+  panel.addEventListener("click",e=>{
+    if(e.target!==panel)return;
+    const r=panel.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close();
+  });
+  panel.addEventListener("keydown",e=>e.stopPropagation());
+  for(const [mode,b]of Object.entries(buttons))b.onclick=()=>show(mode);
+  return {sync,failed,isOpen:()=>panel.open,close:()=>{if(panel.open)panel.close();clearMark();source=null;}};
+}
+
+</script>
   <script>
 (function(root){
   'use strict';
@@ -5045,10 +5249,10 @@ function pbLog(){
   });
   const text=(node,value)=>{if(node.textContent!==String(value??''))node.textContent=String(value??'');};
   function descriptor(input){return Object.freeze({version:rules.version,...input});}
-  function mount({document,getTask,renderDashboard,openTask,voice,openOptions}){
+  function mount({document,getTask,renderDashboard,advisor,openTask,voice,openOptions}){
     const headers=new WeakMap();
     const render=()=>{
-      const task=getTask();if(!task)return;
+      const task=getTask();if(!task){advisor?.sync(null);return;}
       renderDashboard?.();
       text(document.getElementById('objective'),task.objective);
       text(document.getElementById('objective-note'),task.status);
@@ -5085,6 +5289,7 @@ function pbLog(){
         if(button.dataset.actionPrefix!==prefix)button.dataset.actionPrefix=prefix;
         if(button.title!==(currentRelease?'Existing-support limits only; no new funds released.':row[2]))button.title=currentRelease?'Existing-support limits only; no new funds released.':row[2];
       }
+      advisor?.sync(task);
       const active=document.activeElement,surface=active?.closest?.('dialog[open]');
       if(surface&&active.matches('[aria-invalid="true"]')){
         const r=active.getBoundingClientRect(),top=surface.querySelector('.interaction-task')?.getBoundingClientRect().bottom??0,bottom=surface.querySelector('.voice-dock')?.getBoundingClientRect().top??innerHeight;
@@ -5101,7 +5306,7 @@ function pbLog(){
     document.addEventListener('toggle',event=>{const surface=event.target.closest?.('dialog');if(event.target.tagName==='DETAILS'&&surface?.open&&!event.target.closest('.voice-dock'))voice?.enhance(surface,surface);},true);
     document.addEventListener('toggle',event=>{
       const surface=event.target;
-      if(surface.tagName!=='DIALOG'||!surface.open||!voice?.stableTransport)return;
+      if(surface.id==='advisor-panel'||surface.tagName!=='DIALOG'||!surface.open||!voice?.stableTransport)return;
       if(['school','options-dialog','modules-dialog','meeting-planner','resume-load-dialog'].includes(surface.id)){voice.pause();return;}
       if(voice.dialog!==surface){voice.clear();voice.dialog=surface;voice.enhance(surface,surface);}
     },true);
@@ -8842,6 +9047,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function closeGameViews() {
+      advisor.close();
       dialogueVoice?.clear();
       logFromCompletion = false;
       travel = null;
@@ -9342,11 +9548,11 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     portraitProfiles["Entry Hall"] = { voiceId: "narrator", offscreen: true };
     portraitProfiles["Program Office"] = portraitProfiles["Entry Hall"];
 
-    function drawSpeaker(speaker) {
+    function drawSpeaker(speaker, art = portraitArt) {
       const profile = portraitProfiles[speaker];
       const pixel = (x, y, width, height, color) => {
-        portraitArt.fillStyle = color;
-        portraitArt.fillRect(x, y, width, height);
+        art.fillStyle = color;
+        art.fillRect(x, y, width, height);
       };
       const background = profile?.back ?? "#496763";
       pixel(0, 0, 72, 72, background);
@@ -9428,6 +9634,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         pixel(31, 52, 11, 5, "#273e47");
         pixel(25, 57, 23, 3, "#273e47");
       }
+      if (art !== portraitArt) return;
       const portrait = portraitCanvas.parentElement;
       portrait.classList.remove("speaking");
       void portrait.offsetWidth;
@@ -10426,6 +10633,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     window.addEventListener("keydown", event => {
+      if (advisor.isOpen()) return;
       if (event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
       if (office.hidden || (isStakeholderOpen() || isReturnReviewOpen() || resumeCodes?.loadDialog.open || optionsDialog.open || modulesDialog.open) || board.open || meetingPlanner.open || completionDialog.open || activityDialog.open || travel) return;
       const key = event.key.toLowerCase();
@@ -10559,7 +10767,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         dx += keyMap[key][0];
         dy += keyMap[key][1];
       }
-      const worldPaused = resumeCodes?.loadDialog.open || dialog.open || board.open || meetingPlanner.open || completionDialog.open || activityDialog.open || optionsDialog.open || modulesDialog.open || isStakeholderOpen() || isReturnReviewOpen();
+      const worldPaused = advisor.isOpen() || resumeCodes?.loadDialog.open || dialog.open || board.open || meetingPlanner.open || completionDialog.open || activityDialog.open || optionsDialog.open || modulesDialog.open || isStakeholderOpen() || isReturnReviewOpen();
       if (!office.hidden && !worldPaused) wander(movementElapsed);
       if (travel && !office.hidden && !worldPaused) {
         const arrived = travel.tracks.map(track => advanceWalk(track, movementElapsed * 200)).every(Boolean);
@@ -13698,7 +13906,19 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const button = event.target.closest("[data-c2-command]");
       if (!button || !activityDialog.open) return;
       const { c2Command, value } = button.dataset;
+      const a=activePrototypeAttempt(), step=a.step;
+      const guided=a.map.draft, linkCount=a.map.exchanges?.length;
+      const sender=guided?.from, receiver=guided?.to;
       prototypeActivityAction(c2Command, value, c2Command + "|" + value);
+      if (!activityDialog.open || a.step!==step) return;
+      const draft=a.triage.draft;
+      if ((c2Command===step && (activityStatus.textContent || a.map.error)) ||
+          (c2Command==="rio-lock" && !draft?.sortLocked) ||
+          (["rio-save","rio-record"].includes(c2Command) && draft?.errors.length) ||
+          (c2Command==="deal-lock" && !a.funding.owners.locked) ||
+          (c2Command==="ov-guide-node" && sender===a.map.draft.from && receiver===a.map.draft.to) ||
+          (c2Command==="ov-guide-add" && linkCount===a.map.exchanges.length) ||
+          (c2Command==="ov-proof-keep" && a.map.evidencePlan?.errors.length)) advisor.failed();
     });
 
     function updatePrototypeField(event) {
@@ -14187,7 +14407,8 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       const next=nextBriefAction();
       return MilAcqInteraction.descriptor({...common,title:"Ground-test practice",objective:"Decide whether to take the ground-test slot",status:next.message,nextIntent:"Open the ground-test board",substep:boardState.hold?"hold":progress.briefed?"recorded":"readiness",decisionId:"ground-brief",actionType:"Recommend / Coordinate",authority:"Network owner confirms access; Senior PM records go or hold",blockedReason:remainingEvidence().length?next.message:""});
     }
-    const refreshInteractionChrome=MilAcqInteraction.mount({document,renderDashboard:mountProgramDashboard(),getTask:currentInteractionTask,voice:dialogueVoice,
+    const advisor=mountAdvisor();
+    const refreshInteractionChrome=MilAcqInteraction.mount({document,advisor,renderDashboard:mountProgramDashboard(),getTask:currentInteractionTask,voice:dialogueVoice,
       openTask(){closeGameViews();objectiveAction.click();},
       openOptions(){optionsDialog.showModal();document.getElementById("voice-enabled").focus();}
     });
