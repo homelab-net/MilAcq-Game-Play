@@ -4782,6 +4782,249 @@ function mountProgramDashboard(){
 }
 
 </script>
+  <style>
+#program-board.pb-active{width:min(1180px,97vw);height:96vh;height:96dvh;margin:auto;border:2px solid #537789;font:16px/1.4 system-ui}
+.pb-active .board-tray,.pb-active #board-kpis,.pb-active.pb-main #board-guide,.pb-active.pb-main .interaction-task [data-task-status],.pb-active.pb-main .interaction-task [data-task-objective]{display:none}
+.pb-active .interaction-task,.pb-active .interaction-task-next{display:flex;align-items:center;flex-wrap:wrap;padding:3px 10px;gap:8px}
+.pb-active .board-shell{padding:10px clamp(10px,2vw,26px);scroll-padding:10px}
+.pb-active .board-top{padding:0;border:0;align-items:center}
+.pb-active .board-top>div:first-child{display:grid;gap:4px}
+#program-board.pb-active #board-title{font:700 21px system-ui;transform:none}
+#program-board.pb-active #board-nav{display:flex;flex-wrap:wrap;background:#162d3d;gap:4px;padding:4px;margin:6px 0;border:0}
+#program-board.pb-active #board-nav button{transform:none;font:600 15px system-ui;color:#dbebf5;background:none;border:0;border-bottom:3px solid transparent;border-radius:0;box-shadow:none;padding:9px 13px}
+#program-board.pb-active #board-nav button:is(:hover,[aria-pressed=true]){background:#264658;color:#acedd4;border-bottom-color:#99e1c4}
+#program-board.pb-main .board-shell{background:#101f2c;color:#eff5fa}
+#program-board.pb-main :is(#board-context,#board-title,#board-feedback){color:#e2f0fb}
+#program-board.pb-main #board-heading{color:#eff5fa;position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#program-board.pb-main #board-feedback:empty{display:none}
+.pb-pair,.pb-stats,.pb-rail{display:grid;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.pb-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pb-rail{grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;font-size:13px;text-align:center}
+.pb-rail div{padding:8px 2px;background:#23394a;color:#c4d6e1}
+.pb-rail b{display:block;font-size:20px}
+.pb-rail [aria-current]{background:#9de1c6;color:#102333}
+.pb-hero,.pb-row,#program-board .pb-record{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;background:#1b3344;border:1px solid #405f72;border-radius:7px;overflow-wrap:anywhere;color:#eff5fa}
+.pb-hero{background:linear-gradient(110deg,#263f51,#132b3a);border-left:6px solid #ffd283}
+.pb-hero svg{flex-shrink:0}
+.pb-hero small,.pb-row small{color:#9de1c6;font:bold 13px system-ui;letter-spacing:.05em;text-transform:uppercase}
+.pb-hero small,.pb-warn small{color:#ffda93}
+#program-board .pb-hero h4{font:700 clamp(21px,2vw,29px)/1.2 system-ui;color:#f0f7ff;margin:7px 0 14px}
+.pb-row strong{flex:1}
+.pb-pair .pb-row,.pb-stats .pb-row{display:grid;align-content:start;gap:5px;justify-items:start}
+.pb-stats strong{font-size:19px}
+#program-board :is(.pb-hero,.pb-row) button{background:#9de1c6;color:#0a2331;padding:10px 14px;border:0;border-radius:5px;font:700 16px/1.35 system-ui}
+#program-board .pb-row button{background:transparent;color:#a2e8d3;padding:6px 0;text-decoration:underline;text-underline-offset:4px}
+#program-board :is(.pb-hero,.pb-row) button:hover{background:#ffda93;color:#102333}
+#program-board.pb-active :is(#board-nav button,.pb-record>summary,.pb-row button,.pb-hero button,#board-title):focus-visible{outline:3px solid #ffda93;outline-offset:1px}
+#program-board .pb-record{display:block;padding:0}
+.pb-record>summary{cursor:pointer;padding:14px;font-weight:700}
+.pb-record>div{padding:14px;background:#f8f8ef;color:#203842;display:grid;gap:10px}
+@media(max-width:900px){.pb-rail{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:650px){
+.pb-active .interaction-task>div:first-child,.pb-hero svg{display:none}
+.pb-active .interaction-task-next{flex:1;max-width:none;justify-content:space-between}
+.pb-pair{grid-template-columns:1fr}.pb-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pb-row{display:grid;justify-items:start;gap:5px;padding:10px}.pb-rail{overflow-wrap:anywhere;font-size:11px}
+#program-board.pb-active #board-nav button{padding:8px;font-size:14px}
+}
+#program-board.pb-main #close-board{background:#294358;color:#eff5fa;transform:none}
+.pb-active .interaction-task-next{max-width:none}
+#program-board.pb-main .interaction-task [data-task-open],.pb-active.pb-main .interaction-task small,.pb-active.pb-main .dash-top span{display:none}
+.pb-active.pb-main .interaction-task-next{margin-left:auto}
+#program-board.pb-main #board-meeting{transform:none;background:#264658;color:#e1edf5;border-color:#527587}
+.pb-log-note{background:#eef3ec;color:#203842;padding:10px 14px;border-radius:5px}
+#program-board.pb-main #board-page>.board-actions,#program-board.pb-main #board-page>.rr-actions{justify-content:flex-start;flex-wrap:wrap;margin:0}
+#program-board.pb-main #board-page>.board-actions button,#program-board.pb-main #board-page>.rr-actions button{transform:none}
+#program-board.pb-active[open]{display:flex;flex-direction:column}
+.pb-active .board-frame{flex:1;min-height:0;height:auto}
+.pb-active>.voice-dock,.pb-active>.interaction-task{flex:none}
+
+</style>
+  <script>
+"use strict";
+// Read-only navigation. The original activity handlers own every transition.
+function pbEnabled(){
+  return scenario==="planning" ? activeSlot==="campaign" : scenario==="prototype" && !isRioPractice();
+}
+function pbPages(){
+  const second=scenario==="prototype";
+  return {
+    overview:["Home",pbHome], decisions:["Decisions",pbDecisions], timeline:["Timeline",pbTimeline],
+    records:["Records",pbRecords], leadership:["Leadership brief",pbBrief],
+    [second?"prototype-log":"planning-log"]:["Decision log",pbLog]
+  };
+}
+function pbSync(page){
+  board.classList.toggle("pb-main",["overview","decisions","timeline","records","leadership","planning-log","prototype-log"].includes(page));
+  if(["requirement","funding"].includes(page)) boardNav.querySelector('[data-section="records"]').setAttribute("aria-pressed","true");
+  board.querySelector(".board-shell").scrollTop=0;
+}
+function pbDetail(id){
+  showBoardPage("records");
+  const item=Array.from(boardPage.querySelectorAll("[data-pb-record]")).find(el=>el.dataset.pbRecord===id);
+  if(item){
+    item.open=true;
+    item.firstElementChild.focus();
+    item.scrollIntoView({block:"start"});
+  }
+}
+function pbLink(label,id){
+  return boardButton(escapePrototype(label)+" →","pb-detail",id);
+}
+function pbNow(){
+  if(scenario==="planning"){
+    const g=planningGuide(),done=studyReviewIsRouted();
+    const question=done?"Package endorsed for routing":planning.study.stage==="strategy" || planning.study.funding?
+      "Which path should the director endorse?":planning.study.stage==="funding" || requirementDraftIsRecorded()?
+      "Which option can we afford?":planning.decision?"How will the crew prove it works?":"Which crew problem comes first?";
+    return {question,done,stage:planningChapterLabel().split(" · ")[0],button:boardButton(escapePrototype(g.label)+" →",g.action,g.scene??g.page)};
+  }
+  const a=activePrototypeAttempt(),done=a.step==="debrief";
+  const question={
+    funding:a.route==="current"?"What can existing support cover?":"What should we fund?",
+    release:a.route==="current"?"Which support limits apply?":a.funding.review?.scopeDecision?.status==="pending"?"Will leadership accept this scope?":"What can Finance release?",
+    map:"Can the signal reach the crew?",triage:"What could interrupt service?",
+    work:a.route==="current"?"Which check fits the shift?":"What fits the budget and schedule?",
+    result:"Who should follow up?",brief:a.route==="reuse"?"Can the squadron rely on this provider?":"What should leadership do next?"
+  }[a.step]||prototypeExitLabel(a.brief.disposition,a);
+  return {a,done,question,stage:(prototypeRun.fullReplay?"Practice · ":prototypeRun.entry.origin==="Prepared assignment"?"Assigned · ":"")+prototypeRouteLabel(a),
+    button:done?boardButton("Review outcome →","page","prototype-log"):boardButton(escapePrototype(prototypeNextLabel(a))+" →","prototype-activity")};
+}
+function pbHero({stage,question,button,done}){
+  return `<div class="pb-hero"><div><small>${done?"✓ Recorded":"◆ Your turn"} · ${escapePrototype(stage)}</small>
+    <h4>${escapePrototype(question)}</h4>${button}</div>
+    <svg width="96" height="88" viewBox="0 0 24 22" aria-hidden="true" shape-rendering="crispEdges">
+    <path fill="#8dbacc" d="M1 1h22v15H14v2h5v2H5v-2h5v-2H1z"/><path fill="#102333" d="M2 2h20v13H2z"/>
+    <path fill="#99e1c4" d="M3 9h3V6h2v5h1V8h5v1h-4v3H7V8H7v2H3z"/><path fill="#ffd283" d="M17 4h2v5h-2zm0 6h2v2h-2z"/></svg></div>`;
+}
+function pbRow(label,value,link="",warn=false){
+  return `<div class="pb-row${warn?" pb-warn":""}"><small>${escapePrototype(label)}</small><strong>${escapePrototype(value)}</strong>${link}</div>`;
+}
+function pbHome(){
+  const now=pbNow(),a=now.a,o=a?.work.outcome;
+  let cards=programSummary().cards;
+  if(o && a.route!=="current"){
+    const l=prototypeLedger(a);
+    cards=[["Released",studyMoney(l.released)],["Obligated",studyMoney(l.obligated)],["Remaining",studyMoney(l.balance)],cards[2]];
+  }
+  const stats=cards.map(([k,v,,warn])=>pbRow(k,v,"",warn)).join("");
+  const links=a ? pbRow(o?"Observed":"Draft requirement",o?.evidence||o?.headline||prototypeRun.entry.requirement?.label||"Review assignment",pbLink(o?"See result":"Trace need",o?"result":"need"),!!o)
+    +pbRow(o?"Follow-up":"Source",o?pbReached(a,"brief")?a.work.followOwner:"Assign owner":prototypeRun.entry.origin,pbLink(o?"Open work":"View assignment",o?"result":"entry"))
+    :pbRow("Crew",planning.decision?.need||"Receiving squadron",pbLink("Inspect observations","need"))
+    +pbRow("Next review",cards[3][2],boardButton("View decisions →","page","decisions"));
+  return pbHero(now)+'<div class="pb-stats">'+stats+'</div><div class="pb-pair">'+links+'</div>';
+}
+function pbReached(a,step){
+  const order=Object.keys(prototypeSteps);
+  return order.indexOf(a.step)>=order.indexOf(step);
+}
+function pbHistory(a){
+  if(!a){
+    const f=planning.study.funding;
+    return [
+      planning.decision && ["1.1 · Priority",priorities[planning.decision.priority].label,"need"],
+      planning.requirement && ["1.2 · Recorded requirement",planning.requirement.label,"requirement"],
+      f && ["1.3 · Proposal",studyOptions[f.option].label,"funding"],
+      studyReviewIsRouted() && ["1.4 · SPD","Endorsed for routing","planning-log"]
+    ].filter(Boolean);
+  }
+  const e=prototypeRun.entry;
+  return [
+    [e.origin,e.requirement?.label||"Entry record","need"],
+    a.funding.proposal && ["2.1 · Proposal","Funding request","finance"],
+    a.funding.release && ["2.1 · Finance",a.route==="current"?"Existing support":studyMoney(prototypeLedger(a).released)+" released","finance"],
+    pbReached(a,"triage") && ["2.2 · OV-1","Signal path","map"],
+    pbReached(a,"work") && ["2.2 · Risks and issues","Assessment recorded","map"],
+    a.work.outcome && ["2.3 · Execution",a.work.outcome.headline,"result"],
+    a.brief.disposition && ["2.4 · Leadership",prototypeExitLabel(a.brief.disposition,a),"prototype-log"]
+  ].filter(Boolean);
+}
+function pbHistoryRow([k,v,id]){
+  const page=["requirement","funding","planning-log","prototype-log"].includes(id);
+  return pbRow("✓ "+k,v,page?boardButton("Review →","page",id):pbLink("Inspect",id));
+}
+function pbDecisions(){
+  const now=pbNow(),a=now.a;
+  let pending="";
+  if(a?.work.outcome)pending+=pbRow("Follow-up",pbReached(a,"brief")?a.work.followOwner:"Owner needed",pbLink("See work","result"),true);
+  if(a && !now.done)pending+=pbRow("Pending · Leadership","Portfolio decision",boardButton("Review brief →","page","leadership"));
+  if(!a && !now.done)pending+=pbRow("Pending · "+programSummary().cards[3][1],programSummary().cards[3][2],boardButton("Review brief →","page","leadership"));
+  return pbHero(now)+pending+pbHistory(a).reverse().map(pbHistoryRow).join("");
+}
+function pbTimeline(){
+  const {a,stage,button}=pbNow(),linked=a && prototypeRun.entry.origin==="Chapter 1 campaign";
+  const chapters=["Planning","Prototype","Integration","Ground test","Launch","Orbit test","Acceptance","Transfer","Unplanned","Unplanned"];
+  const rail=chapters.map((label,i)=>{
+    const here=i===Number(!!a);
+    return '<div '+(here?'aria-current="step"':'')+'><b>'+(i+1)+'</b>'+label+'<br>'+(here?"Current":i===0?linked?"Inherited":"Separate":"Future")+'</div>';
+  }).join("");
+  return '<div class="pb-rail">'+rail+'</div>'+pbRow("◆ Current",stage,button,true)+
+    (a && prototypeRun.attempts.length>1?pbRow("Previous attempt","Retained",boardButton("View history →","page","prototype-log")):"")+
+    pbHistory(a).map(pbHistoryRow).join("");
+}
+function pbRecord(id,label,html){
+  return '<details class="pb-record" data-pb-record="'+id+'"><summary>'+label+'</summary><div>'+html+'</div></details>';
+}
+function pbRecords(){
+  if(scenario==="planning")return pbRecord("need","Crew observations & priority",planningPanel())+
+    pbRow("Requirement",planning.decision && draftCriterion()?draftCriterion().label+(requirementDraftIsRecorded()?" · recorded":" · draft"):"No target selected",boardButton("Open draft →","page","requirement"))+
+    pbRow("Funding",planning.study.funding?"Proposal recorded":"Planning",boardButton("Open proposal →","page","funding"));
+  const a=activePrototypeAttempt(),w=a.work,o=w.outcome,l=prototypeLedger(a);
+  const lines=values=>values.filter(Boolean).map(v=>"<p>"+escapePrototype(v)+"</p>").join("");
+  return pbRecord("entry","Assignment & authority",prototypeEntryRecordView(a))+
+    pbRecord("need","Crew need & requirement",prototypeRequirementDetail())+
+    pbRecord("finance","Funding & schedule",lines(["Released "+studyMoney(l.released)+" · Obligated "+studyMoney(l.obligated)+" · Spent "+studyMoney(l.spent)+" · Remaining "+studyMoney(l.balance)])+
+      (o?"<p>"+prototypeMarginReadout(a)+"</p>":"")+prototypeProposalRecord(a))+
+    pbRecord("map","OV-1 & risk assessment",(pbReached(a,"triage")?lines(['Signal path recorded'])+prototypeMapAssumptionsView(a):"")+
+      (pbReached(a,"work")?lines([a.triage.condition,a.triage.consequence,a.triage.issueOwner && "Issue owner · "+a.triage.issueOwner]):"<p>Assessment pending</p>")+
+      (a.brief.disposition?prototypeRegisterPanel(a):""))+
+    pbRecord("result","Execution & follow-up",o?lines([o.headline,o.evidence,o.rehearsalResult,o.coverage,
+      pbReached(a,"brief")?executionFollowText(a):w.followUp && "Draft · "+w.followUp,
+      w.followUpBuild?.record && "Your interpretation · "+w.followUp]):"<p>No result recorded</p>");
+}
+function pbBrief(){
+  const now=pbNow(),a=now.a,o=a?.work.outcome;
+  const need=a?prototypeRun.entry.need:planning.decision?.need;
+  let rows=pbRow("Mission",need||"Identify the crew’s priority",pbLink("Source","need"));
+  if(a){
+    const l=prototypeLedger(a);
+    rows+=pbRow("Resources",a.route==="current"?"Existing support only":a.funding.release?studyMoney(l.obligated)+" obligated · "+studyMoney(l.balance)+" remaining":"Release pending",pbLink("Funding","finance"));
+    rows+=pbRow("Evidence",o?.evidence||o?.headline||"No execution result",pbLink("Source","result"),!o);
+    if(o)rows+=pbRow("Follow-up",pbReached(a,"brief")?a.work.followOwner:"Unassigned",pbLink("Action","result"));
+  }else rows+=pbHistory(a).slice(1).map(pbHistoryRow).join("");
+  return pbHero(now)+rows;
+}
+
+// Keep original assessment markup and return commands intact. Only the
+// record bodies collapse, so returning a study never requires reading a score.
+function pbLog(){
+  const now=pbNow(),a=now.a;
+  const source=document.createElement("template");
+  source.innerHTML=a?prototypeLogPanel():planningLogPanel();
+  const panels=Array.from(source.content.children);
+  const actions=panels.filter(node=>node.matches(".board-actions,.rr-actions"));
+  const records=panels.filter(node=>!actions.includes(node));
+  const headline=now.done?now.question:"Review your decisions";
+  const revision=source.content.querySelector('[data-action="prototype-restart"]');
+  revision?.remove();
+  const next=revision?revision.outerHTML:now.done?boardButton("Back to Home →","page","overview"):now.button;
+  let html=pbHero({...now,question:headline,button:next});
+  if(a?.brief.disposition==="return")html+=pbRow("New assignment","The revised study needs its own funding decision.",pbLink("Original result","result"),true);
+  if(!a && planning.decision)html+=pbRow("Crew priority",priorities[planning.decision.priority].label,pbLink("Evidence","need"));
+  html+=actions.map(node=>node.outerHTML).join("");
+  if(!a)return html+pbRecord("planning-history","Chapter 1 decisions, practice scores & replay",records.map(node=>node.outerHTML).join(""));
+  let index=0;
+  for(const node of records){
+    if(node.matches(".c2-log")){
+      const attempt=prototypeRun.attempts[index++];
+      const label="Attempt "+index+" · "+prototypeExitLabel(attempt.brief.disposition,attempt)+" · Evidence & practice assessment";
+      html+=pbRecord("attempt-"+index,escapePrototype(label),node.outerHTML);
+    }else html+='<div class="pb-log-note">'+node.outerHTML+'</div>';
+  }
+  return html;
+}
+
+</script>
   <script>
 (function(root){
   'use strict';
@@ -7914,13 +8157,16 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     function currentBoardPages() {
+      if (pbEnabled()) return {...(scenario === "prototype" ? prototypeBoardPages : planningPages), ...pbPages()};
       if (scenario === "prototype") return prototypeBoardPages;
       if (scenario === "ground-test") return boardPages;
       return activeSlot === "replay" ? practicePages : planningPages;
     }
 
     function setupBoardNavigation() {
-      boardNav.replaceChildren(...Object.entries(currentBoardPages()).map(([key, [label]]) => {
+      board.classList.remove("pb-main");
+      board.classList.toggle("pb-active", pbEnabled());
+      boardNav.replaceChildren(...Object.entries(pbEnabled() ? pbPages() : currentBoardPages()).map(([key, [label]]) => {
         const button = document.createElement("button");
         button.className = "board-button";
         button.type = "button";
@@ -7973,6 +8219,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       boardPage.innerHTML = `<h3 id="board-heading" tabindex="-1">${title}</h3>${render()}` + (inPlanning && page === "overview" ? missionRecapView() : "");
       dialogueVoice?.enhance(boardPage, board);
       for (const button of boardNav.children) button.setAttribute("aria-pressed", String(button.dataset.section === page));
+      if (pbEnabled()) pbSync(page);
       boardFeedback.textContent = message;
       if (page === "risk") {
         const key = boardState.risk;
@@ -8143,6 +8390,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
     }
 
     const boardActions = {
+      "pb-detail": pbDetail,
       page: key => showBoardPage(key, "", true),
       "planning-conversation": scene => leaveBoardFor(scene, planningConversationRoom(scene)),
       "planning-brief": () => leaveBoardFor(planningReviewScene(), "brief"),
@@ -13789,7 +14037,7 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         if (focus) document.querySelector("#board-heading").focus(); return;
       }
       const ledger = prototypeLedger(attempt);
-      if (!Object.hasOwn(prototypeBoardPages, page)) page = "overview";
+      if (!Object.hasOwn(currentBoardPages(), page)) page = "overview";
       currentBoardPage = page;
       document.querySelector("#board-meeting").hidden = attempt.step === "debrief";
       document.querySelector("#board-kpis").innerHTML = '<div><dt>Route</dt><dd>' +
@@ -13801,10 +14049,11 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         escapePrototype(prototypeSteps[attempt.step][1]) + '</p></div>' +
         (attempt.step === "debrief" ? (page === "prototype-log" ? "" : boardButton("Open Decision Log", "page", "prototype-log")) :
           boardButton(prototypeNextLabel(attempt), "prototype-activity"));
-      const [title, render] = prototypeBoardPages[page];
+      const [title, render] = currentBoardPages()[page];
       boardPage.innerHTML = '<h3 id="board-heading" tabindex="-1">' + title + '</h3>' + render();
       dialogueVoice?.enhance(boardPage, board);
       for (const button of boardNav.children) button.setAttribute("aria-pressed", String(button.dataset.section === page));
+      if (pbEnabled()) pbSync(page);
       boardFeedback.textContent = message;
       if (focus) document.querySelector("#board-heading").focus();
     }
