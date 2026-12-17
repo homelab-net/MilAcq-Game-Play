@@ -744,9 +744,10 @@
       <h1 id="game-title" class="game-wordmark" aria-label="MilAcq">Mil<span>Acq</span></h1>
       <p class="game-subtitle">Space Acquisition Campaign</p>
       <nav class="title-actions" aria-label="Main menu">
-        <button class="title-choice primary" type="button" id="new-game">Start Chapter 1</button>
+        <button class="title-choice primary" type="button" id="new-game">Start officer training</button>
         <button class="title-choice primary" type="button" id="resume-game" hidden>Continue Chapter 1</button>
         <p class="title-progress" id="title-progress"></p>
+        <button class="title-choice" type="button" id="revisit-otc" hidden>Revisit officer training</button>
         <div class="title-secondary">
           <button class="title-choice" type="button" id="open-modules" aria-haspopup="dialog">Modules</button>
           <button class="title-choice" type="button" id="game-options" aria-haspopup="dialog">Options</button>
@@ -763,7 +764,7 @@
         <h3>Chapter 1 · Planning and requirements</h3>
         <p class="module-state" id="campaign-state">Ready</p>
         <p class="module-detail" id="campaign-detail"></p>
-        <button class="title-choice primary" type="button" id="campaign-module">Start Chapter 1</button>
+        <button class="title-choice primary" type="button" id="campaign-module">Start officer training</button>
       </li>
       <li class="module-card">
         <h3>Chapter 1.1 · Practice replay</h3>
@@ -844,7 +845,6 @@
     <div id="game-tools" role="group" aria-label="Game controls">
       <b class="game-brand">MilAcq</b>
       <span id="chapter-status">Chapter 1.1 · Planning</span>
-      <span class="training-label">Chapter 0 · Training · Not saved</span>
       <button type="button" id="save-game">Save</button>
       <button type="button" id="game-settings">Settings</button>
       <button type="button" id="game-fullscreen">Fullscreen</button>
@@ -1010,7 +1010,7 @@ function mount(hooks){
  const loadOpen=d.createElement('button');loadOpen.type='button';loadOpen.className='title-choice';loadOpen.id='load-resume-code';loadOpen.textContent='Load with a resume code';title.append(loadOpen);
  const bar=d.createElement('section');bar.id='resume-header';bar.setAttribute('aria-label','Online checkpoint');bar.innerHTML='<strong id="resume-identity"></strong><label for="resume-code">Resume code</label><input id="resume-code" readonly aria-label="Resume code"><button type="button" id="copy-resume-code">Copy code</button><button type="button" id="retry-online-save">Save online</button><small id="resume-online-status" role="status" aria-live="polite"></small>';
  d.getElementById('office').prepend(bar);
- const dialog=d.createElement('dialog');dialog.id='resume-load-dialog';dialog.className='menu-dialog';dialog.setAttribute('aria-labelledby','resume-load-heading');dialog.innerHTML='<h2 id="resume-load-heading">Load with a resume code</h2><form id="resume-find-form"><label for="resume-load-input">Resume code</label><input id="resume-load-input" autocomplete="off" spellcheck="false"><p>Anyone with the code can load that saved run.</p><button type="submit" id="find-resume-code">Find saved run</button></form><p id="resume-load-status" role="status" aria-live="polite"></p><section id="resume-preview" hidden><h3 id="resume-preview-name"></h3><p id="resume-preview-checkpoint"></p><p id="resume-preview-time"></p><p>Load this checkpoint and replace this browser’s current run. Cancel keeps your current work.</p><button type="button" id="confirm-resume-load">Load saved run</button></section><button type="button" id="cancel-resume-load">Keep current game</button>';
+ const dialog=d.createElement('dialog');dialog.id='resume-load-dialog';dialog.className='menu-dialog';dialog.setAttribute('aria-labelledby','resume-load-heading');dialog.innerHTML='<h2 id="resume-load-heading">Load with a resume code</h2><form id="resume-find-form"><label for="resume-load-input">Resume code</label><input id="resume-load-input" autocomplete="off" spellcheck="false"><p>Anyone with the code can load that saved run.</p><button type="submit" id="find-resume-code">Find saved run</button></form><p id="resume-load-status" role="status" aria-live="polite"></p><section id="resume-preview" hidden><h3 id="resume-preview-name"></h3><p id="resume-preview-checkpoint"></p><p id="resume-preview-time"></p><p id="resume-load-effect"></p><button type="button" id="confirm-resume-load">Load saved run</button></section><button type="button" id="cancel-resume-load">Keep current game</button>';
  d.body.append(dialog);
  const q=id=>d.getElementById(id),status=q('resume-online-status'),input=q('resume-code'),copy=q('copy-resume-code'),loadStatus=q('resume-load-status');
  let timer=0,inFlight=false,dirty=false,forceNext=false,generation=0,lastUpload=0,lastSnapshot='',saved=null,preview=null,lookup=0,owner=hooks.currentIdentity();
@@ -1029,7 +1029,7 @@ function mount(hooks){
   if(!hooks.active())return;
   if(owner!==hooks.currentIdentity()){owner=hooks.currentIdentity();generation++;saved=null;lastSnapshot='';lastUpload=0;if(timer)clearTimeout(timer);timer=0;}
   if(force)forceNext=true;
-  dirty=true;render('Saved in this browser; online save pending. '+priorMessage());
+  dirty=true;render('Online save pending. '+priorMessage());
   if(force||!timer)schedule(force);
  }
  async function upload(){
@@ -1054,7 +1054,7 @@ function mount(hooks){
   const code=normalizeCode(q('resume-load-input').value);if(!new RegExp('^[a-f0-9]{'+P.tokenBytes*2+'}$').test(code)){loadStatus.textContent='Check the full resume code and try again.';return;}
   try{
    hooks.flush();const baseline=hooks.currentSignature();const result=await request({operation:'load',code});const snapshot=await decodeSnapshot(result.payload);hooks.validate(snapshot);
-   if(token!==lookup||!dialog.open)return;preview={code,snapshot,baseline};q('resume-preview-name').textContent=snapshot.studentName;q('resume-preview-checkpoint').textContent=hooks.label(snapshot);q('resume-preview-time').textContent='Saved '+new Date(result.createdAt).toLocaleString();q('resume-preview').hidden=false;loadStatus.textContent='Saved run found. Review it before loading.';
+   if(token!==lookup||!dialog.open)return;preview={code,snapshot,baseline};q('resume-load-effect').textContent=snapshot.activeSlot==='otc'?'Replace training only. Your campaign stays as it is.':'Load this checkpoint and replace this browser’s campaign and practice modules. Cancel keeps your current work.';q('resume-preview-name').textContent=snapshot.studentName;q('resume-preview-checkpoint').textContent=hooks.label(snapshot);q('resume-preview-time').textContent='Saved '+new Date(result.createdAt).toLocaleString();q('resume-preview').hidden=false;loadStatus.textContent='Saved run found. Review it before loading.';
   }catch(e){if(token===lookup&&dialog.open)loadStatus.textContent=e.message||'The saved run is unavailable. Your current game is safe.';}
  });
  q('confirm-resume-load').addEventListener('click',()=>{
@@ -1062,7 +1062,7 @@ function mount(hooks){
   try{
    hooks.flush();if(hooks.currentSignature()!==preview.baseline)throw Error('Your current work changed. Find the saved run again before replacing it.');
    const chosen=preview;generation++;dirty=false;if(timer)clearTimeout(timer);timer=0;
-   hooks.restore(chosen.snapshot);saved={code:chosen.code,label:hooks.label(chosen.snapshot)};lastSnapshot=JSON.stringify(hooks.getSnapshot());lastUpload=Date.now();dirty=false;dialog.close();render('Loaded saved checkpoint · '+saved.label+'.');
+   hooks.restore(chosen.snapshot);owner=hooks.currentIdentity();saved={code:chosen.code,label:hooks.label(chosen.snapshot)};lastSnapshot=JSON.stringify(hooks.getSnapshot());lastUpload=Date.now();dirty=false;dialog.close();render('Loaded saved checkpoint · '+saved.label+'.');
   }catch(e){loadStatus.textContent=e.message;}
  });
  copy.addEventListener('click',async()=>{if(!saved)return;try{await root.navigator.clipboard.writeText(formatCode(saved.code));text(status,'Resume code copied.');}catch{input.focus();input.select();text(status,'Select and copy the full resume code.');}});
@@ -4484,133 +4484,305 @@ function replacedCarryDraftsView(a){return (a.carryForward?.archives??[]).map((v
 
 </style>
   <style>
-#school{width:min(1040px,95vw);max-height:94vh;background:var(--panel);color:var(--text);border:1px solid #6d8aa1;border-radius:16px;padding:0;font:18px/1.45 "Segoe UI",sans-serif}
-#school::backdrop{background:#071421eb}
-#school header,#school footer,#school nav,#school .plans,#school .shifts{display:flex;align-items:center;gap:14px}
-#school header{background:#101c26;color:var(--mint);padding:14px 30px;font-weight:700;justify-content:space-between;font-size:15px;letter-spacing:1.5px}
-#school section{padding:22px 30px}
-#school h2{margin:0;font-size:30px;outline:none}
-#school p{color:#dcecef;margin:14px 0}
-#school nav,#school .plans{align-items:stretch;margin:18px 0}
-#school button{color:var(--amber);background:transparent;padding:8px 12px;border:1px solid #627986;border-radius:6px;font-weight:600}
-#school button:hover{border-color:white;text-decoration:underline}
-#school button:focus-visible{outline:3px solid white;outline-offset:3px}
-#school nav button{flex:1;text-align:left;background:#263f50;border:0;border-top:4px solid #84a2b3;color:white}
-#school button.primary,#school button.current{background:var(--mint);color:#102721;border-color:var(--mint)}
-#school small{display:block;color:var(--mint);font:bold 14px/1.6 system-ui;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px}
-#school nav small{color:inherit;margin:0}
-#school article,#school .shifts b{flex:1;background:#101e28;border:1px solid #48616b;border-radius:10px;padding:17px 20px}
-#school .shifts{color:var(--mint);margin:14px 0}
-#school .late,#school [role=status]{color:var(--amber)}
-#school footer span{margin-right:auto;color:#ccd9df;font-size:16px}
-#school .orders{text-align:center;background:linear-gradient(145deg,#25445c,#0e1d2a);border:1px solid #64879c;border-radius:10px;padding:16px;margin-top:16px}
-#school .orders canvas{margin-inline:auto;width:144px;height:132px;image-rendering:pixelated}
-#school h3{color:var(--amber);font:34px Georgia;margin:8px}
+#school{background:#0e1d2a;color:#f0f7fc;font:16px/1.4 "Segoe UI",sans-serif}
+#school::backdrop{background:#071421f5}
+#otc-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);padding:10px;gap:10px;flex:1;min-height:0}
+.otc-picture,#otc-stage aside{min-width:0;background:#101b25;border:1px solid #476880;border-radius:8px;overflow:auto}
+.otc-picture{display:grid;align-items:safe center;background:linear-gradient(#142735,#0c1822)}
+.otc-map{cursor:pointer}
+.otc-map svg{display:block;width:100%;height:auto}
+#otc-stage aside{padding:clamp(12px,1.35vw,22px);background:#193142}
+#otc-stage small{display:block;color:#a6ecd7;font:bold 13px/1.35 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.07em}
+#otc-stage h2{margin:9px 0;font-size:clamp(21px,1.9vw,28px);line-height:1.14;letter-spacing:-.025em;outline:none}
+#otc-stage p,#otc-stage blockquote{margin:10px 0 15px;color:#dcecf5}
+#otc-stage blockquote{border-left:3px solid #ffd383;padding-left:12px}
+#otc-stage button,#otc-foot button{background:#213f55;color:#eff7ff;border:1px solid #61869b;border-radius:6px;font:600 15px/1.25 "Segoe UI",sans-serif;padding:11px;cursor:pointer}
+#otc-stage button{display:block;width:100%;margin-top:9px;text-align:left}
+#otc-stage button.go{background:#a0e3cd;color:#0b2738;border-color:#b3f4df}
+#otc-stage button[aria-pressed=true]::before{content:"✓ "}
+#otc-stage button:hover,#otc-foot button:hover{border-color:#effaff;text-decoration:underline}
+#school button:focus-visible{outline:3px solid #ffdc93;outline-offset:2px}
+#otc-foot{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#162e40;border-top:1px solid #476880;flex:none}
+#otc-foot>div{flex:1;font-size:13px;color:#c2dbea}
+#otc-foot button{font-size:14px;padding:9px}
+#otc-foot #ots-skip{color:#ffdf9e}
+.otc-terminal{padding:clamp(12px,2vw,28px)}
+.otc-jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.otc-jobs article{background:#1a3347;border:1px solid #52758b;border-radius:8px;padding:clamp(10px,1.4vw,20px)}
+#otc-stage h3{margin:5px 0;font-size:clamp(18px,1.65vw,26px)}
+.otc-jobs article>div{background:#102130;border:2px solid transparent;padding:10px;margin-top:8px;border-radius:6px;font-weight:600}
+.otc-jobs article>div:first-of-type{background:#244a4d;border-color:#9ce1cd}
+.otc-jobs b{display:block;font-size:14px;margin-top:4px}
+.otc-jobs .met{color:#a5f1cd}
+.otc-jobs .pending{color:#ffdb91}
+.otc-orders{text-align:center;padding:18px}
+.otc-orders canvas{width:144px;max-width:100%;margin:0 auto 14px}
+@media(max-height:680px){#otc-stage button{padding:8px;margin-top:6px}#otc-stage p{margin:6px 0 9px}#otc-stage aside{font-size:15px}}
+@media(max-width:850px),(max-height:550px){
+  #otc-stage{grid-template-columns:1fr;flex:none}
+  #otc-foot{flex-wrap:wrap}
+  #otc-foot>div{flex-basis:100%}
+  #otc-stage aside,.otc-picture{overflow:visible}
+}
+@media(max-width:560px){.otc-jobs{grid-template-columns:1fr}}
 
 </style>
   <script>
-"use strict";
-// IN01: exercise data never enters the campaign or its assessment.
-window.MilAcqSchool = (() => {
-  const exercise = {
-    version: "IN01/field-laundry-v1", trialSlots: 1,
-    plans: {
-      pickup: {
-        name: "Earlier delivery", action: "Test earlier delivery",
-        preview: "Keep the base laundry. Send the truck earlier. It also has to deliver supplies.",
-        onTime: [true,true,false],
-        observation: "A supply run delayed the last delivery.",
-        support: "Ask transport to protect the return trip. Test it again on a supply day."
-      },
-      trailer: {
-        name: "Mobile trailer", action: "Test the trailer",
-        preview: "Borrow a laundry trailer. Washing at camp avoids the drive but takes staff and water.",
-        onTime: [true,true,true],
-        observation: "The crew borrowed a water truck for the last wash.",
-        support: "Ask camp staff if they can supply water every shift and what it would cost."
-      }
+// Approved SETC01 scenes 1–3. The officer and feet are positioned by the school controller.
+const setcArt=Object.freeze({
+  "reception": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 143\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"143\" fill=\"#304556\"/><rect x=\"0\" y=\"50\" width=\"360\" height=\"93\" fill=\"#455c6c\"/><rect x=\"0\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"24\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"48\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"72\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"96\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"120\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"144\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"168\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"192\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"216\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"240\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"264\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"288\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"312\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"336\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"0\" y=\"51\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"69\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"87\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"105\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"123\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"141\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"46\" width=\"360\" height=\"5\" fill=\"#101f2e\"/><rect x=\"0\" y=\"0\" width=\"360\" height=\"4\" fill=\"#415c6e\"/><rect x=\"20\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"18\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"110\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"108\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"200\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"198\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"290\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"288\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><g transform=\"translate(15 12)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"30\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"26\" fill=\"#759fba\"/><rect x=\"2\" y=\"15\" width=\"52\" height=\"13\" fill=\"#e2ad96\"/><path d=\"M2 25L19 11L30 21L42 12L54 22V28H2Z\" fill=\"#536283\"/><path d=\"M13 16L19 11L23 15L19 14Z\" fill=\"#eaf4fa\"/><rect x=\"27\" y=\"2\" width=\"2\" height=\"27\" fill=\"#101f2e\"/><rect x=\"2\" y=\"10\" width=\"52\" height=\"1\" fill=\"#101f2e\"/></g><g transform=\"translate(289 12)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"30\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"26\" fill=\"#759fba\"/><rect x=\"2\" y=\"15\" width=\"52\" height=\"13\" fill=\"#e2ad96\"/><path d=\"M2 25L19 11L30 21L42 12L54 22V28H2Z\" fill=\"#536283\"/><path d=\"M13 16L19 11L23 15L19 14Z\" fill=\"#eaf4fa\"/><rect x=\"27\" y=\"2\" width=\"2\" height=\"27\" fill=\"#101f2e\"/><rect x=\"2\" y=\"10\" width=\"52\" height=\"1\" fill=\"#101f2e\"/></g><g transform=\"translate(180 12)\"><rect x=\"-25\" y=\"-1\" width=\"50\" height=\"46\" fill=\"#101f2e\"/><rect x=\"-22\" y=\"2\" width=\"44\" height=\"40\" fill=\"#142e36\"/><rect x=\"-18\" y=\"13\" width=\"36\" height=\"29\" fill=\"#204a4b\"/><rect x=\"-1\" y=\"13\" width=\"2\" height=\"29\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"26\" width=\"3\" height=\"2\" fill=\"#7c9aae\"/><rect x=\"4\" y=\"26\" width=\"3\" height=\"2\" fill=\"#7c9aae\"/><rect x=\"-23\" y=\"40\" width=\"46\" height=\"3\" fill=\"#9cedcf\"/><text x=\"0\" y=\"10\" fill=\"#9cedcf\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">CLASSROOM</text></g><rect x=\"80\" y=\"11\" width=\"65\" height=\"30\" fill=\"#101f2e\"/><text x=\"112\" y=\"25\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"14\">SETC</text><text x=\"112\" y=\"35\" fill=\"#9cedcf\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">OFFICER TRAINING</text><rect x=\"212\" y=\"11\" width=\"68\" height=\"30\" fill=\"#101f2e\"/><text x=\"246\" y=\"23\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"6\">GAT EXERCISE</text><text x=\"246\" y=\"34\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">TODAY   •   OTC</text><g transform=\"translate(19 85)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(338 82)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(68 82)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a6beda\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a6beda\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#251f2d\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#905f4e\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#251f2d\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#251f2d\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(43 76)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(67 99)\"><rect x=\"-20.2\" y=\"-6\" width=\"40.4\" height=\"10\" fill=\"#101f2e\"/><text x=\"0\" y=\"1\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5.5\">RECEPTION</text></g><rect x=\"240\" y=\"88\" width=\"42\" height=\"30\" fill=\"#101f2e\"/><rect x=\"242\" y=\"89\" width=\"38\" height=\"21\" fill=\"#395d74\"/><text x=\"261\" y=\"98\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"6\">FLOOR</text><text x=\"261\" y=\"106\" fill=\"#9cedcf\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"6\">GUIDE</text><g class=\"otc-officer\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect class=\"otc-left\" x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect class=\"otc-right\" x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a9dfcb\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a9dfcb\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#43313a\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#c78965\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#43313a\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#43313a\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><path d=\"M-5 -34h10l-5 5z\" fill=\"#ffcf77\"/></g><path d=\"M122 100l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/><path d=\"M133 100l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/><path d=\"M144 100l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/><path d=\"M155 100l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/><path d=\"M166 100l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/><path d=\"M178 103v-18h-4l6-7 6 7h-4v18z\" fill=\"#9cedcf\"/><g transform=\"translate(179 66)\"><rect x=\"-13\" y=\"-6\" width=\"26\" height=\"10\" fill=\"#101f2e\"/><text x=\"0\" y=\"1\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5.5\">ENTER</text></g><g transform=\"translate(300 127)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#9baac7\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#9baac7\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#735345\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#efc9a7\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#735345\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#735345\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><rect x=\"-8\" y=\"-27\" width=\"5\" height=\"6\" fill=\"#735345\"/></g></svg>\n",
+  "hall": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 143\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"143\" fill=\"#304556\"/><rect x=\"0\" y=\"50\" width=\"360\" height=\"93\" fill=\"#455c6c\"/><rect x=\"0\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"24\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"48\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"72\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"96\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"120\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"144\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"168\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"192\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"216\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"240\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"264\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"288\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"312\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"336\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"0\" y=\"51\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"69\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"87\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"105\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"123\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"141\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"46\" width=\"360\" height=\"5\" fill=\"#101f2e\"/><rect x=\"0\" y=\"0\" width=\"360\" height=\"4\" fill=\"#415c6e\"/><rect x=\"20\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"18\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"110\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"108\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"200\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"198\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"290\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"288\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><g transform=\"translate(179 12)\"><rect x=\"-25\" y=\"-1\" width=\"50\" height=\"46\" fill=\"#101f2e\"/><rect x=\"-22\" y=\"2\" width=\"44\" height=\"40\" fill=\"#142e36\"/><rect x=\"-18\" y=\"13\" width=\"36\" height=\"29\" fill=\"#204a4b\"/><rect x=\"-1\" y=\"13\" width=\"2\" height=\"29\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"26\" width=\"3\" height=\"2\" fill=\"#7c9aae\"/><rect x=\"4\" y=\"26\" width=\"3\" height=\"2\" fill=\"#7c9aae\"/><rect x=\"-23\" y=\"40\" width=\"46\" height=\"3\" fill=\"#9cedcf\"/><text x=\"0\" y=\"10\" fill=\"#9cedcf\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">CLASSROOM</text></g><g transform=\"translate(12 10)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"34\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"21\" fill=\"#52558c\"/><path d=\"M18 19l8-14h5l7 14-10-4z\" fill=\"#eaf4fa\"/><rect x=\"27\" y=\"6\" width=\"2\" height=\"7\" fill=\"#ffcf77\"/><text x=\"28\" y=\"30\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">ORBITAL WARFARE</text></g><g transform=\"translate(84 10)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"34\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"21\" fill=\"#38667b\"/><rect x=\"15\" y=\"17\" width=\"4\" height=\"4\" fill=\"#9cedcf\"/><rect x=\"22\" y=\"14\" width=\"4\" height=\"7\" fill=\"#9cedcf\"/><rect x=\"29\" y=\"11\" width=\"4\" height=\"10\" fill=\"#9cedcf\"/><rect x=\"36\" y=\"8\" width=\"4\" height=\"13\" fill=\"#9cedcf\"/><text x=\"28\" y=\"30\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">INTELLIGENCE</text></g><g transform=\"translate(222 10)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"34\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"21\" fill=\"#386553\"/><rect x=\"15\" y=\"9\" width=\"26\" height=\"11\" fill=\"#ffcf77\"/><rect x=\"21\" y=\"5\" width=\"14\" height=\"4\" fill=\"#ffcf77\"/><rect x=\"27\" y=\"12\" width=\"3\" height=\"5\" fill=\"#101f2e\"/><text x=\"28\" y=\"30\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">ACQUISITIONS</text></g><g transform=\"translate(294 10)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"34\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"21\" fill=\"#85556c\"/><rect x=\"20\" y=\"6\" width=\"16\" height=\"13\" fill=\"#eaafbc\"/><rect x=\"22\" y=\"8\" width=\"12\" height=\"9\" fill=\"#101f2e\"/><rect x=\"17\" y=\"11\" width=\"2\" height=\"3\" fill=\"#eaf4fa\"/><rect x=\"23\" y=\"11\" width=\"2\" height=\"3\" fill=\"#eaf4fa\"/><rect x=\"29\" y=\"11\" width=\"2\" height=\"3\" fill=\"#eaf4fa\"/><rect x=\"35\" y=\"11\" width=\"2\" height=\"3\" fill=\"#eaf4fa\"/><text x=\"28\" y=\"30\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5\">CYBER</text></g><g transform=\"translate(14 86)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(344 86)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(112 95)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a6beda\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a6beda\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#251f2d\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#905f4e\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#251f2d\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#251f2d\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(256 100)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#9baac7\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#9baac7\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#735345\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#efc9a7\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#735345\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#735345\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><rect x=\"-8\" y=\"-27\" width=\"5\" height=\"6\" fill=\"#735345\"/></g><g class=\"otc-officer\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect class=\"otc-left\" x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect class=\"otc-right\" x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a9dfcb\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a9dfcb\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#43313a\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#c78965\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#43313a\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#43313a\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><path d=\"M-5 -34h10l-5 5z\" fill=\"#ffcf77\"/></g><g transform=\"translate(256 65)\"><rect x=\"-22\" y=\"-6\" width=\"44\" height=\"10\" fill=\"#101f2e\"/><text x=\"0\" y=\"1\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5.5\">ASK A PEER</text></g><rect x=\"24\" y=\"112\" width=\"55\" height=\"14\" fill=\"#101f2e\"/><text x=\"51\" y=\"121\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"6\">← LOUNGE</text><rect x=\"270\" y=\"112\" width=\"68\" height=\"14\" fill=\"#101f2e\"/><text x=\"304\" y=\"121\" fill=\"#e7f2f3\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"6\">GRADUATION →</text></svg>\n",
+  "classroom": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 360 143\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"0\" width=\"360\" height=\"143\" fill=\"#304556\"/><rect x=\"0\" y=\"50\" width=\"360\" height=\"93\" fill=\"#455c6c\"/><rect x=\"0\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"24\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"48\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"72\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"96\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"120\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"144\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"168\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"192\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"216\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"240\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"264\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"288\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"312\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"336\" y=\"50\" width=\"1\" height=\"93\" fill=\"#3b5263\"/><rect x=\"0\" y=\"51\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"69\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"87\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"105\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"123\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"141\" width=\"360\" height=\"1\" fill=\"#3b5263\"/><rect x=\"0\" y=\"46\" width=\"360\" height=\"5\" fill=\"#101f2e\"/><rect x=\"0\" y=\"0\" width=\"360\" height=\"4\" fill=\"#415c6e\"/><rect x=\"20\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"18\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"110\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"108\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"200\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"198\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><rect x=\"290\" y=\"5\" width=\"41\" height=\"2\" fill=\"#a6d3dc\"/><rect x=\"288\" y=\"7\" width=\"45\" height=\"1\" fill=\"#476677\"/><g transform=\"translate(8 12)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"30\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"26\" fill=\"#759fba\"/><rect x=\"2\" y=\"15\" width=\"52\" height=\"13\" fill=\"#e2ad96\"/><path d=\"M2 25L19 11L30 21L42 12L54 22V28H2Z\" fill=\"#536283\"/><path d=\"M13 16L19 11L23 15L19 14Z\" fill=\"#eaf4fa\"/><rect x=\"27\" y=\"2\" width=\"2\" height=\"27\" fill=\"#101f2e\"/><rect x=\"2\" y=\"10\" width=\"52\" height=\"1\" fill=\"#101f2e\"/></g><g transform=\"translate(296 12)\"><rect x=\"0\" y=\"0\" width=\"56\" height=\"30\" fill=\"#101f2e\"/><rect x=\"2\" y=\"2\" width=\"52\" height=\"26\" fill=\"#759fba\"/><rect x=\"2\" y=\"15\" width=\"52\" height=\"13\" fill=\"#e2ad96\"/><path d=\"M2 25L19 11L30 21L42 12L54 22V28H2Z\" fill=\"#536283\"/><path d=\"M13 16L19 11L23 15L19 14Z\" fill=\"#eaf4fa\"/><rect x=\"27\" y=\"2\" width=\"2\" height=\"27\" fill=\"#101f2e\"/><rect x=\"2\" y=\"10\" width=\"52\" height=\"1\" fill=\"#101f2e\"/></g><rect x=\"95\" y=\"8\" width=\"170\" height=\"38\" fill=\"#101f2e\"/><rect x=\"98\" y=\"10\" width=\"164\" height=\"34\" fill=\"#1d3a50\"/><text x=\"180\" y=\"24\" fill=\"#eaf4fa\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"9\">GUARDIAN ASSIGNMENT</text><text x=\"180\" y=\"35\" fill=\"#9cedcf\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"7\">TIMELINE  /  PRACTICE</text><g transform=\"translate(15 60)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(344 60)\"><rect x=\"-7\" y=\"-10\" width=\"14\" height=\"10\" fill=\"#b97d65\"/><rect x=\"-8\" y=\"-11\" width=\"16\" height=\"3\" fill=\"#ebaf86\"/><path d=\"M-3 -11v-6h-6v-8h5v4h3v-11h4v13h3v-8h5v9h-4v3h-5v4z\" fill=\"#65ac91\"/><rect x=\"-1\" y=\"-17\" width=\"3\" height=\"6\" fill=\"#327865\"/></g><g transform=\"translate(77 58)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#d9a5ac\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#d9a5ac\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#685761\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#d79e7b\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#685761\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#685761\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><rect x=\"63\" y=\"49\" width=\"28\" height=\"14\" fill=\"#704c40\"/><rect x=\"61\" y=\"47\" width=\"32\" height=\"4\" fill=\"#d8ab84\"/><rect x=\"74\" y=\"52\" width=\"6\" height=\"6\" fill=\"#ffcf77\"/><g transform=\"translate(77 70)\"><rect x=\"-22\" y=\"-6\" width=\"44\" height=\"10\" fill=\"#101f2e\"/><text x=\"0\" y=\"1\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5.5\">INSTRUCTOR</text></g><g transform=\"translate(49 85)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a6beda\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a6beda\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#251f2d\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#905f4e\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#251f2d\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#251f2d\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(15 83)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(127 85)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#9baac7\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#9baac7\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#735345\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#efc9a7\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#735345\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#735345\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><rect x=\"-8\" y=\"-27\" width=\"5\" height=\"6\" fill=\"#735345\"/></g><g transform=\"translate(93 83)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(241 85)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a7bdce\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a7bdce\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#352d30\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#b27d62\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#352d30\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#352d30\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(207 83)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(319 85)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a6beda\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a6beda\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#251f2d\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#905f4e\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#251f2d\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#251f2d\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(285 83)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(49 126)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#9baac7\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#9baac7\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#735345\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#efc9a7\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#735345\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#735345\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><rect x=\"-8\" y=\"-27\" width=\"5\" height=\"6\" fill=\"#735345\"/></g><g transform=\"translate(15 124)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(127 126)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a7bdce\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a7bdce\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#352d30\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#b27d62\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#352d30\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#352d30\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/></g><g transform=\"translate(93 124)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><rect x=\"204\" y=\"113\" width=\"54\" height=\"27\" fill=\"#9cedcf\"/><rect x=\"205\" y=\"114\" width=\"52\" height=\"25\" fill=\"#101f2e\"/><g transform=\"translate(207 124)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(319 126)\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#9baac7\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#9baac7\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#735345\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#efc9a7\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#735345\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#735345\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><rect x=\"-8\" y=\"-27\" width=\"5\" height=\"6\" fill=\"#735345\"/></g><g transform=\"translate(285 124)\"><rect x=\"0\" y=\"0\" width=\"48\" height=\"13\" fill=\"#101f2e\"/><rect x=\"2\" y=\"1\" width=\"44\" height=\"7\" fill=\"#bd8f6d\"/><rect x=\"3\" y=\"8\" width=\"42\" height=\"4\" fill=\"#805746\"/><rect x=\"5\" y=\"-7\" width=\"17\" height=\"11\" fill=\"#101f2e\"/><rect x=\"6\" y=\"-6\" width=\"15\" height=\"8\" fill=\"#527e94\"/><rect x=\"8\" y=\"-4\" width=\"9\" height=\"1\" fill=\"#9cedcf\"/><rect x=\"8\" y=\"-2\" width=\"6\" height=\"1\" fill=\"#8eafc3\"/><rect x=\"27\" y=\"2\" width=\"11\" height=\"4\" fill=\"#e7d2ae\"/><rect x=\"39\" y=\"-1\" width=\"4\" height=\"5\" fill=\"#ccd7d3\"/></g><g transform=\"translate(231 104)\"><rect x=\"-18.4\" y=\"-6\" width=\"36.8\" height=\"10\" fill=\"#101f2e\"/><text x=\"0\" y=\"1\" fill=\"#ffcf77\" text-anchor=\"middle\" font-family=\"Consolas, monospace\" font-weight=\"bold\" font-size=\"5.5\">GAT DESK</text></g><g class=\"otc-officer\"><rect x=\"-10\" y=\"-1\" width=\"21\" height=\"4\" fill=\"#101b2780\"/><rect class=\"otc-left\" x=\"-6\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect class=\"otc-right\" x=\"2\" y=\"-6\" width=\"5\" height=\"7\" fill=\"#101f2e\"/><rect x=\"-7\" y=\"-16\" width=\"14\" height=\"11\" fill=\"#21364a\"/><rect x=\"-6\" y=\"-16\" width=\"12\" height=\"9\" fill=\"#a9dfcb\"/><rect x=\"-8\" y=\"-13\" width=\"16\" height=\"5\" fill=\"#a9dfcb\"/><rect x=\"2\" y=\"-12\" width=\"4\" height=\"2\" fill=\"#f7e6c8\"/><rect x=\"-5\" y=\"-27\" width=\"11\" height=\"11\" fill=\"#43313a\"/><rect x=\"-5\" y=\"-23\" width=\"10\" height=\"9\" fill=\"#c78965\"/><rect x=\"-6\" y=\"-25\" width=\"12\" height=\"3\" fill=\"#43313a\"/><rect x=\"-6\" y=\"-23\" width=\"3\" height=\"4\" fill=\"#43313a\"/><rect x=\"2\" y=\"-20\" width=\"2\" height=\"2\" fill=\"#101f2e\"/><path d=\"M-5 -34h10l-5 5z\" fill=\"#ffcf77\"/></g><path d=\"M190 79l5 4 -5 4h4l5-4 -5-4z\" fill=\"#9cedcf\"/></svg>\n"
+});
+
+</script>
+  <script>
+// SETC01. Practice has its own checkpoint and no campaign authorities or grades.
+const MilAcqSchool=(()=>{
+  const exercise={
+    version:1, units:{report:'calendar month',position:'SVG units',speed:'SVG units per second'},
+    jobs:[
+      {title:'Project integration',place:'California',report:'July',open:true,course:'Team workshop',met:true},
+      {title:'Test planning',place:'Colorado',report:'June',open:true,course:'Scheduling lab',met:false}
+    ],
+    peer:'I found a job close to home. Then I checked the report date.',
+    instructor:'Pick two jobs you’d consider. Which detail could change your mind?',
+    speed:95, stride:5, interaction:25, door:[180,61],
+    rooms:{
+      reception:{blocks:[[37,69,97,99],[232,83,285,116],[290,106,310,130]]},
+      hall:{blocks:[[102,76,122,98],[246,80,266,103]]},
+      classroom:{blocks:[...[15,93,207,285].flatMap(x=>[[x-6,74,x+54,96],[x-6,114,x+54,135]]),[59,50,96,71]]},
+    },
+    scenes:{
+      reception:['SETC · Reception','Find your classroom',[106,121]],
+      hall:['SETC · Main hall','Who has a lead?',[179,112]],
+      classroom:['OTC · Classroom','Find the assignment desk',[176,119]],
+      instructor:['OTC · Instructor','Your first posting',[105,61]],
+      desk:['OTC · GAT desk','What matters first?',[192,131]],
+      compare:['OTC · Workstation','Guardian Assignment Timeline',[192,131]],
+      orders:['OTC · Graduation','Congratulations, Second Lieutenant!',[192,131]]
     }
   };
-  const labels = ["Find the need","Compare plans","Run a trial","Field & support"];
-  const modal = document.createElement("dialog");
-  modal.id = "school";
-  modal.setAttribute("aria-labelledby","school-title");
+  const key='milacq-otc-v1', modal=document.createElement('dialog');
+  modal.id='school';
+  modal.setAttribute('aria-labelledby','school-title');
+  modal.innerHTML='<div id="otc-stage"></div><footer id="otc-foot"></footer>';
   document.body.append(modal);
-  const button = (action,label,kind="") =>
-    `<button type="button" class="${kind}" id="ots-${action}" data-school="${action}">${label}</button>`;
-  const next = (action,label) => button(action,label,"primary");
-  let trial, finish, paintGraduate;
-  function display(step) {
-    const plan = exercise.plans[trial];
-    const nav = labels.map((label,i) =>
-      button(i,`<small>0${i+1}</small>${label}`,i===step?"current":"")).join("");
-    let title, body, actions;
-    switch(step) {
-      case 0:
-        title = "Can the next shift start in clean uniforms?";
-        body = `<p>The squadron wants a mobile laundry trailer for field exercises. As the student program manager, find out why.</p>
-          <article><small>FIELD REPORT &nbsp; / &nbsp; EXERCISE CAMP</small>The base laundry finished washing the uniforms. The return truck reached camp after the next shift started.</article>
-          <p>Acquisition is how a team gets people what they need and keeps it working. You’ll compare options, test one and plan for support.</p>`;
-        actions = next("compare","Compare plans →"); break;
-      case 1:
-        title = "Which plan gets uniforms back before shift change?";
-        body = `<p>Count the shifts that get clean uniforms on time. The team can run one trial. No purchase is authorized.</p>
-          <div class="plans">${Object.entries(exercise.plans).map(([id,item]) =>
-            `<article><small>${item.name}</small><p>${item.preview}</p>${plan?"":next(id,item.action)}</article>`).join("")}</div>`;
-        actions = plan ? button("reset","Reset trial")+next("results","Review my trial") : button("back","Read field report"); break;
-      case 2:
-        title = "What did the trial prove?";
-        body = `<article><small>${plan.name} · ${plan.onTime.filter(Boolean).length} of ${plan.onTime.length} shifts on time</small>${plan.observation}</article>
-          <div class="shifts">${plan.onTime.map((ok,i)=>`<b class="${ok?'':'late'}">Shift ${i+1} · ${ok?'✓ On time':'× Late'}</b>`).join("")}</div>
-          <article><small>BEFORE THE NEXT EXERCISE</small>${plan.support}</article>`;
-        actions = button("reset","Reset and compare")+next("support","Plan for field use →"); break;
-      case 3:
-        title = "Who keeps the next shift covered?";
-        body = `<p>Wider use takes funding, approval and a plan to keep the service running.</p>
-          <div class="plans"><article><small>Base delivery</small>Transport needs a driver and a protected delivery window.</article>
-          <article><small>Mobile trailer</small>Camp staff need water, trained operators and a repair plan.</article></div>
-          <p>Your trial tested <strong>${plan.name.toLowerCase()}</strong>. ${plan.support}</p>`;
-        actions = next("graduate","Graduate from Officer Training School →"); break;
-      case 4:
-        title = "Congratulations, Second Lieutenant!";
-        body = `<div class="orders"><canvas width="48" height="44" aria-label="Your officer receives a gold bar"></canvas><small>OFFICER TRAINING SCHOOL &nbsp; / &nbsp; GRADUATION</small>
-          <h3>First assignment</h3>Space Systems Program Office<p>Report to the System Program Director (SPD) in the Briefing Room.</p></div>`;
-        actions = button("reset","Replay exercise")+next("report","Report for duty →"); break;
-    }
-    modal.innerHTML = `<header>OFFICER TRAINING SCHOOL &nbsp; / &nbsp; ${step===4?"ORDERS":"FIELD LAUNDRY"} ${step===4?"":button("skip","Skip school")}</header>
-      <section><h2 tabindex="-1" id="school-title">${title}</h2>
-      ${step===4?"":`<nav aria-label="Example program timeline">${nav}</nav>`}
-      ${body}<p role="status"></p>
-      <footer><span>Ungraded · Unsaved ${step===4?"":plan?"· Trial used":"· "+exercise.trialSlots+" trial available"}</span>${actions}</footer></section>`;
-    if(step===4) paintGraduate(modal.querySelector("canvas").getContext("2d"));
-    modal.querySelector("h2").focus();
-    modal.scrollTop=0;
+  const stage=modal.firstElementChild,foot=modal.lastElementChild;
+  const keys=new Set();
+  let state,finish,notify,drawGraduate,baseline,frame=0,last=0,distance=0;
+  const room=scene=>exercise.rooms[scene];
+  function free(scene,x,y){
+    return x>=14&&x<=346&&y>=55&&y<=137&&!room(scene).blocks.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d);
   }
-  modal.addEventListener("click",event=>{
-    const control=event.target.closest("button[data-school]");
-    if(!control || !modal.open)return;
-    const action=control.dataset.school;
-    if(action==="skip" || action==="report"){
+  function valid(s,version){
+    if(!s||typeof s.scene!=='string'||s.game!=='MilAcq'||s.slot!=='otc'||s.version!==exercise.version||s.scenarioVersion!==version||
+       !Object.hasOwn(exercise.scenes,s.scene)||typeof s.studentName!=='string'||!s.studentName.trim()||
+       s.studentName.length>MilAcqResumePolicy.maxNameCharacters||typeof s.peer!=='boolean'||typeof s.instructor!=='boolean'||
+       ![null,'fit','place'].includes(s.view)||(!s.view&&['compare','orders'].includes(s.scene))||
+       (s.scene==='instructor'&&!s.instructor)||!Number.isFinite(s.x)||!Number.isFinite(s.y))return false;
+    const [, , [x,y]]=exercise.scenes[s.scene];
+    return room(s.scene)?free(s.scene,s.x,s.y):s.x===x&&s.y===y;
+  }
+  function stored(){
+    try{return localStorage.getItem(key)}catch{return undefined}
+  }
+  function read(version){
+    try{const s=JSON.parse(stored());return valid(s,version)?s:null}catch{return null}
+  }
+  function save(manual=false){
+    const raw=JSON.stringify(state);
+    let message='Saved in this browser.';
+    try{
+      if(baseline===undefined)throw Error();
+      const current=stored();
+      if(current!==baseline&&current!==raw)message='Another tab saved training. Keep your own online code.';
+      else if(current!==raw){localStorage.setItem(key,raw);baseline=raw}
+    }catch{message='Local save unavailable. Keep your online code.'}
+    document.getElementById('save-status').textContent=message;
+    notify(manual);
+  }
+  const button=(id,label,primary=false)=>`<button type="button" id="ots-${id}" data-school="${id}" class="${primary?'go':''}">${label}</button>`;
+  const go=(id,label)=>button(id,label,true);
+  const tips=()=>button('peer',state.peer?'Classmate · Heard ✓':'Ask a classmate')+
+    (state.peer?`<blockquote>“${exercise.peer}”</blockquote>`:'');
+  function panel(){
+    switch(state.scene){
+      case 'reception':return '<p>Follow the mint signs to the assignment exercise.</p>'+go('hall','Follow the signs →')+button('classroom','Directory · Classroom');
+      case 'hall':return '<p>Class starts when you enter. No clock to beat.</p>'+tips()+go('classroom','Enter classroom →');
+      case 'classroom':return '<p>Pick the outlined desk or ask the instructor for a tip.</p>'+go('desk','Go to GAT desk →')+button('instructor',state.instructor?'Ask instructor again':'Meet instructor')+button('hall','Return to hall');
+      case 'instructor':return `<blockquote>“${exercise.instructor}”</blockquote>`+go('desk','Open the exercise →')+button('classroom','Back to class');
+      case 'desk':return '<p>This is practice. Everyone reports to the same program office.</p>'+go('place','Where is the job?')+go('fit','Do I qualify?')+button('classroom','Back to class');
+      case 'compare':return '<p>Practice only. Your comparison does not decide your orders.</p>'+button('place','Location first',state.view==='place')+button('fit','Qualifications first',state.view==='fit')+go('graduate','Graduate →')+button('desk','Back to desk');
+      case 'orders':return '<p>Report to the System Program Director (SPD) in the Briefing Room.</p>'+go('report','Report for duty →')+button('compare','Review postings');
+    }
+  }
+  function terminal(){
+    const order=state.view==='fit'?['fit','place']:['place','fit'];
+    return `<div class="otc-terminal"><small>GAT &nbsp; / &nbsp; ${exercise.jobs.length} FICTIONAL POSTINGS</small>
+      <div class="otc-jobs">${exercise.jobs.map((j,i)=>{
+        const rows={place:'<small>Location</small>'+j.place,
+          fit:`<small>Prerequisite</small>${j.course}<b class="${j.met?'met':'pending'}">${j.met?'✓ Met':'◇ Pending'}</b>`};
+        return `<article><small>POSTING ${String.fromCharCode(65+i)}</small><h3>${j.title}</h3>
+          <p>${j.open?'Open':'Closed'} · Report in ${j.report}</p>${order.map(k=>`<div>${rows[k]}</div>`).join('')}</article>`;
+      }).join('')}</div></div>`;
+  }
+  function illustration(){
+    if(state.scene==='compare')return terminal();
+    if(state.scene==='orders')return '<div class="otc-orders"><canvas width="48" height="44" aria-label="Your officer receives a gold bar"></canvas><small>FIRST ASSIGNMENT</small><h3>Space Systems Program Office</h3><p>Los Angeles, California</p></div>';
+    const id=room(state.scene)?state.scene:'classroom';
+    const desc={reception:'The classroom exit is straight ahead at the mint arrows.',hall:'The classroom is ahead. A classmate is to the right. Posters show orbital warfare, intelligence, acquisitions and cyber.',classroom:'The instructor is front left. The outlined GAT workstation is right of the center aisle.'};
+    return `<div class="otc-map" role="img" aria-label="${desc[id]}">${setcArt[id]}</div>`;
+  }
+  function position(moving=false){
+    const sprite=stage.querySelector('.otc-officer');
+    if(!sprite)return;
+    sprite.setAttribute('transform',`translate(${state.x} ${state.y})`);
+    const motion=moving&&!document.documentElement.hasAttribute('data-reduce-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lift=motion?Math.sin(distance/exercise.stride):0;
+    sprite.querySelector('.otc-left').setAttribute('transform','translate(0 '+Math.min(0,3*lift)+')');
+    sprite.querySelector('.otc-right').setAttribute('transform','translate(0 '+Math.min(0,-3*lift)+')');
+  }
+  function render(focus){
+    const [name,goal]=exercise.scenes[state.scene];
+    stage.dataset.scene=state.scene;
+    stage.innerHTML=`<div class="otc-picture">${illustration()}</div>
+      <aside><small>${name}</small><h2 tabindex="-1" id="school-title">${goal}</h2>${panel()}</aside>`;
+    if(state.scene==='orders')drawGraduate(stage.querySelector('canvas').getContext('2d'));
+    const sprite=stage.querySelector('.otc-officer');
+    if(sprite)sprite.parentNode.append(sprite);
+    position();
+    const walking=room(state.scene);
+    foot.innerHTML=`<div><strong class="window-goal"></strong><span role="status"></span></div>
+      ${state.scene!=='reception'&&state.scene!=='orders'?button('reception','SETC lobby'):''}
+      ${button('title','Main menu')}${state.scene==='orders'?'':button('skip','Skip training ↗')}`;
+    foot.querySelector('strong').textContent=goal;
+    foot.querySelector('span').textContent=walking?'WASD or arrows to walk · F to interact':state.scene==='compare'?
+      (state.view==='fit'?'Qualifications':'Location')+' first · Check the pending course before reporting.':'Officer Training Course · Ungraded';
+    if(state.scene==='compare')for(const id of ['fit','place'])document.getElementById('ots-'+id).setAttribute('aria-pressed',String(id===state.view));
+    (focus&&document.getElementById('ots-'+focus)||document.getElementById('school-title')).focus({preventScroll:true});
+    stage.scrollTop=0;
+  }
+  function stop(){
+    keys.clear();cancelAnimationFrame(frame);frame=0;last=0;
+    if(modal.open)position();
+  }
+  function act(action){
+    if(!modal.open)return;
+    stop();
+    if(action==='title'){
+      save();modal.close();showTitleMenu();return;
+    }
+    if(action==='skip'||action==='report'){
       modal.close();
       finish();
-    } else if(action==="reset"){
-      trial=null;display(1);
-    } else if(Object.hasOwn(exercise.plans,action)){
-      if(!trial)trial=action;
-      display(2);
-    } else {
-      const step=({back:0,compare:1,results:2,support:3,graduate:4})[action]??Number(action);
-      if(step>=2 && !trial){
-        display(1);
-        modal.querySelector('[role=status]').textContent="Choose a trial first to see what happened.";
-      }else display(step);
+      return;
+    }
+    const previous=state.scene;
+    if(action==='peer')state.peer=true;
+    else{
+      if(action==='instructor')state.instructor=true;
+      if(action==='place'||action==='fit'){state.view=action;action='compare'}
+      if(action==='graduate')action='orders';
+      state.scene=action;
+      [state.x,state.y]=exercise.scenes[action][2];
+    }
+    render(previous===state.scene?(action==='peer'?'peer':state.view):null);save();
+  }
+  function nearby(x,y){
+    const near=([a,b])=>Math.hypot(x-a,y-b)<exercise.interaction;
+    if(state.scene==='classroom'){
+      if(near([77,53])||near(exercise.scenes.instructor[2]))return 'instructor';
+      if(near([231,125])||near(exercise.scenes.desk[2]))return 'desk';
+    }else{
+      if(near(exercise.door)||(Math.abs(x-exercise.door[0])<exercise.interaction&&y<exercise.door[1]))return state.scene==='hall'?'classroom':'hall';
+      if(state.scene==='hall'&&near([256,85]))return 'peer';
+    }
+    return null;
+  }
+  function walk(now){
+    if(!modal.open||!room(state.scene)||!keys.size||document.querySelector('#options-dialog[open]')){
+      stop();return;
+    }
+    const dx=Number(keys.has('d'))-Number(keys.has('a')),dy=Number(keys.has('s'))-Number(keys.has('w'));
+    const step=exercise.speed*Math.min((now-last)/1000,.08)/(Math.hypot(dx,dy)||1);
+    last=now;
+    const {x,y,scene}=state;
+    if(free(scene,x+dx*step,y))state.x+=dx*step;
+    if(free(scene,state.x,y+dy*step))state.y+=dy*step;
+    const moved=Math.hypot(state.x-x,state.y-y);
+    if(moved){
+      distance+=moved;position(true);
+      const target=nearby(state.x,state.y);
+      const hint=target?'F · '+document.getElementById('ots-'+target).textContent:'WASD or arrows to walk · F to interact';
+      const label=foot.querySelector('span');
+      if(label.textContent!==hint)label.textContent=hint;
+    }
+    frame=requestAnimationFrame(walk);
+  }
+  const direction=e=>({ArrowUp:'w',ArrowLeft:'a',ArrowDown:'s',ArrowRight:'d'})[e.key]||e.key.toLowerCase();
+  window.addEventListener('keydown',e=>{
+    if(!modal.open||!room(state.scene)||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||
+       e.target.closest?.('input,textarea,select')||document.querySelector('#options-dialog[open]'))return;
+    const k=direction(e);
+    if(k==='f'&&!e.repeat){
+      e.preventDefault();
+      act(nearby(state.x,state.y)||({reception:'hall',hall:'classroom',classroom:'desk'})[state.scene]);
+    }
+    if(!['w','a','s','d'].includes(k))return;
+    e.preventDefault();keys.add(k);
+    if(!frame){last=performance.now();frame=requestAnimationFrame(walk)}
+  });
+  function rest(){
+    if(!keys.size)return;
+    stop();if(modal.open)save();
+  }
+  window.addEventListener('keyup',e=>{
+    const k=direction(e);
+    if(!keys.has(k))return;
+    if(keys.size===1)rest();else keys.delete(k);
+  });
+  window.addEventListener('blur',rest);
+  modal.addEventListener('focusin',e=>{if(e.target.closest('#game-tools'))rest()});
+  modal.addEventListener('cancel',e=>{e.preventDefault();act('title')});
+  modal.addEventListener('click',e=>{
+    const control=e.target.closest('[data-school]');
+    if(control)return act(control.dataset.school);
+    const map=e.target.closest('svg');
+    if(!map||!room(state.scene))return;
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(map.getScreenCTM().inverse());
+    const target=nearby(p.x,p.y);
+    if(target)act(target);
+    else if(free(state.scene,p.x,p.y)){
+      stop();state.x=p.x;state.y=p.y;position();save();
     }
   });
-  return {start(onFinish,draw){
-    if(modal.open)return;
-    trial=null;finish=onFinish;paintGraduate=draw;
-    modal.showModal();display(0);
-  }};
+  function fresh(name,version){
+    const [x,y]=exercise.scenes.reception[2];
+    return {game:'MilAcq',version:exercise.version,scenarioVersion:version,slot:'otc',studentName:name,
+      x,y,scene:'reception',view:null,peer:false,instructor:false};
+  }
+  return {
+    fresh,
+    get open(){return modal.open},get name(){return state.studentName},
+    get label(){return 'OTC · '+exercise.scenes[state.scene][0].split(' · ').at(-1)},
+    read,stored,save,
+    snapshot(){return {game:'MilAcq',scenarioVersion:state.scenarioVersion,version:MilAcqResumePolicy.bundleVersion,
+      studentName:state.studentName,activeSlot:'otc',slots:{otc:JSON.stringify(state)}}},
+    decode(snapshot,version){
+      const record=JSON.parse(snapshot.slots.otc);
+      if(!valid(record,version)||record.studentName!==snapshot.studentName||Object.keys(snapshot.slots).length!==1)
+        throw Error('Invalid training checkpoint.');
+      return record;
+    },
+    checkpointLabel(s){return 'OTC · '+exercise.scenes[s.scene][0].split(' · ').at(-1)},
+    start(onFinish,draw,onSave,name,version,record){
+      if(modal.open)return;
+      finish=onFinish;drawGraduate=draw;notify=onSave;baseline=stored();
+      state=record||fresh(name,version);
+      modal.showModal();render();save();
+    }
+  };
 })();
 
 </script>
@@ -5723,17 +5895,17 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 #game-tools :focus-visible,#office :focus-visible { outline:2px solid #ffdf92; outline-offset:1px }
 .game-brand { font-size:18px; font-weight:900; padding-right:10px; border-right:1px solid #648399; display:flex; align-items:center; gap:7px }
 .game-brand::before { content:""; width:23px; height:24px; background:linear-gradient(90deg,#a2e7d0 50%,#6fbfae 50%); clip-path:polygon(50% 0,100% 100%,50% 74%,0 100%) }
-#chapter-status,.training-label { flex:1; font-weight:700; overflow-wrap:anywhere }
+#chapter-status { flex:1; font-weight:700; overflow-wrap:anywhere }
 #game-tools #resume-header { display:contents; font:inherit }
 #game-tools #resume-header input { padding:6px; width:36ch; border-radius:4px; font:12px Consolas,monospace }
 #game-tools:has(#resume-header) #chapter-status { display:none }
 #game-tools #resume-identity { flex:1; margin:0; color:#ecf6ff; font-size:14px; overflow-wrap:anywhere }
-#game-tools:not(.training)::after { content:""; order:1; flex-basis:100%; height:0; margin-top:-3px }
+#game-tools::after { content:""; order:1; flex-basis:100%; height:0; margin-top:-3px }
 #game-tools #resume-header label { font-size:12px; color:#d8e7f1 }
 #game-tools #resume-online-status { order:2; flex:1 1 35%; color:#d3e7f5 }
 #game-tools #save-status,#screen-message { order:3; max-width:none; font-size:12px; color:#a8ecd6 }
 #game-tools #save-status:not(:empty) { max-width:45% }
-#game-tools :is(#save-status,#screen-message):empty,#game-tools.training :is(#chapter-status,#resume-header,#save-status),#game-tools:not(.training) .training-label { display:none }
+#game-tools :is(#save-status,#screen-message):empty { display:none }
 #screen-message { color:#ffda91 }
 #office .layout { flex:1; min-height:0; grid-template-columns:minmax(0,1fr) minmax(260px,27%); gap:10px; padding:10px }
 #office .world { display:grid; place-items:center; container-type:size; min-height:0; background:#101a23 }
@@ -5821,9 +5993,9 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 function mountGameWindow() {
   const byId=id=>document.getElementById(id);
   const office=byId('office'), school=byId('school'), tools=byId('game-tools');
-  const save=byId('save-game'), fullscreen=byId('game-fullscreen'), message=byId('screen-message');
+  const fullscreen=byId('game-fullscreen'), message=byId('screen-message');
   const resume=byId('resume-header');
-  if(resume) tools.insertBefore(resume,save);
+  if(resume) tools.insertBefore(resume,byId('save-game'));
   byId('game-settings').addEventListener('click',()=>byId('game-options').click());
 
   function showMode(){
@@ -5860,8 +6032,7 @@ function mountGameWindow() {
     }
     const host=stack.at(-1)||office;
     if(host.firstElementChild!==tools)host.prepend(tools);
-    save.disabled=host===school;
-    tools.classList.toggle('training',host===school);
+
   }
   const watch=new MutationObserver(placeTools);
   for(const host of screens){
@@ -9309,19 +9480,35 @@ function mountGameWindow() {
       }
     }
 
-    function startCampaign(restart = false) {
+    function startCampaign(restart = false, training = null) {
       const initial = readRun("campaign");
-      if (!restart && initial.saved) return openRun("campaign");
-      if (!restart && initial.error) {
+      if (!restart && !training && initial.saved) return openRun("campaign");
+      if (!restart && !training && initial.error) {
         if (!window.confirm(initial.error + " Start this module with a fresh attempt?")) return;
         restart = true;
       }
+      if(modulesDialog.open) modulesDialog.close();
+      const name=resumeCodes.nameInput.value.trim();
+      const local=MilAcqSchool.read(scenarioVersion);
+      const record=training||(!restart && (!name || name===local?.studentName) ? local : null);
       MilAcqSchool.start(() => {
         // Never replace a checkpoint created in another tab during school.
         if (readRun("campaign").source !== initial.source) {
-          refreshModules();
-          return startCampaign();
+          showTitleMenu();
+          menuStatus.textContent="The campaign changed in another tab. Review it in Modules before continuing.";
+          return;
         }
+        if(!restart && initial.error)return showTitleMenu();
+        if(!restart && initial.saved){
+          const owner=initial.saved.studentName;
+          if(!owner || owner!==MilAcqSchool.name){
+            showTitleMenu();
+            menuStatus.textContent="Training saved separately. This browser has "+(owner?owner+"’s":"an existing")+" campaign. Load your own campaign code or use Modules.";
+            return;
+          }
+          return openRun("campaign");
+        }
+        resumeCodes.nameInput.value=MilAcqSchool.name;
         openRun("campaign",restart,false,true);
       }, art => {
         const paint = (x,y,w,h,color) => {art.fillStyle=color;art.fillRect(x,y,w,h);};
@@ -9329,7 +9516,7 @@ function mountGameWindow() {
         paint(31,10,11,24,"#b48239");
         paint(32,11,9,22,"#ffcf79");
         paint(32,11,2,21,"#ffecb7");
-      });
+      }, force=>resumeCodes.changed(force),name||"Student",scenarioVersion,record);
     }
 
     function openRun(slot, restart = false, retainedTabDraft = false, fromSchool = false) {
@@ -9432,6 +9619,9 @@ function mountGameWindow() {
       document.querySelector("#campaign-detail").textContent = detail
         + (time ? "\nLast saved " + new Date(time).toLocaleString() : "");
       newGameButton.hidden = Boolean(campaign.saved);
+      const trainingRecord=MilAcqSchool.read(scenarioVersion);
+      newGameButton.textContent=trainingRecord?"Continue training":"Start officer training";
+      document.getElementById('revisit-otc').hidden=!campaign.saved;
       resumeButton.hidden = !campaign.saved;
       resumeButton.textContent = campaignDone ? "Review Chapter 1" : "Continue Chapter 1";
       document.querySelector("#campaign-module").textContent = campaign.saved ? resumeButton.textContent : newGameButton.textContent;
@@ -9451,6 +9641,7 @@ function mountGameWindow() {
     }
 
     function saveGame(manual = false) {
+      if(MilAcqSchool.open)return MilAcqSchool.save(manual);
       clearTimeout(autosaveTimer);
       autosaveTimer = 0;
       if (restoringResume || !activeSlot || office.hidden) return;
@@ -9705,6 +9896,11 @@ function mountGameWindow() {
     document.querySelector("#open-modules").addEventListener("click", showModuleMenu);
     document.querySelector("#game-options").addEventListener("click", () => optionsDialog.showModal());
     newGameButton.addEventListener("click", () => startCampaign());
+    document.getElementById("revisit-otc").addEventListener("click",()=>{
+      const saved=MilAcqSchool.read(scenarioVersion);
+      const name=resumeCodes.nameInput.value.trim()||readRun("campaign").saved?.studentName||"Student";
+      startCampaign(false,saved||MilAcqSchool.fresh(name,scenarioVersion));
+    });
     resumeButton.addEventListener("click", () => openRun(titleResumeSlot));
     document.querySelector("#campaign-module").addEventListener("click", () => startCampaign());
     replayButton.addEventListener("click", () => openRun("replay"));
@@ -14631,12 +14827,17 @@ function mountGameWindow() {
       }));
     }
     function resumeSnapshot() {
+      if(MilAcqSchool.open)return MilAcqSchool.snapshot();
       requireSaveField(Boolean(activeSlot));
       return {game:"MilAcq",version:MilAcqResumePolicy.bundleVersion,scenarioVersion,studentName,activeSlot,slots:resumeSlotRecords()};
     }
     function validateResumeSnapshot(snapshot) {
       requireSaveField(snapshot && snapshot.game === "MilAcq" && snapshot.version === MilAcqResumePolicy.bundleVersion && snapshot.scenarioVersion === scenarioVersion);
       requireSaveField(typeof snapshot.studentName === "string" && snapshot.studentName.trim().length > 0 && snapshot.studentName.length <= MilAcqResumePolicy.maxNameCharacters);
+      if(snapshot.activeSlot==="otc"){
+        MilAcqSchool.decode(snapshot,scenarioVersion);
+        return snapshot;
+      }
       requireSaveField(snapshot.slots && typeof snapshot.slots === "object" && !Array.isArray(snapshot.slots) && Object.keys(snapshot.slots).length === Object.keys(runKeys).length && Object.keys(snapshot.slots).every(slot => Object.hasOwn(runKeys,slot)));
       requireSaveField(Object.hasOwn(runKeys,snapshot.activeSlot) && typeof snapshot.slots[snapshot.activeSlot] === "string");
       for (const [slot, raw] of Object.entries(snapshot.slots)) {
@@ -14648,6 +14849,7 @@ function mountGameWindow() {
       return snapshot;
     }
     function resumeCheckpointLabel(snapshot) {
+      if(snapshot.activeSlot==="otc")return MilAcqSchool.checkpointLabel(MilAcqSchool.decode(snapshot,scenarioVersion));
       const slot=snapshot.activeSlot,checkpoint=readSave(snapshot.slots[slot],slot);
       if(isPrototypeSlot(slot)) {
         const attempt=checkpoint.prototype.attempts.at(-1),step=prototypeSteps[attempt.step];
@@ -14657,10 +14859,16 @@ function mountGameWindow() {
       return planningChapterLabel(checkpoint.planning,slot);
     }
     function resumeLocalSignature() {
-      return JSON.stringify({activeSlot,legacy:localStorage.getItem(legacySaveKey),studentName,session:[...sessionCheckpoints],slots:Object.fromEntries(Object.entries(runKeys).map(([slot,key])=>[slot,localStorage.getItem(key)]))});
+      return JSON.stringify({activeSlot,otc:MilAcqSchool.stored(),legacy:localStorage.getItem(legacySaveKey),studentName,session:[...sessionCheckpoints],slots:Object.fromEntries(Object.entries(runKeys).map(([slot,key])=>[slot,localStorage.getItem(key)]))});
     }
     function restoreResumeSnapshot(snapshot) {
       validateResumeSnapshot(snapshot);
+      if(snapshot.activeSlot==="otc"){
+        const training=MilAcqSchool.decode(snapshot,scenarioVersion);
+        resumeCodes.nameInput.value=training.studentName;
+        startCampaign(false,training);
+        return;
+      }
       const prior=Object.fromEntries(Object.entries(runKeys).map(([slot,key])=>[slot,localStorage.getItem(key)]));
       const priorLegacy=localStorage.getItem(legacySaveKey),priorSlot=activeSlot,priorName=studentName,wasVisible=!office.hidden;
       const priorMemory=new Map(sessionCheckpoints),priorSessionBases=new Map(sessionCheckpointBases),priorConflicts=new Set(interactionConflicts),priorBases=new Map(interactionConflictBases);
@@ -14685,8 +14893,10 @@ function mountGameWindow() {
       saveGame();
     }
     if(globalThis.MilAcqResume)resumeCodes=MilAcqResume.mount({
-      document,active:()=>Boolean(activeSlot)&&!office.hidden,getName:()=>studentName,currentIdentity:()=>studentName+"\0"+activeSlot,
-      currentLabel:()=>activeSlot?currentInteractionTask().title:"Not started",
+      document,active:()=>MilAcqSchool.open||Boolean(activeSlot)&&!office.hidden,
+      getName:()=>MilAcqSchool.open?MilAcqSchool.name:studentName,
+      currentIdentity:()=>MilAcqSchool.open?MilAcqSchool.name+"\0otc":studentName+"\0"+activeSlot,
+      currentLabel:()=>MilAcqSchool.open?MilAcqSchool.label:activeSlot?currentInteractionTask().title:"Not started",
       getSnapshot:resumeSnapshot,validate:validateResumeSnapshot,label:resumeCheckpointLabel,
       currentSignature:resumeLocalSignature,restore:restoreResumeSnapshot,flush:()=>saveGame(),pauseMovement:()=>held.clear()
     });
