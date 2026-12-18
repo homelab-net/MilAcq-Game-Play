@@ -145,6 +145,7 @@
       color: #2b3c42; background: #f7efdc; font-size: clamp(.7rem, 1.2vw, .84rem);
       line-height: 1.3; text-align: center; pointer-events: none; box-shadow: 0 2px 4px #111b2470; }
     canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+    #map { aspect-ratio: 912 / 554; }
     .controls { justify-content: start; flex-wrap: wrap; color: var(--muted); font-size: .78rem; }
     .controls span { display: inline-flex; align-items: center; gap: 5px; }
     kbd, .number {
@@ -239,6 +240,10 @@
       background: #fff9e8; color: #263a4d; border-color: #afa894;
     }
     .response:hover, .close:hover { color: #26475a; background: #e3eee1; border-color: #739487; }
+    /* UI02 · Greyed until the spoken line finishes; still focusable and readable. */
+    #conversation.listening .response[aria-disabled], #conversation.listening #advance-dialog[aria-disabled] {
+      opacity: .45; cursor: not-allowed; filter: grayscale(.6); }
+    #conversation.listening .response[aria-disabled]:hover { background: inherit; color: inherit; border-color: inherit; }
     .response .number { background: #e7dcc1; color: #31485a; border-color: #beb197; min-height: 21px; }
     #conversation button:focus-visible { outline: 2px solid #315b7b; outline-offset: 2px; }
     .dialog-help { margin-top: 7px; color: #536364; font-size: .73rem; }
@@ -736,7 +741,7 @@
     @media (max-width: 420px) { .c2-zone-art { height: 2.75rem; } .c2-zone { min-height: 7rem; } }
     @media (max-width: 520px) { #activity-body, #chapter-two-activity .c2-header { padding: .55rem; } .c2-map { gap: .25rem; padding-inline: .25rem; } .c2-zone { padding: .25rem; font-size: .87rem; } }
   </style>
-<script>globalThis.MILACQ_BUILD_ID="49881c16c8fd";globalThis.MILACQ_PACKAGED_AUDIO={"welcome-intro":"audio/welcome-intro.opus","welcome-assignment":"audio/welcome-assignment.opus","266ee3d82bd94a57e4f5":"audio/266ee3d82bd94a57e4f5.opus","1d82f44a6a5b296d8102":"audio/1d82f44a6a5b296d8102.opus","193d9366ba15b9503d88":"audio/193d9366ba15b9503d88.opus","9a3e401facc54dac3d78":"audio/9a3e401facc54dac3d78.opus","6793a94fdd04adfba700":"audio/6793a94fdd04adfba700.opus","b44fbe6fe8cde2ba672f":"audio/b44fbe6fe8cde2ba672f.opus","03d5ec7a32733f22de96":"audio/03d5ec7a32733f22de96.opus","da49b9c48d9fa72511d9":"audio/da49b9c48d9fa72511d9.opus","563115c4a976a7aae166":"audio/563115c4a976a7aae166.opus","21a2624749b564ef2c6d":"audio/21a2624749b564ef2c6d.opus","c4b399632eda867be3a5":"audio/c4b399632eda867be3a5.opus","cd35ea22b4a2ff3567b8":"audio/cd35ea22b4a2ff3567b8.opus","5b397da577c0ec32bf2a":"audio/5b397da577c0ec32bf2a.opus","2661df58949edd495dd9":"audio/2661df58949edd495dd9.opus","926af6f88e2a33d4177b":"audio/926af6f88e2a33d4177b.opus","ac73b03c23fc88d4de44":"audio/ac73b03c23fc88d4de44.opus","997a368b8b981d128c26":"audio/997a368b8b981d128c26.opus","1342a64b949187a15be4":"audio/1342a64b949187a15be4.opus","a22187f830765aa0b27c":"audio/a22187f830765aa0b27c.opus","1603aa084bf357b88b74":"audio/1603aa084bf357b88b74.opus","c9540209ac581e1b8d3c":"audio/c9540209ac581e1b8d3c.opus","finance-estimate":"audio/finance-estimate.opus","16f74b7446fc86b800c2":"audio/16f74b7446fc86b800c2.opus","e2defef7eea6b1242b6a":"audio/e2defef7eea6b1242b6a.opus","4814387d23aa6e28e18b":"audio/4814387d23aa6e28e18b.opus","a47e6e9c435678c3d1ef":"audio/a47e6e9c435678c3d1ef.opus","6854afcc9fc1b232acb2":"audio/6854afcc9fc1b232acb2.opus","bf4cde64d6b66fbf89af":"audio/bf4cde64d6b66fbf89af.opus","7d8f0e83e07c5bf16edd":"audio/7d8f0e83e07c5bf16edd.opus","46a2db24179cc0bfb01f":"audio/46a2db24179cc0bfb01f.opus","06c1be34f4d5b33032d9":"audio/06c1be34f4d5b33032d9.opus","425fe37c32b193e1654a":"audio/425fe37c32b193e1654a.opus","f6eecefac92720b615a2":"audio/f6eecefac92720b615a2.opus","4f03edcae4ba2f06cf2b":"audio/4f03edcae4ba2f06cf2b.opus","51c20d0f26b265c98fa9":"audio/51c20d0f26b265c98fa9.opus","8ca3d5f42925e08ae659":"audio/8ca3d5f42925e08ae659.opus","d5a0472b20697adb9984":"audio/d5a0472b20697adb9984.opus","4a1b79041e6a4ec23837":"audio/4a1b79041e6a4ec23837.opus","471377f66e772c887d72":"audio/471377f66e772c887d72.opus","7fe528f71e8c4902a467":"audio/7fe528f71e8c4902a467.opus","3b71b01f4795125f0fab":"audio/3b71b01f4795125f0fab.opus","9c129a5d4f0363a431bb":"audio/9c129a5d4f0363a431bb.opus","c165502487c83de191a0":"audio/c165502487c83de191a0.opus","6584939b8b6c5d5cd81c":"audio/6584939b8b6c5d5cd81c.opus","602432574ffd07d2fc3d":"audio/602432574ffd07d2fc3d.opus","891564f558bf9d8863a4":"audio/891564f558bf9d8863a4.opus","9e818caf5ccbd1c44e93":"audio/9e818caf5ccbd1c44e93.opus","9be7df1d7c1821f4a580":"audio/9be7df1d7c1821f4a580.opus","dbbc59bd97d74dbc2d03":"audio/dbbc59bd97d74dbc2d03.opus","ad6e843b35f480ca7361":"audio/ad6e843b35f480ca7361.opus","bb7ad610688be65a050f":"audio/bb7ad610688be65a050f.opus","122872a969d6ec5b709b":"audio/122872a969d6ec5b709b.opus","f0dd571cd5b18935a35f":"audio/f0dd571cd5b18935a35f.opus","e1eb3cfb720a98e70be8":"audio/e1eb3cfb720a98e70be8.opus","be9852d15edf796d043e":"audio/be9852d15edf796d043e.opus","56655722ec5d7a8bdbb1":"audio/56655722ec5d7a8bdbb1.opus","a52e126204d6d9a6d4ef":"audio/a52e126204d6d9a6d4ef.opus","dcf2c916ba67a895f98c":"audio/dcf2c916ba67a895f98c.opus","c1d7c8f06bd8050b32d0":"audio/c1d7c8f06bd8050b32d0.opus","076b99045945a67d4ec1":"audio/076b99045945a67d4ec1.opus","75c8ebd6d86f60b343d6":"audio/75c8ebd6d86f60b343d6.opus","3ba4548219732ff50833":"audio/3ba4548219732ff50833.opus","d69eded51909d81d35a8":"audio/d69eded51909d81d35a8.opus","9192f268469c93cc247c":"audio/9192f268469c93cc247c.opus","908bb441978cb49ea066":"audio/908bb441978cb49ea066.opus","699fe56b0ad6d15f485e":"audio/699fe56b0ad6d15f485e.opus","9317ee29cc46c62c23c5":"audio/9317ee29cc46c62c23c5.opus","e44929dbe9a7644da96a":"audio/e44929dbe9a7644da96a.opus","d7a3d5982e7e834c30cd":"audio/d7a3d5982e7e834c30cd.opus","a9b6a1cff6b260f48bab":"audio/a9b6a1cff6b260f48bab.opus","spd-routing":"audio/spd-routing.opus","e8a55e5bf7937da7976c":"audio/e8a55e5bf7937da7976c.opus","f4413b784b386e960098":"audio/f4413b784b386e960098.opus","85fffdfb7a58978938d2":"audio/85fffdfb7a58978938d2.opus","d97f2fa1a92b39dc6f17":"audio/d97f2fa1a92b39dc6f17.opus","c566318bccfb19651034":"audio/c566318bccfb19651034.opus","1bae5a8a9b8dd8799a3c":"audio/1bae5a8a9b8dd8799a3c.opus","ad44b0d4b30f49389400":"audio/ad44b0d4b30f49389400.opus","d15a0caf574cc79a3420":"audio/d15a0caf574cc79a3420.opus","e8593ee46abf219ecc13":"audio/e8593ee46abf219ecc13.opus","f3e7740a045f5d34cc84":"audio/f3e7740a045f5d34cc84.opus","566444305b14c953719f":"audio/566444305b14c953719f.opus","8be4cea4fcee7cd1dc1d":"audio/8be4cea4fcee7cd1dc1d.opus","84764c66b57e0b99bf31":"audio/84764c66b57e0b99bf31.opus","688a5fe8ecc4b0484b75":"audio/688a5fe8ecc4b0484b75.opus","8bb0114a24cdb625ed95":"audio/8bb0114a24cdb625ed95.opus","8d13c8e542b30ad503ad":"audio/8d13c8e542b30ad503ad.opus","91a36885435428a9d287":"audio/91a36885435428a9d287.opus","3a4f009acc6a98155151":"audio/3a4f009acc6a98155151.opus","ac9c323669d25180dd8a":"audio/ac9c323669d25180dd8a.opus","50c9df32966ae2021b9e":"audio/50c9df32966ae2021b9e.opus","275ed532307572bd1bfd":"audio/275ed532307572bd1bfd.opus","75482dbe9bd93aa2da4d":"audio/75482dbe9bd93aa2da4d.opus","2bc840b2606b226f3077":"audio/2bc840b2606b226f3077.opus","81a3a81d24cf67b64c12":"audio/81a3a81d24cf67b64c12.opus","23deca07c8650275cae4":"audio/23deca07c8650275cae4.opus","b8270c5d7f3a295f2cce":"audio/b8270c5d7f3a295f2cce.opus","75f00962ab556d381286":"audio/75f00962ab556d381286.opus","68be1773c35778d196cd":"audio/68be1773c35778d196cd.opus","96255442c74039495932":"audio/96255442c74039495932.opus","805e2cdf9c386d4e228a":"audio/805e2cdf9c386d4e228a.opus","2ce1e5b26272f9233ff9":"audio/2ce1e5b26272f9233ff9.opus","72ee4d59c82d54a262fe":"audio/72ee4d59c82d54a262fe.opus","fa3c2c5f93870d643a53":"audio/fa3c2c5f93870d643a53.opus","838cf4913d326ad82144":"audio/838cf4913d326ad82144.opus","e7e076ee632585ace062":"audio/e7e076ee632585ace062.opus","e235231729629f1875fa":"audio/e235231729629f1875fa.opus","1d27c949889648ad332b":"audio/1d27c949889648ad332b.opus","12a87f3b445473a0ad66":"audio/12a87f3b445473a0ad66.opus","2da1410db99f5ba7cc9e":"audio/2da1410db99f5ba7cc9e.opus","ca64d7e8179b99b11c82":"audio/ca64d7e8179b99b11c82.opus","96954ebf16aafe1e0331":"audio/96954ebf16aafe1e0331.opus","ef5bf50f785670d46798":"audio/ef5bf50f785670d46798.opus","99c38571cc208bd2ba5d":"audio/99c38571cc208bd2ba5d.opus","2b488fb2b08ae9b7a37b":"audio/2b488fb2b08ae9b7a37b.opus","534493e5f3956894ff89":"audio/534493e5f3956894ff89.opus","c01aab9b1a1c28623180":"audio/c01aab9b1a1c28623180.opus","4a5cbcac569c96dded25":"audio/4a5cbcac569c96dded25.opus","75640eaff753280dedf3":"audio/75640eaff753280dedf3.opus","02cf2210cec427d00fc8":"audio/02cf2210cec427d00fc8.opus","a71bc1ecb576d66a8124":"audio/a71bc1ecb576d66a8124.opus","1a998deb1f16782c9c2e":"audio/1a998deb1f16782c9c2e.opus","24df247981806d4d103b":"audio/24df247981806d4d103b.opus","06dcf1ae496d53405c28":"audio/06dcf1ae496d53405c28.opus","56dc0dc8448722ec59b1":"audio/56dc0dc8448722ec59b1.opus","521007cd42a132fde2d2":"audio/521007cd42a132fde2d2.opus","61d049787916010c07bb":"audio/61d049787916010c07bb.opus","5c40ec07fb70418c3f7c":"audio/5c40ec07fb70418c3f7c.opus","7b872ef2433b3261da41":"audio/7b872ef2433b3261da41.opus","521755e9c7a10d20db98":"audio/521755e9c7a10d20db98.opus","0861ec34e075315c9716":"audio/0861ec34e075315c9716.opus","3d4f63d8fc611ecb6fa0":"audio/3d4f63d8fc611ecb6fa0.opus","d8dade2183da92004c29":"audio/d8dade2183da92004c29.opus","a34657b9abd31c41ecb9":"audio/a34657b9abd31c41ecb9.opus","008bb0941b009cce2d89":"audio/008bb0941b009cce2d89.opus","6eea7c71e5549ebb2598":"audio/6eea7c71e5549ebb2598.opus","cb756ad4b115dff70296":"audio/cb756ad4b115dff70296.opus","62030ccbf31a6f4c035f":"audio/62030ccbf31a6f4c035f.opus","56b62b8ac8faab0ef3b9":"audio/56b62b8ac8faab0ef3b9.opus","563ba40b085418151e58":"audio/563ba40b085418151e58.opus","b1dcc8d86185a321aac9":"audio/b1dcc8d86185a321aac9.opus","337528cb1d68a013296f":"audio/337528cb1d68a013296f.opus","f9920f67cbcdd9af77f5":"audio/f9920f67cbcdd9af77f5.opus","95cb24c6c2b0b3380833":"audio/95cb24c6c2b0b3380833.opus","700422d568019bb7e7a6":"audio/700422d568019bb7e7a6.opus","4347ad7ad89c22adb2b6":"audio/4347ad7ad89c22adb2b6.opus","cd626cd7beed00c4cd34":"audio/cd626cd7beed00c4cd34.opus","118175013d0f306129bd":"audio/118175013d0f306129bd.opus","c89ba46140d31b9d229b":"audio/c89ba46140d31b9d229b.opus","9fbf179442d2662fa77f":"audio/9fbf179442d2662fa77f.opus","9d112f6043e30aff0f0b":"audio/9d112f6043e30aff0f0b.opus","70d1eb4d26f6b583369d":"audio/70d1eb4d26f6b583369d.opus","d30270ec0e83da24dd4e":"audio/d30270ec0e83da24dd4e.opus","920c0d171a96b4226c22":"audio/920c0d171a96b4226c22.opus","5a30834919079333963f":"audio/5a30834919079333963f.opus","a0dff0c106d8a59573a8":"audio/a0dff0c106d8a59573a8.opus","59be7927d172e34bf43f":"audio/59be7927d172e34bf43f.opus","59a08e01c14a2a19b72d":"audio/59a08e01c14a2a19b72d.opus","43969860cb15c3a75b4c":"audio/43969860cb15c3a75b4c.opus","fd1d58c12faa8cad332e":"audio/fd1d58c12faa8cad332e.opus","726f60640e69c9094c81":"audio/726f60640e69c9094c81.opus","0978e9b6a731a1e2c1ea":"audio/0978e9b6a731a1e2c1ea.opus","591b7a2258cb407623df":"audio/591b7a2258cb407623df.opus","9d3b9fb6e429230d8525":"audio/9d3b9fb6e429230d8525.opus","27ac3c0486379b68f0e5":"audio/27ac3c0486379b68f0e5.opus","50d1eacf79c9826bb647":"audio/50d1eacf79c9826bb647.opus","6248c3efe53a7a197862":"audio/6248c3efe53a7a197862.opus","b2a7b652e6d29a788ae1":"audio/b2a7b652e6d29a788ae1.opus","18b25e4e7ba29d7b980c":"audio/18b25e4e7ba29d7b980c.opus","4f0a62e3456bfd572836":"audio/4f0a62e3456bfd572836.opus","4238f65e5d2623315b98":"audio/4238f65e5d2623315b98.opus","4aee636ee5437c82ebf4":"audio/4aee636ee5437c82ebf4.opus","cbed7135313540bdd3af":"audio/cbed7135313540bdd3af.opus","3d7affbe0f51b52c1344":"audio/3d7affbe0f51b52c1344.opus","79195d1cd701f22b3d56":"audio/79195d1cd701f22b3d56.opus","149321626d81f431e81b":"audio/149321626d81f431e81b.opus","acd536d5cac2bf5ddfb6":"audio/acd536d5cac2bf5ddfb6.opus","ad50aca6140e320cedda":"audio/ad50aca6140e320cedda.opus","3f9f4618e00114c7c1ed":"audio/3f9f4618e00114c7c1ed.opus","179f0d6061c59af9251f":"audio/179f0d6061c59af9251f.opus","ef53ee11df2279552740":"audio/ef53ee11df2279552740.opus","2d0ff4cb3c2d0e4bf910":"audio/2d0ff4cb3c2d0e4bf910.opus","30b0cfa6f34332988ad4":"audio/30b0cfa6f34332988ad4.opus","6ca9d7cc882620e7bb30":"audio/6ca9d7cc882620e7bb30.opus","0028e091dc78a433ed1c":"audio/0028e091dc78a433ed1c.opus","cefae396fab9b0fa77b7":"audio/cefae396fab9b0fa77b7.opus","0bb93af7f6b7985d3e07":"audio/0bb93af7f6b7985d3e07.opus","28e3982abf288dd9314d":"audio/28e3982abf288dd9314d.opus","41fd64941f163a69c61e":"audio/41fd64941f163a69c61e.opus","6a8a21fbe0fa0860c504":"audio/6a8a21fbe0fa0860c504.opus","f267465ca22bba3d7695":"audio/f267465ca22bba3d7695.opus","5d17fa3386c97b1347e9":"audio/5d17fa3386c97b1347e9.opus","55b1bc7b3a82303ac514":"audio/55b1bc7b3a82303ac514.opus","7c21b654bbefc85877ce":"audio/7c21b654bbefc85877ce.opus","74c575f2e901604989eb":"audio/74c575f2e901604989eb.opus","b1fe143d5ea9641401d8":"audio/b1fe143d5ea9641401d8.opus","74de83deaa5c5b54f987":"audio/74de83deaa5c5b54f987.opus","f35ee9566f7cd66cfcf2":"audio/f35ee9566f7cd66cfcf2.opus","5c954473ab0403b7ddd0":"audio/5c954473ab0403b7ddd0.opus","f8e1856e608d89847ba3":"audio/f8e1856e608d89847ba3.opus","0403571ded8d05035450":"audio/0403571ded8d05035450.opus","8ac37ef41986511b4348":"audio/8ac37ef41986511b4348.opus","c32db9a46b97929be092":"audio/c32db9a46b97929be092.opus","f7e6a3e660e237a80ac8":"audio/f7e6a3e660e237a80ac8.opus","7663d2f1920fa967eefe":"audio/7663d2f1920fa967eefe.opus","5bd4bdeae6cd5f46a1b6":"audio/5bd4bdeae6cd5f46a1b6.opus","5893e70cf14933516da3":"audio/5893e70cf14933516da3.opus","5e0720f4abfca3cf8b6c":"audio/5e0720f4abfca3cf8b6c.opus","fc53bc8e21b6855678a9":"audio/fc53bc8e21b6855678a9.opus","0ba06ce869e692efe315":"audio/0ba06ce869e692efe315.opus","e2c8461674dcf7f4e830":"audio/e2c8461674dcf7f4e830.opus","af082911eb30779cf23d":"audio/af082911eb30779cf23d.opus","5716a26e7aede2ca6e03":"audio/5716a26e7aede2ca6e03.opus","f5cdd4084936b32ef06b":"audio/f5cdd4084936b32ef06b.opus","ef4dc6cb2cddf4afff4a":"audio/ef4dc6cb2cddf4afff4a.opus","43124992efc14eefa50a":"audio/43124992efc14eefa50a.opus","c620ceeaa990cff2608a":"audio/c620ceeaa990cff2608a.opus","a12a4e41d10050a054a6":"audio/a12a4e41d10050a054a6.opus","eb38a608d9f66b6f9dd2":"audio/eb38a608d9f66b6f9dd2.opus","39e85c18e6e28bde7f01":"audio/39e85c18e6e28bde7f01.opus","c5a27f3effa6f0e8bcf0":"audio/c5a27f3effa6f0e8bcf0.opus","716750414b2388ac03f2":"audio/716750414b2388ac03f2.opus","c2a58f34e9f7caff28b9":"audio/c2a58f34e9f7caff28b9.opus","d6e2f45276353d2f22b4":"audio/d6e2f45276353d2f22b4.opus","ad22ad67fb7814c30146":"audio/ad22ad67fb7814c30146.opus","495cd5222e11ce543dfe":"audio/495cd5222e11ce543dfe.opus","81daf59da369b4d178d2":"audio/81daf59da369b4d178d2.opus","487d633fbc349ead4923":"audio/487d633fbc349ead4923.opus","ec9e8705b3cbcbeb0b08":"audio/ec9e8705b3cbcbeb0b08.opus","3cd1f22346d2443404c4":"audio/3cd1f22346d2443404c4.opus","8384d2af975d62535f4f":"audio/8384d2af975d62535f4f.opus","25596c8db61fcd12e7cf":"audio/25596c8db61fcd12e7cf.opus","4578147314826576f5b4":"audio/4578147314826576f5b4.opus","97b085efa8ebb2a3c817":"audio/97b085efa8ebb2a3c817.opus","d5cfc904c10a77f5eb44":"audio/d5cfc904c10a77f5eb44.opus","b6a882908e424f2bea9b":"audio/b6a882908e424f2bea9b.opus","118ea0f1e0df0151eacd":"audio/118ea0f1e0df0151eacd.opus","2d48399fc4d2d4ff04a6":"audio/2d48399fc4d2d4ff04a6.opus","5744d5856979cde70124":"audio/5744d5856979cde70124.opus","70ae0c90bf04d87afe62":"audio/70ae0c90bf04d87afe62.opus","1f52f61544a340d21ed6":"audio/1f52f61544a340d21ed6.opus","7d2cbd27e627ebd25400":"audio/7d2cbd27e627ebd25400.opus","f94e95bf22a32a7967b2":"audio/f94e95bf22a32a7967b2.opus","6207641c0868c0fe6a76":"audio/6207641c0868c0fe6a76.opus","8427989e74c4a348521d":"audio/8427989e74c4a348521d.opus","e33edc3b3338f139c14b":"audio/e33edc3b3338f139c14b.opus","c910a55e994129648b6e":"audio/c910a55e994129648b6e.opus","fd9ffc3903937a9c5633":"audio/fd9ffc3903937a9c5633.opus","65b874d897b679604d7e":"audio/65b874d897b679604d7e.opus","7aa2773b1e0585c8bc79":"audio/7aa2773b1e0585c8bc79.opus","71d4ed8050dd4f710fa8":"audio/71d4ed8050dd4f710fa8.opus","acc9cf53228a779a8547":"audio/acc9cf53228a779a8547.opus","9f725be82d4a2efc7635":"audio/9f725be82d4a2efc7635.opus","e8abc1e029c08725544f":"audio/e8abc1e029c08725544f.opus","77f986eb501201f463d8":"audio/77f986eb501201f463d8.opus","fdafbec0ba2ced1aea6f":"audio/fdafbec0ba2ced1aea6f.opus","2df11f8ef80384e5dd8d":"audio/2df11f8ef80384e5dd8d.opus","ec09b4742c801d413b02":"audio/ec09b4742c801d413b02.opus","e54a55afeb76ab866d04":"audio/e54a55afeb76ab866d04.opus","2a57230350c7ed67223b":"audio/2a57230350c7ed67223b.opus","9a47ce383ed51abf35da":"audio/9a47ce383ed51abf35da.opus","839d58fa855ff736645f":"audio/839d58fa855ff736645f.opus","ed86b1c72fff2f06abd0":"audio/ed86b1c72fff2f06abd0.opus","013930e2fdce8cf58e8f":"audio/013930e2fdce8cf58e8f.opus","8bf8899b1af08b3c403f":"audio/8bf8899b1af08b3c403f.opus","0cbbb470fb348eaa0d16":"audio/0cbbb470fb348eaa0d16.opus","1abba9b2aaf390390a0d":"audio/1abba9b2aaf390390a0d.opus","b0d36396a940f28e73f2":"audio/b0d36396a940f28e73f2.opus","7d72655576f764b6444d":"audio/7d72655576f764b6444d.opus","6b79eb4a7e3c297b0b56":"audio/6b79eb4a7e3c297b0b56.opus","33d1a82bed08fc8a64d8":"audio/33d1a82bed08fc8a64d8.opus","eaf789de4bed81ed42c6":"audio/eaf789de4bed81ed42c6.opus","5343d91a383e492a5d36":"audio/5343d91a383e492a5d36.opus","aa56d24b237ad65a5dc1":"audio/aa56d24b237ad65a5dc1.opus","24181a1d5ec8ba9da130":"audio/24181a1d5ec8ba9da130.opus","ec088d4cdbf328a7142e":"audio/ec088d4cdbf328a7142e.opus","6ac10ac2230951446331":"audio/6ac10ac2230951446331.opus","99b0fed392682740aede":"audio/99b0fed392682740aede.opus","6964535aecf3e7c529f6":"audio/6964535aecf3e7c529f6.opus","2e2551a9f0c62b877867":"audio/2e2551a9f0c62b877867.opus","3b3deed14f2fdebf580d":"audio/3b3deed14f2fdebf580d.opus","05507a2e7cd173519524":"audio/05507a2e7cd173519524.opus","0bf6ce7d495bcab08667":"audio/0bf6ce7d495bcab08667.opus","2dc48bd2c9fa1bccf31e":"audio/2dc48bd2c9fa1bccf31e.opus","88a762331ab8fa93da8f":"audio/88a762331ab8fa93da8f.opus","9f09e3119bd9d9384648":"audio/9f09e3119bd9d9384648.opus","0c5c62f5a2640d2a21b9":"audio/0c5c62f5a2640d2a21b9.opus","92a3106599112034ac06":"audio/92a3106599112034ac06.opus","7acb5f3b97ba2c3dcd5f":"audio/7acb5f3b97ba2c3dcd5f.opus","42cf778c13f764c35ef6":"audio/42cf778c13f764c35ef6.opus","905c6879010759241372":"audio/905c6879010759241372.opus","6f33853de11cc01a3d1c":"audio/6f33853de11cc01a3d1c.opus","0cf93ddedffc61462698":"audio/0cf93ddedffc61462698.opus","f8e1139e4fa94dccad57":"audio/f8e1139e4fa94dccad57.opus","9937d66dbf1304cecacd":"audio/9937d66dbf1304cecacd.opus","eaea4c103c47ede102fa":"audio/eaea4c103c47ede102fa.opus","f3b7e3ab6bf49aba2d58":"audio/f3b7e3ab6bf49aba2d58.opus","8e79d18a73ff72e2e626":"audio/8e79d18a73ff72e2e626.opus","6ae6bccfb7f4f8258036":"audio/6ae6bccfb7f4f8258036.opus","c0b4ec1b105170d4263d":"audio/c0b4ec1b105170d4263d.opus","0310d35573b2e6856d58":"audio/0310d35573b2e6856d58.opus","b7bdefc4478feec00495":"audio/b7bdefc4478feec00495.opus","7660c72e4d287980e9bf":"audio/7660c72e4d287980e9bf.opus","7bea9b056e4897f7ba10":"audio/7bea9b056e4897f7ba10.opus","d840e54f1c98d0a18f10":"audio/d840e54f1c98d0a18f10.opus","bfa75a63b9d3cb47578f":"audio/bfa75a63b9d3cb47578f.opus","ff5bc0dc1c3024c132a8":"audio/ff5bc0dc1c3024c132a8.opus","23d35f21143715a05eb4":"audio/23d35f21143715a05eb4.opus","95af3d2869b7be9a8a80":"audio/95af3d2869b7be9a8a80.opus","cc8e3d43f7dfa53aa1cf":"audio/cc8e3d43f7dfa53aa1cf.opus","5bce93e0ba93563a92b8":"audio/5bce93e0ba93563a92b8.opus","d15f839df5be8916c36a":"audio/d15f839df5be8916c36a.opus","534f5c06bdccac6d29c7":"audio/534f5c06bdccac6d29c7.opus","3eeb9be39d5cd9a90749":"audio/3eeb9be39d5cd9a90749.opus","1f775bb7b7258480aba5":"audio/1f775bb7b7258480aba5.opus","3337df75e8182c97e89e":"audio/3337df75e8182c97e89e.opus","e0ea244365b76a62bbcf":"audio/e0ea244365b76a62bbcf.opus","45f9c8fb50b9bf866346":"audio/45f9c8fb50b9bf866346.opus","928a1660d096ebc99c78":"audio/928a1660d096ebc99c78.opus","b4b4c8b2947fe5617a09":"audio/b4b4c8b2947fe5617a09.opus","27556a4a0dfc2241cc18":"audio/27556a4a0dfc2241cc18.opus","ba3bb92f868dab9096d8":"audio/ba3bb92f868dab9096d8.opus","dea84a6dd9701a73ed53":"audio/dea84a6dd9701a73ed53.opus","c42454de287cc4604a46":"audio/c42454de287cc4604a46.opus","be389a1a69e22a6fbf01":"audio/be389a1a69e22a6fbf01.opus","fec3a2234ac0eec2a518":"audio/fec3a2234ac0eec2a518.opus","33b8d65287291e30361b":"audio/33b8d65287291e30361b.opus","fd20f65bfc3f9f623585":"audio/fd20f65bfc3f9f623585.opus","eaf52238b7cd303796d2":"audio/eaf52238b7cd303796d2.opus","bc375d8420125494b932":"audio/bc375d8420125494b932.opus","a8d6c3ca14373089458f":"audio/a8d6c3ca14373089458f.opus","0ad1b84c652dacaa245d":"audio/0ad1b84c652dacaa245d.opus","01d9422428f8f94dfc9d":"audio/01d9422428f8f94dfc9d.opus","580476c3755bd014b9f2":"audio/580476c3755bd014b9f2.opus","68291673aec25f2acb78":"audio/68291673aec25f2acb78.opus","ffc16050f0dce4f62251":"audio/ffc16050f0dce4f62251.opus","8042c1ef818391d88917":"audio/8042c1ef818391d88917.opus","5717cc3aec169b16f31c":"audio/5717cc3aec169b16f31c.opus","8db0f1517a830bc17cfc":"audio/8db0f1517a830bc17cfc.opus","d1db18250f4bdfc755fd":"audio/d1db18250f4bdfc755fd.opus","bfea96719d427a391b0c":"audio/bfea96719d427a391b0c.opus","84612cec4000c1c62b5a":"audio/84612cec4000c1c62b5a.opus","1432155d1d315fcfa3c5":"audio/1432155d1d315fcfa3c5.opus","47549f99f9e2769145e2":"audio/47549f99f9e2769145e2.opus","c6641431d198fc33ac48":"audio/c6641431d198fc33ac48.opus","3ad526e7180bdf2950ed":"audio/3ad526e7180bdf2950ed.opus","fd3eaf20f5e23eb11396":"audio/fd3eaf20f5e23eb11396.opus","85ac6e2559a6cea7060f":"audio/85ac6e2559a6cea7060f.opus","9d4df2bef6e502fd92f9":"audio/9d4df2bef6e502fd92f9.opus","8476d02b453997c64a4a":"audio/8476d02b453997c64a4a.opus","33f013b8906a8e364c1c":"audio/33f013b8906a8e364c1c.opus","2fbc37b71169695e2411":"audio/2fbc37b71169695e2411.opus","6d4a5fd974fd7bd02984":"audio/6d4a5fd974fd7bd02984.opus","7bab6d12328ab77be4fc":"audio/7bab6d12328ab77be4fc.opus","bcc32ddde7b48ca16cea":"audio/bcc32ddde7b48ca16cea.opus","f73b6e54e36e4447c363":"audio/f73b6e54e36e4447c363.opus","b07dd2c9253af4a27c4f":"audio/b07dd2c9253af4a27c4f.opus","058a189920699c7d4002":"audio/058a189920699c7d4002.opus","9ef8cc386a91421e5d4e":"audio/9ef8cc386a91421e5d4e.opus","b356ea16e770e3bc4976":"audio/b356ea16e770e3bc4976.opus","dcd58231f68a8e43e531":"audio/dcd58231f68a8e43e531.opus","6b84b0f5f2e3f3736308":"audio/6b84b0f5f2e3f3736308.opus","8e023452b31d243f96fc":"audio/8e023452b31d243f96fc.opus","1c5833f52e68cadb22cd":"audio/1c5833f52e68cadb22cd.opus","5749f4e38bb5ece75591":"audio/5749f4e38bb5ece75591.opus","9d425ba03389b09fe37f":"audio/9d425ba03389b09fe37f.opus","2281afc268caecf9bf46":"audio/2281afc268caecf9bf46.opus","0ad702bb4f8352638074":"audio/0ad702bb4f8352638074.opus","def17ba6f9e038203160":"audio/def17ba6f9e038203160.opus"};</script>
+<script>globalThis.MILACQ_BUILD_ID="20214c149921";globalThis.MILACQ_PACKAGED_AUDIO={"welcome-intro":"audio/welcome-intro.opus","welcome-assignment":"audio/welcome-assignment.opus","266ee3d82bd94a57e4f5":"audio/266ee3d82bd94a57e4f5.opus","1d82f44a6a5b296d8102":"audio/1d82f44a6a5b296d8102.opus","193d9366ba15b9503d88":"audio/193d9366ba15b9503d88.opus","9a3e401facc54dac3d78":"audio/9a3e401facc54dac3d78.opus","6793a94fdd04adfba700":"audio/6793a94fdd04adfba700.opus","b44fbe6fe8cde2ba672f":"audio/b44fbe6fe8cde2ba672f.opus","03d5ec7a32733f22de96":"audio/03d5ec7a32733f22de96.opus","da49b9c48d9fa72511d9":"audio/da49b9c48d9fa72511d9.opus","563115c4a976a7aae166":"audio/563115c4a976a7aae166.opus","21a2624749b564ef2c6d":"audio/21a2624749b564ef2c6d.opus","c4b399632eda867be3a5":"audio/c4b399632eda867be3a5.opus","cd35ea22b4a2ff3567b8":"audio/cd35ea22b4a2ff3567b8.opus","5b397da577c0ec32bf2a":"audio/5b397da577c0ec32bf2a.opus","2661df58949edd495dd9":"audio/2661df58949edd495dd9.opus","926af6f88e2a33d4177b":"audio/926af6f88e2a33d4177b.opus","ac73b03c23fc88d4de44":"audio/ac73b03c23fc88d4de44.opus","997a368b8b981d128c26":"audio/997a368b8b981d128c26.opus","1342a64b949187a15be4":"audio/1342a64b949187a15be4.opus","a22187f830765aa0b27c":"audio/a22187f830765aa0b27c.opus","1603aa084bf357b88b74":"audio/1603aa084bf357b88b74.opus","c9540209ac581e1b8d3c":"audio/c9540209ac581e1b8d3c.opus","finance-estimate":"audio/finance-estimate.opus","16f74b7446fc86b800c2":"audio/16f74b7446fc86b800c2.opus","e2defef7eea6b1242b6a":"audio/e2defef7eea6b1242b6a.opus","4814387d23aa6e28e18b":"audio/4814387d23aa6e28e18b.opus","a47e6e9c435678c3d1ef":"audio/a47e6e9c435678c3d1ef.opus","6854afcc9fc1b232acb2":"audio/6854afcc9fc1b232acb2.opus","bf4cde64d6b66fbf89af":"audio/bf4cde64d6b66fbf89af.opus","7d8f0e83e07c5bf16edd":"audio/7d8f0e83e07c5bf16edd.opus","46a2db24179cc0bfb01f":"audio/46a2db24179cc0bfb01f.opus","06c1be34f4d5b33032d9":"audio/06c1be34f4d5b33032d9.opus","425fe37c32b193e1654a":"audio/425fe37c32b193e1654a.opus","f6eecefac92720b615a2":"audio/f6eecefac92720b615a2.opus","4f03edcae4ba2f06cf2b":"audio/4f03edcae4ba2f06cf2b.opus","51c20d0f26b265c98fa9":"audio/51c20d0f26b265c98fa9.opus","8ca3d5f42925e08ae659":"audio/8ca3d5f42925e08ae659.opus","d5a0472b20697adb9984":"audio/d5a0472b20697adb9984.opus","4a1b79041e6a4ec23837":"audio/4a1b79041e6a4ec23837.opus","471377f66e772c887d72":"audio/471377f66e772c887d72.opus","7fe528f71e8c4902a467":"audio/7fe528f71e8c4902a467.opus","3b71b01f4795125f0fab":"audio/3b71b01f4795125f0fab.opus","9c129a5d4f0363a431bb":"audio/9c129a5d4f0363a431bb.opus","c165502487c83de191a0":"audio/c165502487c83de191a0.opus","6584939b8b6c5d5cd81c":"audio/6584939b8b6c5d5cd81c.opus","602432574ffd07d2fc3d":"audio/602432574ffd07d2fc3d.opus","891564f558bf9d8863a4":"audio/891564f558bf9d8863a4.opus","9e818caf5ccbd1c44e93":"audio/9e818caf5ccbd1c44e93.opus","9be7df1d7c1821f4a580":"audio/9be7df1d7c1821f4a580.opus","dbbc59bd97d74dbc2d03":"audio/dbbc59bd97d74dbc2d03.opus","ad6e843b35f480ca7361":"audio/ad6e843b35f480ca7361.opus","bb7ad610688be65a050f":"audio/bb7ad610688be65a050f.opus","122872a969d6ec5b709b":"audio/122872a969d6ec5b709b.opus","f0dd571cd5b18935a35f":"audio/f0dd571cd5b18935a35f.opus","e1eb3cfb720a98e70be8":"audio/e1eb3cfb720a98e70be8.opus","be9852d15edf796d043e":"audio/be9852d15edf796d043e.opus","56655722ec5d7a8bdbb1":"audio/56655722ec5d7a8bdbb1.opus","a52e126204d6d9a6d4ef":"audio/a52e126204d6d9a6d4ef.opus","dcf2c916ba67a895f98c":"audio/dcf2c916ba67a895f98c.opus","c1d7c8f06bd8050b32d0":"audio/c1d7c8f06bd8050b32d0.opus","076b99045945a67d4ec1":"audio/076b99045945a67d4ec1.opus","75c8ebd6d86f60b343d6":"audio/75c8ebd6d86f60b343d6.opus","3ba4548219732ff50833":"audio/3ba4548219732ff50833.opus","d69eded51909d81d35a8":"audio/d69eded51909d81d35a8.opus","9192f268469c93cc247c":"audio/9192f268469c93cc247c.opus","908bb441978cb49ea066":"audio/908bb441978cb49ea066.opus","699fe56b0ad6d15f485e":"audio/699fe56b0ad6d15f485e.opus","9317ee29cc46c62c23c5":"audio/9317ee29cc46c62c23c5.opus","e44929dbe9a7644da96a":"audio/e44929dbe9a7644da96a.opus","d7a3d5982e7e834c30cd":"audio/d7a3d5982e7e834c30cd.opus","a9b6a1cff6b260f48bab":"audio/a9b6a1cff6b260f48bab.opus","spd-routing":"audio/spd-routing.opus","e8a55e5bf7937da7976c":"audio/e8a55e5bf7937da7976c.opus","f4413b784b386e960098":"audio/f4413b784b386e960098.opus","85fffdfb7a58978938d2":"audio/85fffdfb7a58978938d2.opus","d97f2fa1a92b39dc6f17":"audio/d97f2fa1a92b39dc6f17.opus","c566318bccfb19651034":"audio/c566318bccfb19651034.opus","1bae5a8a9b8dd8799a3c":"audio/1bae5a8a9b8dd8799a3c.opus","ad44b0d4b30f49389400":"audio/ad44b0d4b30f49389400.opus","d15a0caf574cc79a3420":"audio/d15a0caf574cc79a3420.opus","e8593ee46abf219ecc13":"audio/e8593ee46abf219ecc13.opus","f3e7740a045f5d34cc84":"audio/f3e7740a045f5d34cc84.opus","566444305b14c953719f":"audio/566444305b14c953719f.opus","8be4cea4fcee7cd1dc1d":"audio/8be4cea4fcee7cd1dc1d.opus","84764c66b57e0b99bf31":"audio/84764c66b57e0b99bf31.opus","688a5fe8ecc4b0484b75":"audio/688a5fe8ecc4b0484b75.opus","8bb0114a24cdb625ed95":"audio/8bb0114a24cdb625ed95.opus","8d13c8e542b30ad503ad":"audio/8d13c8e542b30ad503ad.opus","91a36885435428a9d287":"audio/91a36885435428a9d287.opus","3a4f009acc6a98155151":"audio/3a4f009acc6a98155151.opus","ac9c323669d25180dd8a":"audio/ac9c323669d25180dd8a.opus","50c9df32966ae2021b9e":"audio/50c9df32966ae2021b9e.opus","275ed532307572bd1bfd":"audio/275ed532307572bd1bfd.opus","75482dbe9bd93aa2da4d":"audio/75482dbe9bd93aa2da4d.opus","2bc840b2606b226f3077":"audio/2bc840b2606b226f3077.opus","81a3a81d24cf67b64c12":"audio/81a3a81d24cf67b64c12.opus","23deca07c8650275cae4":"audio/23deca07c8650275cae4.opus","b8270c5d7f3a295f2cce":"audio/b8270c5d7f3a295f2cce.opus","75f00962ab556d381286":"audio/75f00962ab556d381286.opus","68be1773c35778d196cd":"audio/68be1773c35778d196cd.opus","96255442c74039495932":"audio/96255442c74039495932.opus","805e2cdf9c386d4e228a":"audio/805e2cdf9c386d4e228a.opus","2ce1e5b26272f9233ff9":"audio/2ce1e5b26272f9233ff9.opus","72ee4d59c82d54a262fe":"audio/72ee4d59c82d54a262fe.opus","fa3c2c5f93870d643a53":"audio/fa3c2c5f93870d643a53.opus","838cf4913d326ad82144":"audio/838cf4913d326ad82144.opus","e7e076ee632585ace062":"audio/e7e076ee632585ace062.opus","e235231729629f1875fa":"audio/e235231729629f1875fa.opus","1d27c949889648ad332b":"audio/1d27c949889648ad332b.opus","12a87f3b445473a0ad66":"audio/12a87f3b445473a0ad66.opus","2da1410db99f5ba7cc9e":"audio/2da1410db99f5ba7cc9e.opus","ca64d7e8179b99b11c82":"audio/ca64d7e8179b99b11c82.opus","96954ebf16aafe1e0331":"audio/96954ebf16aafe1e0331.opus","ef5bf50f785670d46798":"audio/ef5bf50f785670d46798.opus","99c38571cc208bd2ba5d":"audio/99c38571cc208bd2ba5d.opus","2b488fb2b08ae9b7a37b":"audio/2b488fb2b08ae9b7a37b.opus","534493e5f3956894ff89":"audio/534493e5f3956894ff89.opus","c01aab9b1a1c28623180":"audio/c01aab9b1a1c28623180.opus","4a5cbcac569c96dded25":"audio/4a5cbcac569c96dded25.opus","75640eaff753280dedf3":"audio/75640eaff753280dedf3.opus","02cf2210cec427d00fc8":"audio/02cf2210cec427d00fc8.opus","a71bc1ecb576d66a8124":"audio/a71bc1ecb576d66a8124.opus","1a998deb1f16782c9c2e":"audio/1a998deb1f16782c9c2e.opus","24df247981806d4d103b":"audio/24df247981806d4d103b.opus","06dcf1ae496d53405c28":"audio/06dcf1ae496d53405c28.opus","56dc0dc8448722ec59b1":"audio/56dc0dc8448722ec59b1.opus","521007cd42a132fde2d2":"audio/521007cd42a132fde2d2.opus","61d049787916010c07bb":"audio/61d049787916010c07bb.opus","5c40ec07fb70418c3f7c":"audio/5c40ec07fb70418c3f7c.opus","7b872ef2433b3261da41":"audio/7b872ef2433b3261da41.opus","521755e9c7a10d20db98":"audio/521755e9c7a10d20db98.opus","0861ec34e075315c9716":"audio/0861ec34e075315c9716.opus","3d4f63d8fc611ecb6fa0":"audio/3d4f63d8fc611ecb6fa0.opus","d8dade2183da92004c29":"audio/d8dade2183da92004c29.opus","a34657b9abd31c41ecb9":"audio/a34657b9abd31c41ecb9.opus","008bb0941b009cce2d89":"audio/008bb0941b009cce2d89.opus","6eea7c71e5549ebb2598":"audio/6eea7c71e5549ebb2598.opus","cb756ad4b115dff70296":"audio/cb756ad4b115dff70296.opus","62030ccbf31a6f4c035f":"audio/62030ccbf31a6f4c035f.opus","56b62b8ac8faab0ef3b9":"audio/56b62b8ac8faab0ef3b9.opus","563ba40b085418151e58":"audio/563ba40b085418151e58.opus","b1dcc8d86185a321aac9":"audio/b1dcc8d86185a321aac9.opus","337528cb1d68a013296f":"audio/337528cb1d68a013296f.opus","f9920f67cbcdd9af77f5":"audio/f9920f67cbcdd9af77f5.opus","95cb24c6c2b0b3380833":"audio/95cb24c6c2b0b3380833.opus","700422d568019bb7e7a6":"audio/700422d568019bb7e7a6.opus","4347ad7ad89c22adb2b6":"audio/4347ad7ad89c22adb2b6.opus","cd626cd7beed00c4cd34":"audio/cd626cd7beed00c4cd34.opus","118175013d0f306129bd":"audio/118175013d0f306129bd.opus","c89ba46140d31b9d229b":"audio/c89ba46140d31b9d229b.opus","9fbf179442d2662fa77f":"audio/9fbf179442d2662fa77f.opus","9d112f6043e30aff0f0b":"audio/9d112f6043e30aff0f0b.opus","70d1eb4d26f6b583369d":"audio/70d1eb4d26f6b583369d.opus","d30270ec0e83da24dd4e":"audio/d30270ec0e83da24dd4e.opus","920c0d171a96b4226c22":"audio/920c0d171a96b4226c22.opus","5a30834919079333963f":"audio/5a30834919079333963f.opus","a0dff0c106d8a59573a8":"audio/a0dff0c106d8a59573a8.opus","59be7927d172e34bf43f":"audio/59be7927d172e34bf43f.opus","59a08e01c14a2a19b72d":"audio/59a08e01c14a2a19b72d.opus","43969860cb15c3a75b4c":"audio/43969860cb15c3a75b4c.opus","fd1d58c12faa8cad332e":"audio/fd1d58c12faa8cad332e.opus","726f60640e69c9094c81":"audio/726f60640e69c9094c81.opus","0978e9b6a731a1e2c1ea":"audio/0978e9b6a731a1e2c1ea.opus","591b7a2258cb407623df":"audio/591b7a2258cb407623df.opus","9d3b9fb6e429230d8525":"audio/9d3b9fb6e429230d8525.opus","27ac3c0486379b68f0e5":"audio/27ac3c0486379b68f0e5.opus","50d1eacf79c9826bb647":"audio/50d1eacf79c9826bb647.opus","6248c3efe53a7a197862":"audio/6248c3efe53a7a197862.opus","b2a7b652e6d29a788ae1":"audio/b2a7b652e6d29a788ae1.opus","18b25e4e7ba29d7b980c":"audio/18b25e4e7ba29d7b980c.opus","4f0a62e3456bfd572836":"audio/4f0a62e3456bfd572836.opus","4238f65e5d2623315b98":"audio/4238f65e5d2623315b98.opus","4aee636ee5437c82ebf4":"audio/4aee636ee5437c82ebf4.opus","cbed7135313540bdd3af":"audio/cbed7135313540bdd3af.opus","3d7affbe0f51b52c1344":"audio/3d7affbe0f51b52c1344.opus","79195d1cd701f22b3d56":"audio/79195d1cd701f22b3d56.opus","149321626d81f431e81b":"audio/149321626d81f431e81b.opus","acd536d5cac2bf5ddfb6":"audio/acd536d5cac2bf5ddfb6.opus","ad50aca6140e320cedda":"audio/ad50aca6140e320cedda.opus","3f9f4618e00114c7c1ed":"audio/3f9f4618e00114c7c1ed.opus","179f0d6061c59af9251f":"audio/179f0d6061c59af9251f.opus","ef53ee11df2279552740":"audio/ef53ee11df2279552740.opus","2d0ff4cb3c2d0e4bf910":"audio/2d0ff4cb3c2d0e4bf910.opus","30b0cfa6f34332988ad4":"audio/30b0cfa6f34332988ad4.opus","6ca9d7cc882620e7bb30":"audio/6ca9d7cc882620e7bb30.opus","0028e091dc78a433ed1c":"audio/0028e091dc78a433ed1c.opus","cefae396fab9b0fa77b7":"audio/cefae396fab9b0fa77b7.opus","0bb93af7f6b7985d3e07":"audio/0bb93af7f6b7985d3e07.opus","28e3982abf288dd9314d":"audio/28e3982abf288dd9314d.opus","41fd64941f163a69c61e":"audio/41fd64941f163a69c61e.opus","6a8a21fbe0fa0860c504":"audio/6a8a21fbe0fa0860c504.opus","f267465ca22bba3d7695":"audio/f267465ca22bba3d7695.opus","5d17fa3386c97b1347e9":"audio/5d17fa3386c97b1347e9.opus","55b1bc7b3a82303ac514":"audio/55b1bc7b3a82303ac514.opus","7c21b654bbefc85877ce":"audio/7c21b654bbefc85877ce.opus","74c575f2e901604989eb":"audio/74c575f2e901604989eb.opus","b1fe143d5ea9641401d8":"audio/b1fe143d5ea9641401d8.opus","74de83deaa5c5b54f987":"audio/74de83deaa5c5b54f987.opus","f35ee9566f7cd66cfcf2":"audio/f35ee9566f7cd66cfcf2.opus","5c954473ab0403b7ddd0":"audio/5c954473ab0403b7ddd0.opus","f8e1856e608d89847ba3":"audio/f8e1856e608d89847ba3.opus","0403571ded8d05035450":"audio/0403571ded8d05035450.opus","8ac37ef41986511b4348":"audio/8ac37ef41986511b4348.opus","c32db9a46b97929be092":"audio/c32db9a46b97929be092.opus","f7e6a3e660e237a80ac8":"audio/f7e6a3e660e237a80ac8.opus","7663d2f1920fa967eefe":"audio/7663d2f1920fa967eefe.opus","5bd4bdeae6cd5f46a1b6":"audio/5bd4bdeae6cd5f46a1b6.opus","5893e70cf14933516da3":"audio/5893e70cf14933516da3.opus","5e0720f4abfca3cf8b6c":"audio/5e0720f4abfca3cf8b6c.opus","fc53bc8e21b6855678a9":"audio/fc53bc8e21b6855678a9.opus","0ba06ce869e692efe315":"audio/0ba06ce869e692efe315.opus","e2c8461674dcf7f4e830":"audio/e2c8461674dcf7f4e830.opus","af082911eb30779cf23d":"audio/af082911eb30779cf23d.opus","5716a26e7aede2ca6e03":"audio/5716a26e7aede2ca6e03.opus","f5cdd4084936b32ef06b":"audio/f5cdd4084936b32ef06b.opus","ef4dc6cb2cddf4afff4a":"audio/ef4dc6cb2cddf4afff4a.opus","43124992efc14eefa50a":"audio/43124992efc14eefa50a.opus","c620ceeaa990cff2608a":"audio/c620ceeaa990cff2608a.opus","a12a4e41d10050a054a6":"audio/a12a4e41d10050a054a6.opus","eb38a608d9f66b6f9dd2":"audio/eb38a608d9f66b6f9dd2.opus","39e85c18e6e28bde7f01":"audio/39e85c18e6e28bde7f01.opus","c5a27f3effa6f0e8bcf0":"audio/c5a27f3effa6f0e8bcf0.opus","716750414b2388ac03f2":"audio/716750414b2388ac03f2.opus","c2a58f34e9f7caff28b9":"audio/c2a58f34e9f7caff28b9.opus","d6e2f45276353d2f22b4":"audio/d6e2f45276353d2f22b4.opus","ad22ad67fb7814c30146":"audio/ad22ad67fb7814c30146.opus","495cd5222e11ce543dfe":"audio/495cd5222e11ce543dfe.opus","81daf59da369b4d178d2":"audio/81daf59da369b4d178d2.opus","487d633fbc349ead4923":"audio/487d633fbc349ead4923.opus","ec9e8705b3cbcbeb0b08":"audio/ec9e8705b3cbcbeb0b08.opus","3cd1f22346d2443404c4":"audio/3cd1f22346d2443404c4.opus","8384d2af975d62535f4f":"audio/8384d2af975d62535f4f.opus","25596c8db61fcd12e7cf":"audio/25596c8db61fcd12e7cf.opus","4578147314826576f5b4":"audio/4578147314826576f5b4.opus","97b085efa8ebb2a3c817":"audio/97b085efa8ebb2a3c817.opus","d5cfc904c10a77f5eb44":"audio/d5cfc904c10a77f5eb44.opus","b6a882908e424f2bea9b":"audio/b6a882908e424f2bea9b.opus","118ea0f1e0df0151eacd":"audio/118ea0f1e0df0151eacd.opus","2d48399fc4d2d4ff04a6":"audio/2d48399fc4d2d4ff04a6.opus","5744d5856979cde70124":"audio/5744d5856979cde70124.opus","70ae0c90bf04d87afe62":"audio/70ae0c90bf04d87afe62.opus","1f52f61544a340d21ed6":"audio/1f52f61544a340d21ed6.opus","7d2cbd27e627ebd25400":"audio/7d2cbd27e627ebd25400.opus","f94e95bf22a32a7967b2":"audio/f94e95bf22a32a7967b2.opus","6207641c0868c0fe6a76":"audio/6207641c0868c0fe6a76.opus","8427989e74c4a348521d":"audio/8427989e74c4a348521d.opus","e33edc3b3338f139c14b":"audio/e33edc3b3338f139c14b.opus","c910a55e994129648b6e":"audio/c910a55e994129648b6e.opus","fd9ffc3903937a9c5633":"audio/fd9ffc3903937a9c5633.opus","65b874d897b679604d7e":"audio/65b874d897b679604d7e.opus","7aa2773b1e0585c8bc79":"audio/7aa2773b1e0585c8bc79.opus","71d4ed8050dd4f710fa8":"audio/71d4ed8050dd4f710fa8.opus","acc9cf53228a779a8547":"audio/acc9cf53228a779a8547.opus","9f725be82d4a2efc7635":"audio/9f725be82d4a2efc7635.opus","e8abc1e029c08725544f":"audio/e8abc1e029c08725544f.opus","77f986eb501201f463d8":"audio/77f986eb501201f463d8.opus","fdafbec0ba2ced1aea6f":"audio/fdafbec0ba2ced1aea6f.opus","2df11f8ef80384e5dd8d":"audio/2df11f8ef80384e5dd8d.opus","ec09b4742c801d413b02":"audio/ec09b4742c801d413b02.opus","e54a55afeb76ab866d04":"audio/e54a55afeb76ab866d04.opus","2a57230350c7ed67223b":"audio/2a57230350c7ed67223b.opus","9a47ce383ed51abf35da":"audio/9a47ce383ed51abf35da.opus","839d58fa855ff736645f":"audio/839d58fa855ff736645f.opus","ed86b1c72fff2f06abd0":"audio/ed86b1c72fff2f06abd0.opus","013930e2fdce8cf58e8f":"audio/013930e2fdce8cf58e8f.opus","8bf8899b1af08b3c403f":"audio/8bf8899b1af08b3c403f.opus","0cbbb470fb348eaa0d16":"audio/0cbbb470fb348eaa0d16.opus","1abba9b2aaf390390a0d":"audio/1abba9b2aaf390390a0d.opus","b0d36396a940f28e73f2":"audio/b0d36396a940f28e73f2.opus","7d72655576f764b6444d":"audio/7d72655576f764b6444d.opus","6b79eb4a7e3c297b0b56":"audio/6b79eb4a7e3c297b0b56.opus","33d1a82bed08fc8a64d8":"audio/33d1a82bed08fc8a64d8.opus","eaf789de4bed81ed42c6":"audio/eaf789de4bed81ed42c6.opus","5343d91a383e492a5d36":"audio/5343d91a383e492a5d36.opus","aa56d24b237ad65a5dc1":"audio/aa56d24b237ad65a5dc1.opus","24181a1d5ec8ba9da130":"audio/24181a1d5ec8ba9da130.opus","ec088d4cdbf328a7142e":"audio/ec088d4cdbf328a7142e.opus","6ac10ac2230951446331":"audio/6ac10ac2230951446331.opus","99b0fed392682740aede":"audio/99b0fed392682740aede.opus","6964535aecf3e7c529f6":"audio/6964535aecf3e7c529f6.opus","2e2551a9f0c62b877867":"audio/2e2551a9f0c62b877867.opus","3b3deed14f2fdebf580d":"audio/3b3deed14f2fdebf580d.opus","05507a2e7cd173519524":"audio/05507a2e7cd173519524.opus","0bf6ce7d495bcab08667":"audio/0bf6ce7d495bcab08667.opus","2dc48bd2c9fa1bccf31e":"audio/2dc48bd2c9fa1bccf31e.opus","88a762331ab8fa93da8f":"audio/88a762331ab8fa93da8f.opus","9f09e3119bd9d9384648":"audio/9f09e3119bd9d9384648.opus","0c5c62f5a2640d2a21b9":"audio/0c5c62f5a2640d2a21b9.opus","92a3106599112034ac06":"audio/92a3106599112034ac06.opus","7acb5f3b97ba2c3dcd5f":"audio/7acb5f3b97ba2c3dcd5f.opus","42cf778c13f764c35ef6":"audio/42cf778c13f764c35ef6.opus","905c6879010759241372":"audio/905c6879010759241372.opus","6f33853de11cc01a3d1c":"audio/6f33853de11cc01a3d1c.opus","0cf93ddedffc61462698":"audio/0cf93ddedffc61462698.opus","f8e1139e4fa94dccad57":"audio/f8e1139e4fa94dccad57.opus","9937d66dbf1304cecacd":"audio/9937d66dbf1304cecacd.opus","eaea4c103c47ede102fa":"audio/eaea4c103c47ede102fa.opus","f3b7e3ab6bf49aba2d58":"audio/f3b7e3ab6bf49aba2d58.opus","8e79d18a73ff72e2e626":"audio/8e79d18a73ff72e2e626.opus","6ae6bccfb7f4f8258036":"audio/6ae6bccfb7f4f8258036.opus","c0b4ec1b105170d4263d":"audio/c0b4ec1b105170d4263d.opus","0310d35573b2e6856d58":"audio/0310d35573b2e6856d58.opus","b7bdefc4478feec00495":"audio/b7bdefc4478feec00495.opus","7660c72e4d287980e9bf":"audio/7660c72e4d287980e9bf.opus","7bea9b056e4897f7ba10":"audio/7bea9b056e4897f7ba10.opus","d840e54f1c98d0a18f10":"audio/d840e54f1c98d0a18f10.opus","bfa75a63b9d3cb47578f":"audio/bfa75a63b9d3cb47578f.opus","ff5bc0dc1c3024c132a8":"audio/ff5bc0dc1c3024c132a8.opus","23d35f21143715a05eb4":"audio/23d35f21143715a05eb4.opus","95af3d2869b7be9a8a80":"audio/95af3d2869b7be9a8a80.opus","cc8e3d43f7dfa53aa1cf":"audio/cc8e3d43f7dfa53aa1cf.opus","5bce93e0ba93563a92b8":"audio/5bce93e0ba93563a92b8.opus","d15f839df5be8916c36a":"audio/d15f839df5be8916c36a.opus","534f5c06bdccac6d29c7":"audio/534f5c06bdccac6d29c7.opus","3eeb9be39d5cd9a90749":"audio/3eeb9be39d5cd9a90749.opus","1f775bb7b7258480aba5":"audio/1f775bb7b7258480aba5.opus","3337df75e8182c97e89e":"audio/3337df75e8182c97e89e.opus","e0ea244365b76a62bbcf":"audio/e0ea244365b76a62bbcf.opus","45f9c8fb50b9bf866346":"audio/45f9c8fb50b9bf866346.opus","928a1660d096ebc99c78":"audio/928a1660d096ebc99c78.opus","b4b4c8b2947fe5617a09":"audio/b4b4c8b2947fe5617a09.opus","27556a4a0dfc2241cc18":"audio/27556a4a0dfc2241cc18.opus","ba3bb92f868dab9096d8":"audio/ba3bb92f868dab9096d8.opus","dea84a6dd9701a73ed53":"audio/dea84a6dd9701a73ed53.opus","c42454de287cc4604a46":"audio/c42454de287cc4604a46.opus","be389a1a69e22a6fbf01":"audio/be389a1a69e22a6fbf01.opus","fec3a2234ac0eec2a518":"audio/fec3a2234ac0eec2a518.opus","33b8d65287291e30361b":"audio/33b8d65287291e30361b.opus","fd20f65bfc3f9f623585":"audio/fd20f65bfc3f9f623585.opus","eaf52238b7cd303796d2":"audio/eaf52238b7cd303796d2.opus","bc375d8420125494b932":"audio/bc375d8420125494b932.opus","a8d6c3ca14373089458f":"audio/a8d6c3ca14373089458f.opus","0ad1b84c652dacaa245d":"audio/0ad1b84c652dacaa245d.opus","01d9422428f8f94dfc9d":"audio/01d9422428f8f94dfc9d.opus","580476c3755bd014b9f2":"audio/580476c3755bd014b9f2.opus","68291673aec25f2acb78":"audio/68291673aec25f2acb78.opus","ffc16050f0dce4f62251":"audio/ffc16050f0dce4f62251.opus","8042c1ef818391d88917":"audio/8042c1ef818391d88917.opus","5717cc3aec169b16f31c":"audio/5717cc3aec169b16f31c.opus","8db0f1517a830bc17cfc":"audio/8db0f1517a830bc17cfc.opus","d1db18250f4bdfc755fd":"audio/d1db18250f4bdfc755fd.opus","bfea96719d427a391b0c":"audio/bfea96719d427a391b0c.opus","84612cec4000c1c62b5a":"audio/84612cec4000c1c62b5a.opus","1432155d1d315fcfa3c5":"audio/1432155d1d315fcfa3c5.opus","47549f99f9e2769145e2":"audio/47549f99f9e2769145e2.opus","c6641431d198fc33ac48":"audio/c6641431d198fc33ac48.opus","3ad526e7180bdf2950ed":"audio/3ad526e7180bdf2950ed.opus","fd3eaf20f5e23eb11396":"audio/fd3eaf20f5e23eb11396.opus","85ac6e2559a6cea7060f":"audio/85ac6e2559a6cea7060f.opus","9d4df2bef6e502fd92f9":"audio/9d4df2bef6e502fd92f9.opus","8476d02b453997c64a4a":"audio/8476d02b453997c64a4a.opus","33f013b8906a8e364c1c":"audio/33f013b8906a8e364c1c.opus","2fbc37b71169695e2411":"audio/2fbc37b71169695e2411.opus","6d4a5fd974fd7bd02984":"audio/6d4a5fd974fd7bd02984.opus","7bab6d12328ab77be4fc":"audio/7bab6d12328ab77be4fc.opus","bcc32ddde7b48ca16cea":"audio/bcc32ddde7b48ca16cea.opus","f73b6e54e36e4447c363":"audio/f73b6e54e36e4447c363.opus","b07dd2c9253af4a27c4f":"audio/b07dd2c9253af4a27c4f.opus","058a189920699c7d4002":"audio/058a189920699c7d4002.opus","9ef8cc386a91421e5d4e":"audio/9ef8cc386a91421e5d4e.opus","b356ea16e770e3bc4976":"audio/b356ea16e770e3bc4976.opus","dcd58231f68a8e43e531":"audio/dcd58231f68a8e43e531.opus","6b84b0f5f2e3f3736308":"audio/6b84b0f5f2e3f3736308.opus","8e023452b31d243f96fc":"audio/8e023452b31d243f96fc.opus","1c5833f52e68cadb22cd":"audio/1c5833f52e68cadb22cd.opus","5749f4e38bb5ece75591":"audio/5749f4e38bb5ece75591.opus","9d425ba03389b09fe37f":"audio/9d425ba03389b09fe37f.opus","2281afc268caecf9bf46":"audio/2281afc268caecf9bf46.opus","0ad702bb4f8352638074":"audio/0ad702bb4f8352638074.opus","def17ba6f9e038203160":"audio/def17ba6f9e038203160.opus"};</script>
 </head>
 <body>
   <main id="title-screen" aria-labelledby="game-title">
@@ -891,7 +896,10 @@
         </div>
         <p id="meeting-walk-status" role="status" hidden></p>
         <button type="button" id="title-menu">Modules</button>
-        <button type="button" id="voice-toolbar-toggle" aria-pressed="true">Voices on</button>
+        <span class="volume-control" role="group" aria-label="Volume">
+          <button type="button" id="voice-toolbar-toggle" class="volume-mute" aria-pressed="true"><svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="vi-speaker" d="M3 9h4l5-4v14l-5-4H3z"/><path class="vi-low" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="vi-high" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="vi-off" d="M16 9l6 6M22 9l-6 6"/></svg><span class="volume-label">Voices on</span></button>
+          <input type="range" class="volume-range" min="0" max="100" value="80" aria-label="Volume">
+        </span>
     </div>
   </main>
 
@@ -910,13 +918,21 @@
           <div id="mission-context" data-mission-context></div>
           <div id="voice-controls" class="voice-controls" aria-label="Dialogue voice controls" hidden>
             <button type="button" id="voice-play" disabled>Play voice</button>
-            <button type="button" id="voice-replay" disabled>Replay voice</button>
-            <button type="button" id="voice-skip">Skip voice</button>
-            <button type="button" id="voice-stop">Stop panel voices</button>
-            <button type="button" id="voice-sound" aria-pressed="true">Voices on</button>
-            <button type="button" id="voice-passages">Recorded passages</button>
-            <button type="button" id="voice-options">Audio options</button>
+            <span class="volume-control" role="group" aria-label="Volume">
+              <button type="button" id="voice-sound" class="volume-mute" aria-pressed="true"><svg class="volume-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="vi-speaker" d="M3 9h4l5-4v14l-5-4H3z"/><path class="vi-low" d="M15.5 8.5a5 5 0 0 1 0 7"/><path class="vi-high" d="M18.5 5.5a9 9 0 0 1 0 13"/><path class="vi-off" d="M16 9l6 6M22 9l-6 6"/></svg><span class="volume-label">Voices on</span></button>
+              <input type="range" class="volume-range" min="0" max="100" value="80" aria-label="Volume">
+            </span>
             <span id="voice-status" role="status" aria-live="polite"></span>
+            <details class="more-audio">
+              <summary>More audio</summary>
+              <div class="more-audio-items">
+                <button type="button" id="voice-replay" disabled>Replay voice</button>
+                <button type="button" id="voice-skip">Skip voice</button>
+                <button type="button" id="voice-stop">Stop panel voices</button>
+                <button type="button" id="voice-passages">Recorded passages</button>
+                <button type="button" id="voice-options">Audio options</button>
+              </div>
+            </details>
           </div>
           <audio id="dialogue-audio" preload="none" hidden></audio>
           <details id="dialog-preview" class="dialog-preview" hidden>
@@ -5574,9 +5590,16 @@ function replacedCarryDraftsView(a){return (a.carryForward?.archives??[]).map((v
 #school::backdrop{background:#071421f5}
 #otc-stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,28%);padding:10px;gap:10px;flex:1;min-height:0}
 .otc-picture,#otc-stage aside{min-width:0;background:#101b25;border:1px solid #476880;border-radius:8px;overflow:auto}
-.otc-picture{display:grid;align-items:safe center;background:linear-gradient(#142735,#0c1822)}
-.otc-map{cursor:pointer}
-.otc-map svg{display:block;width:100%;height:auto}
+.otc-picture{position:relative;display:grid;align-items:safe center;background:linear-gradient(#142735,#0c1822)}
+.otc-map{cursor:pointer;overflow:hidden}
+.otc-map svg{display:block;width:100%;height:auto;margin-inline:auto}
+.otc-welcome{position:absolute;inset:auto 50% 50% auto;transform:translate(50%,50%);width:min(520px,calc(100% - 40px));padding:20px 22px;
+  background:#15293a;border:1px solid #8ad9c0;border-radius:10px;box-shadow:0 14px 40px #000a}
+#otc-stage .otc-welcome h3{margin:0 0 8px;font-size:24px}
+.otc-welcome p{margin:8px 0 12px}
+#otc-stage .otc-welcome .controls{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:#c9deea}
+#otc-stage .otc-welcome button{width:auto;text-align:center}
+#otc-foot .controls{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:#c2dbea}
 #otc-stage aside{padding:clamp(12px,1.35vw,22px);background:#193142}
 #otc-stage small{display:block;color:#a6ecd7;font:bold 13px/1.35 "Segoe UI",sans-serif;text-transform:uppercase;letter-spacing:.07em}
 #otc-stage h2{margin:9px 0;font-size:clamp(21px,1.9vw,28px);line-height:1.14;letter-spacing:-.025em;outline:none}
@@ -7247,7 +7270,7 @@ const MilAcqSchool=(()=>{
     version:1, units:{report:'calendar month',position:'SVG units',speed:'SVG units per second'},
     peer:'I found a job close to home. Then I checked the report date.',
     instructor:'Pick two jobs you’d consider. Which detail could change your mind?',
-    speed:95, stride:5, interaction:25, door:[180,61],
+    interaction:25, door:[180,61],
     rooms:{
       reception:{blocks:[[37,69,97,99],[232,83,285,116],[290,106,310,130]]},
       hall:{blocks:[[102,76,122,98],[246,80,266,103]]},
@@ -7263,6 +7286,8 @@ const MilAcqSchool=(()=>{
       orders:['OTC · Graduation','Congratulations, Second Lieutenant!',[192,131]]
     }
   };
+  // UI02 · Walking matches the office: same pace per body length, same stride, doors open by walking through.
+  const motion=Object.freeze({version:1,units:{speed:'SVG units per second',door:'SVG units'},speed:115,doorWidth:18,doorDepth:58});
   const key='milacq-otc-v1', modal=document.createElement('dialog');
   modal.id='school';
   modal.setAttribute('aria-labelledby','school-title');
@@ -7270,7 +7295,7 @@ const MilAcqSchool=(()=>{
   document.body.append(modal);
   const stage=modal.firstElementChild,foot=modal.lastElementChild;
   const keys=new Set();
-  let state,finish,notify,baseline,frame=0,last=0,distance=0;
+  let state,finish,notify,baseline,frame=0,last=0,step=0,facing=1,welcome=false;
   const room=scene=>exercise.rooms[scene];
   function free(scene,x,y){
     return x>=14&&x<=346&&y>=55&&y<=137&&!room(scene).blocks.some(([a,b,c,d])=>x>=a&&x<=c&&y>=b&&y<=d);
@@ -7323,11 +7348,31 @@ const MilAcqSchool=(()=>{
   function position(moving=false){
     const sprite=stage.querySelector('.otc-officer');
     if(!sprite)return;
-    sprite.setAttribute('transform',`translate(${state.x} ${state.y})`);
-    const motion=moving&&!document.documentElement.hasAttribute('data-reduce-motion')&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const lift=motion?Math.sin(distance/exercise.stride):0;
-    sprite.querySelector('.otc-left').setAttribute('transform','translate(0 '+Math.min(0,3*lift)+')');
-    sprite.querySelector('.otc-right').setAttribute('transform','translate(0 '+Math.min(0,-3*lift)+')');
+    // Whole art pixels only, so the figure keeps its shape while it moves.
+    sprite.setAttribute('transform',`translate(${Math.round(state.x)} ${Math.round(state.y)}) scale(${facing} 1)`);
+    const stride=moving?Math.round(Math.sin(step*Math.PI)*2):0;
+    sprite.querySelector('.otc-left').setAttribute('transform','translate(0 '+Math.min(0,stride)+')');
+    sprite.querySelector('.otc-right').setAttribute('transform','translate(0 '+Math.min(0,-stride)+')');
+    follow();
+  }
+  // Whole screen pixels per art pixel; a room wider than its panel scrolls with the officer, like the office hall.
+  function fitMap(){
+    const map=stage.querySelector('.otc-map'),svg=map?.querySelector('svg');
+    if(!svg)return;
+    const ratio=Math.max(1,window.devicePixelRatio||1),width=svg.viewBox.baseVal.width,height=svg.viewBox.baseVal.height;
+    const room=map.parentElement.clientWidth-2;
+    if(room<=0)return;
+    const whole=Math.max(1,Math.round(room*ratio/width));
+    svg.style.width=width*whole/ratio+'px';svg.style.height=height*whole/ratio+'px';
+    map.dataset.pixels=whole;
+    follow();
+  }
+  function follow(){
+    const map=stage.querySelector('.otc-map'),svg=map?.querySelector('svg');
+    if(!svg||!map.dataset.pixels)return;
+    const ratio=Math.max(1,window.devicePixelRatio||1),scale=map.dataset.pixels/ratio,extra=svg.viewBox.baseVal.width*scale-map.clientWidth;
+    const shift=extra>0?Math.max(-extra,Math.min(0,map.clientWidth/2-state.x*scale)):0;
+    svg.style.transform=extra>0?`translateX(${Math.round(shift*ratio)/ratio}px)`:'';
   }
   function render(focus,opening=false){
     const [name,objective]=exercise.scenes[state.scene];
@@ -7348,11 +7393,21 @@ const MilAcqSchool=(()=>{
     if(sprite)sprite.parentNode.append(sprite);
     position();
     const walking=room(state.scene);
+    if(walking&&welcome){
+      stage.querySelector('.otc-picture').insertAdjacentHTML('beforeend',`<section class="otc-welcome" aria-labelledby="otc-welcome-title">
+        <h3 id="otc-welcome-title">Welcome to Officer Training</h3>
+        <p id="otc-welcome-text">You’re a new officer at the Space Education and Training Center. Today you walk to class, compare two first assignments and receive orders to a program office. This practice isn’t graded.</p>
+        <p class="controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span><span><kbd>F</kbd> Talk or use</span><span>Doors open as you walk through</span></p>
+        <button type="button" class="go" data-school="welcome">Start walking →</button></section>`);
+    }
+    // The heading keeps first focus; it reads the welcome text with it.
+    if(walking&&welcome)document.getElementById('school-title').setAttribute('aria-describedby','otc-welcome-text');
     foot.innerHTML=`<div><strong class="window-goal"></strong><span role="status"></span></div>
+      ${walking?'<div class="controls" aria-label="Keyboard controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows to walk</span><span><kbd>F</kbd> Interact</span></div>':''}
       ${state.scene!=='reception'&&state.scene!=='orders'?button('reception','SETC lobby'):''}
       ${button('title','Main menu')}${state.scene==='orders'?'':button('skip','Skip training ↗')}`;
     foot.querySelector('strong').textContent=gat?.hint??goal;
-    foot.querySelector('span').textContent=walking?'WASD or arrows to walk · F to interact':'Officer Training Course · Ungraded';
+    foot.querySelector('span').textContent=walking?'Walk through the mint door, or press F beside someone':'Officer Training Course · Ungraded';
     const heading=document.getElementById('school-title');
     if(opening){
       // Let the native dialog focus the new scene directly, without first laying out an empty or stale room.
@@ -7365,6 +7420,16 @@ const MilAcqSchool=(()=>{
       (focus&&document.getElementById('ots-'+focus)||heading).focus({preventScroll:true});
       stage.scrollTop=0;
     }
+    fitMap();
+  }
+  new ResizeObserver(()=>{if(modal.open)fitMap()}).observe(stage);
+  function closeWelcome(){
+    if(!welcome)return;
+    welcome=false;
+    const card=stage.querySelector('.otc-welcome'),heading=document.getElementById('school-title');
+    const refocus=card?.contains(document.activeElement);
+    card?.remove();heading?.removeAttribute('aria-describedby');
+    if(refocus)heading?.focus({preventScroll:true});
   }
   function stop(){
     keys.clear();cancelAnimationFrame(frame);frame=0;last=0;
@@ -7373,6 +7438,8 @@ const MilAcqSchool=(()=>{
   function act(action){
     if(!modal.open)return;
     stop();
+    if(action==='welcome')return closeWelcome();
+    welcome=false;
     if(action==='title'){
       save();modal.close();showTitleMenu();return;
     }
@@ -7453,16 +7520,22 @@ const MilAcqSchool=(()=>{
       stop();return;
     }
     const dx=Number(keys.has('d'))-Number(keys.has('a')),dy=Number(keys.has('s'))-Number(keys.has('w'));
-    const step=exercise.speed*Math.min((now-last)/1000,.08)/(Math.hypot(dx,dy)||1);
+    const travel=motion.speed*Math.min((now-last)/1000,.08)/(Math.hypot(dx,dy)||1);
     last=now;
     const {x,y,scene}=state;
-    if(free(scene,x+dx*step,y))state.x+=dx*step;
-    if(free(scene,state.x,y+dy*step))state.y+=dy*step;
+    if(free(scene,x+dx*travel,y))state.x+=dx*travel;
+    if(free(scene,state.x,y+dy*travel))state.y+=dy*travel;
+    if(dx)facing=Math.sign(dx);
     const moved=Math.hypot(state.x-x,state.y-y);
+    // Walking up into the open door enters the next room, as the office doors do.
+    if(dy<0&&scene!=='classroom'&&Math.abs(state.x-exercise.door[0])<motion.doorWidth&&state.y<=motion.doorDepth){
+      stop();act(scene==='hall'?'classroom':'hall');return;
+    }
     if(moved){
-      distance+=moved;position(true);
+      step=MilAcqActorMotion.phase(step,moved,document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches);
+      position(true);
       const target=nearby(state.x,state.y);
-      const hint=target?'F · '+document.getElementById('ots-'+target).textContent:'WASD or arrows to walk · F to interact';
+      const hint=target?'F · '+document.getElementById('ots-'+target).textContent:'Walk through the mint door, or press F beside someone';
       const label=foot.querySelector('span');
       if(label.textContent!==hint)label.textContent=hint;
     }
@@ -7473,6 +7546,7 @@ const MilAcqSchool=(()=>{
     if(!modal.open||!room(state.scene)||playtestFeedback.active||e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.isComposing||
        e.target.closest?.('input,textarea,select')||document.querySelector('#options-dialog[open]'))return;
     const k=direction(e);
+    if(welcome&&(k==='f'||['w','a','s','d'].includes(k)))closeWelcome();
     if(k==='f'&&!e.repeat){
       e.preventDefault();
       act(nearby(state.x,state.y)||({reception:'hall',hall:'classroom',classroom:'desk'})[state.scene]);
@@ -7538,7 +7612,7 @@ const MilAcqSchool=(()=>{
     start(onFinish,onSave,name,version,record){
       if(modal.open)return;
       finish=onFinish;notify=onSave;baseline=stored();
-      session++;state=record||fresh(name,version);
+      session++;state=record||fresh(name,version);welcome=!record;facing=1;step=0;
       render(null,true);save();
     }
   };
@@ -9863,7 +9937,17 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
         const list=this.docks.get(this.dialog)?.querySelector('.voice-passages');
         if(list){list.open=true;list.querySelector('summary')?.focus();}
       });
-      for (const button of [this.soundButton, this.toolbarButton]) button.addEventListener('click', () => this.setEnabled(!this.enabled));
+      // UI02 · A speaker icon mutes or unmutes, like a video player. Unmuting at zero volume restores a usable level.
+      for (const button of [this.soundButton, this.toolbarButton]) button.addEventListener('click', () => {
+        if (!this.enabled && this.volume === 0) this.setVolume(0.5);
+        this.setEnabled(!this.enabled);
+      });
+      this.quickVolumes = options.quickVolumes ?? [];
+      for (const range of this.quickVolumes) range.addEventListener('input', () => {
+        const volume = Number(range.value) / 100;
+        this.setVolume(volume);
+        if (volume > 0 && !this.enabled) this.setEnabled(true);
+      });
       this.enabledInput.addEventListener('change', () => this.setEnabled(this.enabledInput.checked));
       this.volumeInput.addEventListener('input', () => this.setVolume(Number(this.volumeInput.value) / 100));
       this.audio.addEventListener('playing', () => {
@@ -9897,11 +9981,19 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
       try { this.storage?.setItem(this.preferenceKey, JSON.stringify({enabled: this.enabled, volume: this.volume})); } catch { /* Current-tab settings remain usable. */ }
     }
     syncPreferences() {
+      const level = !this.enabled || this.volume === 0 ? 'off' : this.volume < 0.5 ? 'low' : 'high';
       for (const button of [this.soundButton, this.toolbarButton]) {
-        button.textContent = this.enabled ? 'Voices on' : 'Voices off';
+        const label = button.querySelector?.('.volume-label');
+        (label ?? button).textContent = this.enabled ? 'Voices on' : 'Voices off';
         button.setAttribute('aria-pressed', String(this.enabled));
+        if (label) { button.dataset.level = level; button.title = this.enabled ? 'Mute' : 'Unmute'; }
+      }
+      for (const range of this.quickVolumes ?? []) {
+        range.value = String(Math.round(this.volume * 100));
+        range.setAttribute('aria-valuetext', Math.round(this.volume * 100) + '%' + (this.enabled ? '' : ', voices off'));
       }
       this.enabledInput.checked = this.enabled;
+      if (this.volumeInput.value !== String(Math.round(this.volume * 100))) this.volumeInput.value = String(Math.round(this.volume * 100));
       this.volumeOutput.textContent = Math.round(this.volume * 100) + '%';
       this.volumeInput.setAttribute('aria-valuetext', this.volumeOutput.textContent);
     }
@@ -10161,6 +10253,33 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 })(globalThis);
 
 </script>
+  <script>
+// UI02 · Replies and Continue wait until the spoken line finishes, so a student cannot click through a conversation.
+// Nobody is held indefinitely: muted, text-only, failed or paused audio falls back to a reading time for the line.
+(function(root){
+'use strict';
+const rules=Object.freeze({version:1,units:{time:'milliseconds',reading:'words per minute'},
+  wordsPerMinute:240,minimumRead:1500,maximumRead:9000,stallMargin:1500,loadingLimit:20000,poll:200});
+// Reading time for a line shown as text, from its word count.
+function readTime(text){
+  const words=(String(text).match(/\S+/g)||[]).length;
+  return Math.max(rules.minimumRead,Math.min(rules.maximumRead,Math.round(words*60000/rules.wordsPerMinute)));
+}
+// Pure decision: should the replies unlock now? voice: {state, ended, duration} from the voice player.
+function open({elapsed,text,voice}){
+  if(voice.ended)return true;
+  const reading=readTime(text);
+  if(['playing','loading','ready'].includes(voice.state)){
+    if(Number.isFinite(voice.duration)&&voice.duration>0)return elapsed>=voice.duration*1000+rules.stallMargin;
+    return elapsed>=reading+rules.loadingLimit;
+  }
+  return elapsed>=reading;
+}
+root.MilAcqListenGate={rules,readTime,open,automatedChecks:false};
+if(typeof module!=='undefined')module.exports=root.MilAcqListenGate;
+})(globalThis);
+
+</script>
   <style>
 /* A single camera footprint for every full-size playing surface. */
 :root {
@@ -10298,6 +10417,57 @@ globalThis.MILACQ_LOCAL_VOICES = {"version":1,"status":"draft_audio_listening_re
 #chapter-two-activity.result-view .interaction-task [data-task-status] { color:#a0e6d1; font-weight:700 }
 #chapter-two-activity.result-view .interaction-task [data-task-status]::before { content:"✓ " / "" }
 #chapter-two-activity.result-view #activity-status { position:absolute; top:0; left:0; width:1px; height:1px; min-height:0; padding:0; margin:-1px; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+/* UI02 · Shared controls. One row: name and chapter, save state, full code, Copy code and Menu. */
+.visually-hidden,#game-tools #resume-online-status,#game-tools #save-status,#game-tools label[for="resume-code"] {
+  position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
+#game-tools { flex-wrap:nowrap }
+#game-tools::after { display:none }
+#game-tools #resume-identity { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+#game-tools #resume-header input { width:30ch; text-align:center }
+.save-chip { font-weight:700; color:#d3e7f5; white-space:nowrap; font-size:13px }
+.save-chip[data-tone="ok"] { color:#a0e6d1 }
+.save-chip[data-tone="warn"] { color:#ffda92 }
+#game-tools .game-menu-button { white-space:nowrap }
+#game-tools .game-menu-button[data-tone="warn"] { border-color:#ffda92 }
+#game-tools .game-menu-button[aria-expanded="true"] { background:#2f5871; border-color:#b4f8e3 }
+.game-menu { margin:0; inset:auto 12px auto auto; top:calc(var(--toolbar-height,52px) + 4px); position:fixed;
+  width:min(320px,80vw); padding:12px; border:1px solid #6489a2; border-radius:8px; background:#14293a; color:#eff6ff;
+  box-shadow:0 10px 30px #0009; font:14px/1.35 "Segoe UI",sans-serif; color-scheme:dark }
+.game-menu:popover-open { display:grid; gap:6px }
+.game-menu h2 { margin:0 0 2px; font-size:16px }
+.game-menu-note:empty { display:none }
+.game-menu-note { font-size:13px; color:#d3e7f5; padding:8px 10px; border-radius:5px; background:#1d3a4f }
+.game-menu-note[data-tone="warn"] { background:#3c3420; color:#ffe2a6; border:1px solid #c49a4c }
+#game-tools .game-menu .game-menu-item { width:100%; text-align:left; padding:9px 11px; font-size:14px }
+#game-tools .game-menu #retry-online-save { background:#9de4cd; color:#102638; border-color:#9de4cd }
+#game-tools .game-menu .game-menu-item[hidden] { display:none }
+/* UI02 · Volume like a video player: a speaker that mutes and a slider beside it. */
+.volume-control { display:inline-flex; align-items:center; gap:6px }
+.volume-mute { display:inline-flex; align-items:center; justify-content:center; min-width:36px }
+.volume-mute .volume-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+.volume-icon { width:20px; height:20px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round }
+.volume-icon .vi-speaker { fill:currentColor }
+.volume-icon .vi-off { display:none }
+.volume-mute[data-level="off"] .vi-low,.volume-mute[data-level="off"] .vi-high,.volume-mute[data-level="low"] .vi-high { display:none }
+.volume-mute[data-level="off"] .vi-off { display:inline }
+.volume-range { width:86px; accent-color:#9de4cd; cursor:pointer; color:#f1f7ff; background:transparent }
+/* Muted keeps the remembered level, shown dimmed, as video players do. */
+.volume-control:has(.volume-mute[data-level="off"]) .volume-range { accent-color:#8aa3b5 }
+.more-audio { position:relative; font-size:13px }
+.more-audio>summary { cursor:pointer; padding:5px 8px; border:1px solid #6489a2; border-radius:5px; list-style:none; color:#eff6ff; background:#203f55; font-weight:600 }
+.more-audio[open] .more-audio-items { position:absolute; bottom:calc(100% + 6px); left:0; z-index:5; display:grid; gap:5px; min-width:200px;
+  padding:8px; background:#14293a; border:1px solid #6489a2; border-radius:7px; box-shadow:0 8px 24px #0009 }
+.more-audio-items button[hidden] { display:none }
+#office-foot .volume-control { order:1 }
+.volume-control>* { order:0 !important }
+/* UI03 follow-up · A result is short, so its cards fit their content and sit together in the middle of the window. */
+#chapter-two-activity.result-view[open] #activity-body { justify-content:center }
+#chapter-two-activity.result-view .port-plan,#chapter-two-activity.result-view .risk-desk {
+  flex:none; align-self:center; width:min(100%,1120px); align-items:start }
+#chapter-two-activity.result-view .port-plan>section,#chapter-two-activity.result-view .port-plan>aside,
+#chapter-two-activity.result-view .risk-panels>* { align-content:start; justify-content:flex-start; overflow:visible }
+#chapter-two-activity.result-view .risk-panels { align-items:start }
+#chapter-two-activity.result-view .port-plan>aside,#chapter-two-activity.result-view .risk-panels>aside { align-self:stretch }
 
 </style>
   <script>
@@ -10309,6 +10479,67 @@ function mountGameWindow() {
   const resume=byId('resume-header');
   if(resume) tools.insertBefore(resume,byId('save-game'));
   byId('game-settings').addEventListener('click',()=>byId('game-options').click());
+
+  // UI02 · One Menu holds saving, settings, fullscreen, keyboard help and Modules.
+  // The bar keeps the name, chapter, save state, full code and Copy code in sight.
+  const menuButton=document.createElement('button');
+  menuButton.type='button';menuButton.id='game-menu-button';menuButton.className='game-menu-button';
+  menuButton.setAttribute('aria-haspopup','true');menuButton.setAttribute('aria-controls','game-menu');menuButton.setAttribute('aria-expanded','false');
+  menuButton.innerHTML='<span aria-hidden="true">☰</span> Menu';
+  const menu=document.createElement('div');
+  menu.id='game-menu';menu.className='game-menu';menu.setAttribute('popover','auto');menu.setAttribute('role','group');menu.setAttribute('aria-labelledby','game-menu-title');
+  menu.innerHTML='<h2 id="game-menu-title">Game menu</h2><div class="game-menu-note" data-menu-status></div>';
+  const chip=document.createElement('span');chip.id='save-chip';chip.className='save-chip';chip.setAttribute('aria-hidden','true');
+  const help=document.createElement('button');help.type='button';help.id='game-keyboard-help';help.textContent='Keyboard help';
+  help.addEventListener('click',()=>{byId('game-options').click();requestAnimationFrame(()=>byId('options-title')?.focus?.());});
+  const modules=byId('title-menu'),online=byId('retry-online-save'),save=byId('save-game'),settings=byId('game-settings');
+  const copy=byId('copy-resume-code');
+  save.textContent='Save in this browser';
+  settings.textContent='Settings & sound';
+  for(const item of [online,save,settings,fullscreen,help,modules].filter(Boolean)){
+    item.classList.add('game-menu-item');menu.append(item);
+  }
+  (copy||byId('game-fullscreen')).after(menuButton,menu);
+  const codeLabel=document.querySelector('label[for="resume-code"]');
+  (codeLabel||copy||menuButton).before(chip);
+  // Picking an item closes the menu, except a failed retry, which keeps its message in view.
+  menu.addEventListener('click',event=>{
+    const item=event.target.closest('button');
+    if(item&&item!==online&&menu.matches(':popover-open'))menu.hidePopover();
+  });
+  menuButton.addEventListener('click',()=>menu.togglePopover());
+  // Escape closes the menu alone and returns focus to it. The game's own Escape handling never sees it.
+  menu.addEventListener('keydown',event=>{
+    if(event.key!=='Escape'||!menu.matches(':popover-open'))return;
+    event.preventDefault();event.stopPropagation();menu.hidePopover();menuButton.focus();
+  });
+  menu.addEventListener('toggle',event=>{
+    menuButton.setAttribute('aria-expanded',String(event.newState==='open'));
+    if(event.newState==='open')(menu.querySelector('.game-menu-item:not([hidden]):enabled')||menu).focus();
+    else if(menu.contains(document.activeElement)||document.activeElement===document.body)menuButton.focus();
+  });
+  // A short save state stays on the bar. The full message is in the menu and still announced.
+  const onlineStatus=byId('resume-online-status'),localStatus=byId('save-status'),note=menu.querySelector('[data-menu-status]');
+  function saveState(){
+    const remote=onlineStatus?.textContent||'',local=localStatus?.textContent||'';
+    let label='',tone='';
+    if(/newer save is available/i.test(local)){label='Newer save in another tab';tone='warn';}
+    else if(/^Online save unavailable/.test(remote)){label='Saved here only · Online save failed';tone='warn';}
+    else if(/^Saving online/.test(remote)){label='Saving online…';}
+    else if(/^Saved online/.test(remote)){label=/pending/i.test(remote)?'Saved online · newer work pending':'✓ Saved online';tone=/pending/i.test(remote)?'':'ok';}
+    else if(/^Online save pending/.test(remote)){label='Online save pending';}
+    else if(local)label=local.replace(/\.$/,'');
+    if(chip.textContent!==label)chip.textContent=label;
+    chip.dataset.tone=tone;chip.hidden=!label;
+    const full=[remote,local].filter(Boolean).join(' ');
+    if(note.textContent!==full)note.textContent=full;
+    note.dataset.tone=tone;
+    if(online){const retry=tone==='warn'&&/Online save failed/.test(label)?'Retry online save':'Save online';if(online.textContent!==retry)online.textContent=retry;}
+    menuButton.dataset.tone=tone;
+  }
+  const watchStatus=new MutationObserver(saveState);
+  for(const node of [onlineStatus,localStatus].filter(Boolean))watchStatus.observe(node,{childList:true,characterData:true,subtree:true});
+  saveState();
 
   // The scene heading is announced on entry but is outside the ordinary Tab order.
   // A forward Tab from it should reach the work before the toolbar in the next cycle.
@@ -10365,7 +10596,12 @@ function mountGameWindow() {
       if(change.target.open)stack.push(change.target);
     }
     const host=stack.at(-1)||office;
-    if(host.firstElementChild!==tools)host.prepend(tools);
+    if(host.firstElementChild!==tools){
+      if(menu.matches(':popover-open'))menu.hidePopover();
+      host.prepend(tools);
+    }
+    // Modules leaves the run. Offer it only from the office, never behind open work.
+    if(modules)modules.hidden=host!==office;
 
   }
   const watch=new MutationObserver(placeTools);
@@ -10699,9 +10935,12 @@ function mountFeedback(){
     const modulesDialog = document.querySelector("#modules-dialog");
     const closeConversation = document.querySelector("#close-dialog");
     const context = canvas.getContext("2d");
+    // UI02 · The map keeps its 912×554 world layout; its backing store follows the screen's real pixels.
+    const mapLayout = Object.freeze({ version: 1, units: "world pixels", width: canvas.width, height: canvas.height });
+    const mapDevice = { ratio: 1 };
     const officeBackdrop = document.createElement("canvas");
-    officeBackdrop.width = canvas.width;
-    officeBackdrop.height = canvas.height;
+    officeBackdrop.width = mapLayout.width;
+    officeBackdrop.height = mapLayout.height;
     const backdrop = officeBackdrop.getContext("2d");
     const dialog = document.querySelector("#conversation");
     const board = document.querySelector("#program-board");
@@ -10728,10 +10967,12 @@ function mountFeedback(){
       passagesButton: document.querySelector("#voice-passages"),
       soundButton: document.querySelector("#voice-sound"), toolbarButton: document.querySelector("#voice-toolbar-toggle"),
       enabledInput: document.querySelector("#voice-enabled"), volumeInput: document.querySelector("#voice-volume"),
-      volumeOutput: document.querySelector("#voice-volume-output")
+      volumeOutput: document.querySelector("#voice-volume-output"),
+      quickVolumes: [...document.querySelectorAll(".volume-range")]
     }) : null;
     if (!dialogueVoice) {
       for (const id of ["voice-enabled", "voice-volume", "voice-toolbar-toggle"]) document.getElementById(id).disabled = true;
+      for (const range of document.querySelectorAll(".volume-range")) range.disabled = true;
     }
     const hint = document.querySelector("#interaction-hint");
     const locationText = document.querySelector("#location");
@@ -13903,8 +14144,8 @@ function mountFeedback(){
     });
 
     const navStep = 8;
-    const navColumns = Math.ceil(canvas.width / navStep);
-    const navRows = Math.ceil(canvas.height / navStep);
+    const navColumns = Math.ceil(mapLayout.width / navStep);
+    const navRows = Math.ceil(mapLayout.height / navStep);
     const navSize = navColumns * navRows;
     let navigable;
 
@@ -14859,6 +15100,44 @@ function mountFeedback(){
       portrait.classList.add("speaking");
     }
 
+    // UI02 · Replies wait for the spoken line. listen-gate.js decides; this only applies its answer to the conversation.
+    const replyGate = { locked: false, timer: 0, shownAt: 0, key: "", heard: new Set() };
+    function replyGateVoice() {
+      const audio = dialogueVoice?.audio, state = dialogueVoice?.track ? dialogueVoice.status.dataset.state : "text-only";
+      return { state, ended: !!(dialogueVoice?.track && audio?.ended), duration: audio?.duration };
+    }
+    function setReplyGate(locked) {
+      replyGate.locked = locked;
+      dialog.classList.toggle("listening", locked);
+      for (const control of [advanceLine, ...choices.children]) control.toggleAttribute("aria-disabled", locked);
+      if (locked) {
+        if (!replyGate.timer) replyGate.timer = setInterval(checkReplyGate, MilAcqListenGate.rules.poll);
+      } else {
+        clearInterval(replyGate.timer); replyGate.timer = 0;
+        if (replyGate.key) replyGate.heard.add(replyGate.key);
+        dialogHelp.textContent = dialogHelp.dataset.ready || dialogHelp.textContent;
+      }
+    }
+    function checkReplyGate() {
+      if (!replyGate.locked) return;
+      if (!dialog.open) { setReplyGate(false); return; }
+      if (MilAcqListenGate.open({ elapsed: performance.now() - replyGate.shownAt, text: speechText.textContent, voice: replyGateVoice() })) setReplyGate(false);
+    }
+    function lockReplies() {
+      const key = (activeScene?.title ?? "") + "\u0000" + speechBeat + "\u0000" + speechText.textContent;
+      replyGate.key = key; replyGate.shownAt = performance.now();
+      setReplyGate(!MilAcqListenGate.automatedChecks && !replyGate.heard.has(key));
+      if (replyGate.locked) dialogHelp.textContent = "Replies open when the line finishes. Read along, or replay it with Play voice.";
+    }
+    function replyGateHolds() {
+      if (!replyGate.locked) return false;
+      checkReplyGate();
+      if (replyGate.locked) dialogHelp.textContent = "Listen to the end of the line first. Replies open when it finishes.";
+      return replyGate.locked;
+    }
+    dialogueVoice?.audio.addEventListener("ended", checkReplyGate);
+    dialog.addEventListener("close", () => { if (replyGate.locked) setReplyGate(false); });
+
     function renderReplies(options) {
       choices.replaceChildren(...options.map((option, index) => {
         const button = document.createElement("button");
@@ -14873,6 +15152,7 @@ function mountFeedback(){
         button.append(number, document.createTextNode(option.label));
         if(option.detail){const detail=document.createElement("small");detail.className="response-detail";detail.textContent=option.detail;button.append(detail);}
         button.addEventListener("click", () => {
+          if (replyGateHolds()) return;
           if(option.night)return MilAcqCareer.night("accepted");
           dialogueVoice?.clear();
           option.action?.();
@@ -14923,9 +15203,10 @@ function mountFeedback(){
       choices.hidden = hasMore;
       const options = typeof activeScene.options === "function" ? activeScene.options() : activeScene.options;
       renderReplies(hasMore ? [] : options);
-      dialogHelp.textContent = hasMore
+      dialogHelp.textContent = dialogHelp.dataset.ready = hasMore
         ? "Click Continue or press Enter to continue the conversation."
         : "Click a reply or press its number." + (orientationPending ? "" : " Esc closes the conversation.");
+      lockReplies();
       if (dialog.open) title.focus();
       if (activeMeeting?.arrived) draw();
     }
@@ -14945,7 +15226,7 @@ function mountFeedback(){
     }
 
     advanceLine.addEventListener("click", () => {
-      if (advanceLine.hidden) return;
+      if (advanceLine.hidden || replyGateHolds()) return;
       speechBeat++;
       renderDialogueBeat();
     });
@@ -15163,6 +15444,10 @@ function mountFeedback(){
       const width=Math.max(1,Math.round(canvas.clientWidth*density)),height=Math.max(1,Math.round(canvas.clientHeight*density));
       if(mapText.width!==width)mapText.width=width;
       if(mapText.height!==height)mapText.height=height;
+      // Draw at the screen's own resolution instead of stretching a 912-pixel image.
+      if(canvas.clientWidth&&(canvas.width!==width||canvas.height!==height)){
+        canvas.width=width;canvas.height=height;mapDevice.ratio=width/mapLayout.width;view.area=null;
+      }
     }).observe(canvas);
 
     function wallPlaque(surface, room, center, top, maximumWidth, size = 11) {
@@ -15553,7 +15838,7 @@ function mountFeedback(){
     }
 
     function drawOffice() {
-      fill(0, 0, canvas.width, canvas.height, "#111b24");
+      fill(0, 0, mapLayout.width, mapLayout.height, "#111b24");
       fill(30, 32, 856, 507, "#0a141c");
       fill(24, 25, 864, 510, "#303d48");
       trim(24, 25, 864, 510, "#718486");
@@ -15632,7 +15917,7 @@ function mountFeedback(){
         paintPersonSprite(paint,config.originX,config.originY,jacket,skin,hair,direction,bob,leftLeg,rightLeg,appearance);
         personSprites.set(key,sprite);if(personSprites.size>config.maxCachedPoses)personSprites.delete(personSprites.keys().next().value);
       }
-      context.drawImage(sprite,x-config.originX,y-config.originY);
+      context.drawImage(sprite,Math.round(x)-config.originX,Math.round(y)-config.originY);
     }
 
     function marker(x, y, color, nearby) {
@@ -15705,11 +15990,11 @@ function mountFeedback(){
       const key=JSON.stringify([mapText.width,mapText.height,view.scale,view.x,view.y,view.fade,activeRoom?.id,corridorPlaques.length,roomPlaques.size,markerPoint,Boolean(travel),Boolean(activeMeeting)]);
       if(key===mapLetteringKey)return;
       mapLetteringKey=key;
-      const fx = mapText.width / canvas.width;
-      const fy = mapText.height / canvas.height;
+      const fx = mapText.width / mapLayout.width;
+      const fy = mapText.height / mapLayout.height;
       mapLettering.setTransform(1, 0, 0, 1, 0, 0);
       mapLettering.clearRect(0, 0, mapText.width, mapText.height);
-      mapLettering.setTransform(view.scale * fx, 0, 0, view.scale * fy, view.x * fx, view.y * fy);
+      mapLettering.setTransform(view.scale * fx, 0, 0, view.scale * fy, Math.round(view.x * fx), Math.round(view.y * fy));
       mapLettering.globalAlpha = 1 - view.fade * 2.8;
       mapLettering.textAlign = "center";
       const labels = activeRoom
@@ -15736,14 +16021,19 @@ function mountFeedback(){
     function updateView(elapsed) {
       const area = activeRoom?.id ?? "corridor";
       const [left, top, width, height] = activeRoom?.bounds ?? corridorBackdropBounds;
-      const scale = activeRoom ? Math.min((canvas.width - 80) / width, (canvas.height - 78) / height) : 1.55;
-      const halfView = canvas.width / (2 * scale);
-      const middle = activeRoom ? left + width / 2 : Math.max(left + halfView, Math.min(left + width - halfView, player.x));
-      const x = canvas.width / 2 - middle * scale;
-      const y = canvas.height / 2 - (top + height / 2) * scale;
+      const fit = activeRoom ? Math.min((mapLayout.width - 80) / width, (mapLayout.height - 78) / height) : 1.55;
+      // Whole screen pixels per art pixel, so pixel art stays even and does not shimmer while walking.
+      const ratio = mapDevice.ratio;
+      let whole = Math.max(1, Math.round(fit * ratio));
+      if (activeRoom && whole > 1 && (width * whole > mapLayout.width * ratio || height * whole > mapLayout.height * ratio)) whole--;
+      const scale = whole / ratio;
+      const halfView = mapLayout.width / (2 * scale);
+      const middle = width * scale <= mapLayout.width ? left + width / 2 : Math.max(left + halfView, Math.min(left + width - halfView, player.x));
+      const x = mapLayout.width / 2 - middle * scale;
+      const y = mapLayout.height / 2 - (top + height / 2) * scale;
       const stationary = reducedMotion.matches || motionOption.value === "reduced";
-      if (view.area !== area) {
-        Object.assign(view, { area, scale, x, y, fade: stationary ? 0 : .15 });
+      if (view.area !== area || view.scale !== scale) {
+        Object.assign(view, { area, scale, x, y, fade: view.area === area || stationary ? 0 : .15 });
       } else {
         view.x += (x - view.x) * (stationary ? 1 : 1 - Math.exp(-elapsed * 15));
         view.fade = stationary ? 0 : Math.max(0, view.fade - elapsed);
@@ -15751,8 +16041,11 @@ function mountFeedback(){
     }
 
     function draw() {
-      fill(0, 0, canvas.width, canvas.height, "#111b24");
-      context.setTransform(view.scale, 0, 0, view.scale, view.x, view.y);
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.fillStyle = "#111b24";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      const ratio = mapDevice.ratio;
+      context.setTransform(view.scale * ratio, 0, 0, view.scale * ratio, Math.round(view.x * ratio), Math.round(view.y * ratio));
       context.imageSmoothingEnabled = false;
       const backdrop = areaBackdrop(activeRoom);
       context.drawImage(backdrop.image, backdrop.x, backdrop.y);
@@ -15803,13 +16096,14 @@ function mountFeedback(){
       context.setTransform(1, 0, 0, 1, 0, 0);
       if (view.fade) {
         context.globalAlpha = view.fade * 2.8;
-        fill(0, 0, canvas.width, canvas.height, "#111b24");
+        context.fillStyle = "#111b24";
+        context.fillRect(0, 0, canvas.width, canvas.height);
         context.globalAlpha = 1;
       }
       if (ambientLine) {
         const { actor } = ambientLine;
-        hallQuip.style.left = Math.max(22, Math.min(78, 100 * (actor.x * view.scale + view.x) / canvas.width)) + "%";
-        hallQuip.style.top = 100 * ((actor.y - 33) * view.scale + view.y) / canvas.height + "%";
+        hallQuip.style.left = Math.max(22, Math.min(78, 100 * (actor.x * view.scale + view.x) / mapLayout.width)) + "%";
+        hallQuip.style.top = 100 * ((actor.y - 33) * view.scale + view.y) / mapLayout.height + "%";
       }
       drawMapLettering();
     }
@@ -15886,8 +16180,8 @@ function mountFeedback(){
     function floorPoint(event) {
       const rect = canvas.getBoundingClientRect();
       return [
-        ((event.clientX - rect.left) * canvas.width / rect.width - view.x) / view.scale,
-        ((event.clientY - rect.top) * canvas.height / rect.height - view.y) / view.scale
+        ((event.clientX - rect.left) * mapLayout.width / rect.width - view.x) / view.scale,
+        ((event.clientY - rect.top) * mapLayout.height / rect.height - view.y) / view.scale
       ];
     }
     function pointerOnBoard(event) {
