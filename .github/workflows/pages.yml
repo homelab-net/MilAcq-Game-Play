@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 env:
   RELEASE_TAG: preview-20261218-ui03
-  ARCHIVE_SHA256: 0909530b71f376153baa14fb04ca064474e89e38c0ee26ce27e1e6c7c28de1fe
+  ARCHIVE_SHA256: e87eb3b2caa3727a943422abfa4d69142ecac5fcca2bee4dc1e2e2a298e8f2e7
 jobs:
   deploy:
     runs-on: ubuntu-latest
