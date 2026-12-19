@@ -146,6 +146,10 @@
       line-height: 1.3; text-align: center; pointer-events: none; box-shadow: 0 2px 4px #111b2470; }
     canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; }
     #map { aspect-ratio: 912 / 554; }
+    .new-run-form { display: grid; gap: 8px; }
+    .new-run-form .resume-name + #start-new-run { justify-self: start; }
+    #new-run-dialog { width: min(560px, calc(100vw - 40px)); line-height: 1.55; }
+    #new-run-dialog .menu-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .controls { justify-content: start; flex-wrap: wrap; color: var(--muted); font-size: .78rem; }
     .controls span { display: inline-flex; align-items: center; gap: 5px; }
     kbd, .number {
@@ -741,7 +745,7 @@
     @media (max-width: 420px) { .c2-zone-art { height: 2.75rem; } .c2-zone { min-height: 7rem; } }
     @media (max-width: 520px) { #activity-body, #chapter-two-activity .c2-header { padding: .55rem; } .c2-map { gap: .25rem; padding-inline: .25rem; } .c2-zone { padding: .25rem; font-size: .87rem; } }
   </style>
-<script>globalThis.MILACQ_BUILD_ID="20214c149921";globalThis.MILACQ_PACKAGED_AUDIO={"welcome-intro":"audio/welcome-intro.opus","welcome-assignment":"audio/welcome-assignment.opus","266ee3d82bd94a57e4f5":"audio/266ee3d82bd94a57e4f5.opus","1d82f44a6a5b296d8102":"audio/1d82f44a6a5b296d8102.opus","193d9366ba15b9503d88":"audio/193d9366ba15b9503d88.opus","9a3e401facc54dac3d78":"audio/9a3e401facc54dac3d78.opus","6793a94fdd04adfba700":"audio/6793a94fdd04adfba700.opus","b44fbe6fe8cde2ba672f":"audio/b44fbe6fe8cde2ba672f.opus","03d5ec7a32733f22de96":"audio/03d5ec7a32733f22de96.opus","da49b9c48d9fa72511d9":"audio/da49b9c48d9fa72511d9.opus","563115c4a976a7aae166":"audio/563115c4a976a7aae166.opus","21a2624749b564ef2c6d":"audio/21a2624749b564ef2c6d.opus","c4b399632eda867be3a5":"audio/c4b399632eda867be3a5.opus","cd35ea22b4a2ff3567b8":"audio/cd35ea22b4a2ff3567b8.opus","5b397da577c0ec32bf2a":"audio/5b397da577c0ec32bf2a.opus","2661df58949edd495dd9":"audio/2661df58949edd495dd9.opus","926af6f88e2a33d4177b":"audio/926af6f88e2a33d4177b.opus","ac73b03c23fc88d4de44":"audio/ac73b03c23fc88d4de44.opus","997a368b8b981d128c26":"audio/997a368b8b981d128c26.opus","1342a64b949187a15be4":"audio/1342a64b949187a15be4.opus","a22187f830765aa0b27c":"audio/a22187f830765aa0b27c.opus","1603aa084bf357b88b74":"audio/1603aa084bf357b88b74.opus","c9540209ac581e1b8d3c":"audio/c9540209ac581e1b8d3c.opus","finance-estimate":"audio/finance-estimate.opus","16f74b7446fc86b800c2":"audio/16f74b7446fc86b800c2.opus","e2defef7eea6b1242b6a":"audio/e2defef7eea6b1242b6a.opus","4814387d23aa6e28e18b":"audio/4814387d23aa6e28e18b.opus","a47e6e9c435678c3d1ef":"audio/a47e6e9c435678c3d1ef.opus","6854afcc9fc1b232acb2":"audio/6854afcc9fc1b232acb2.opus","bf4cde64d6b66fbf89af":"audio/bf4cde64d6b66fbf89af.opus","7d8f0e83e07c5bf16edd":"audio/7d8f0e83e07c5bf16edd.opus","46a2db24179cc0bfb01f":"audio/46a2db24179cc0bfb01f.opus","06c1be34f4d5b33032d9":"audio/06c1be34f4d5b33032d9.opus","425fe37c32b193e1654a":"audio/425fe37c32b193e1654a.opus","f6eecefac92720b615a2":"audio/f6eecefac92720b615a2.opus","4f03edcae4ba2f06cf2b":"audio/4f03edcae4ba2f06cf2b.opus","51c20d0f26b265c98fa9":"audio/51c20d0f26b265c98fa9.opus","8ca3d5f42925e08ae659":"audio/8ca3d5f42925e08ae659.opus","d5a0472b20697adb9984":"audio/d5a0472b20697adb9984.opus","4a1b79041e6a4ec23837":"audio/4a1b79041e6a4ec23837.opus","471377f66e772c887d72":"audio/471377f66e772c887d72.opus","7fe528f71e8c4902a467":"audio/7fe528f71e8c4902a467.opus","3b71b01f4795125f0fab":"audio/3b71b01f4795125f0fab.opus","9c129a5d4f0363a431bb":"audio/9c129a5d4f0363a431bb.opus","c165502487c83de191a0":"audio/c165502487c83de191a0.opus","6584939b8b6c5d5cd81c":"audio/6584939b8b6c5d5cd81c.opus","602432574ffd07d2fc3d":"audio/602432574ffd07d2fc3d.opus","891564f558bf9d8863a4":"audio/891564f558bf9d8863a4.opus","9e818caf5ccbd1c44e93":"audio/9e818caf5ccbd1c44e93.opus","9be7df1d7c1821f4a580":"audio/9be7df1d7c1821f4a580.opus","dbbc59bd97d74dbc2d03":"audio/dbbc59bd97d74dbc2d03.opus","ad6e843b35f480ca7361":"audio/ad6e843b35f480ca7361.opus","bb7ad610688be65a050f":"audio/bb7ad610688be65a050f.opus","122872a969d6ec5b709b":"audio/122872a969d6ec5b709b.opus","f0dd571cd5b18935a35f":"audio/f0dd571cd5b18935a35f.opus","e1eb3cfb720a98e70be8":"audio/e1eb3cfb720a98e70be8.opus","be9852d15edf796d043e":"audio/be9852d15edf796d043e.opus","56655722ec5d7a8bdbb1":"audio/56655722ec5d7a8bdbb1.opus","a52e126204d6d9a6d4ef":"audio/a52e126204d6d9a6d4ef.opus","dcf2c916ba67a895f98c":"audio/dcf2c916ba67a895f98c.opus","c1d7c8f06bd8050b32d0":"audio/c1d7c8f06bd8050b32d0.opus","076b99045945a67d4ec1":"audio/076b99045945a67d4ec1.opus","75c8ebd6d86f60b343d6":"audio/75c8ebd6d86f60b343d6.opus","3ba4548219732ff50833":"audio/3ba4548219732ff50833.opus","d69eded51909d81d35a8":"audio/d69eded51909d81d35a8.opus","9192f268469c93cc247c":"audio/9192f268469c93cc247c.opus","908bb441978cb49ea066":"audio/908bb441978cb49ea066.opus","699fe56b0ad6d15f485e":"audio/699fe56b0ad6d15f485e.opus","9317ee29cc46c62c23c5":"audio/9317ee29cc46c62c23c5.opus","e44929dbe9a7644da96a":"audio/e44929dbe9a7644da96a.opus","d7a3d5982e7e834c30cd":"audio/d7a3d5982e7e834c30cd.opus","a9b6a1cff6b260f48bab":"audio/a9b6a1cff6b260f48bab.opus","spd-routing":"audio/spd-routing.opus","e8a55e5bf7937da7976c":"audio/e8a55e5bf7937da7976c.opus","f4413b784b386e960098":"audio/f4413b784b386e960098.opus","85fffdfb7a58978938d2":"audio/85fffdfb7a58978938d2.opus","d97f2fa1a92b39dc6f17":"audio/d97f2fa1a92b39dc6f17.opus","c566318bccfb19651034":"audio/c566318bccfb19651034.opus","1bae5a8a9b8dd8799a3c":"audio/1bae5a8a9b8dd8799a3c.opus","ad44b0d4b30f49389400":"audio/ad44b0d4b30f49389400.opus","d15a0caf574cc79a3420":"audio/d15a0caf574cc79a3420.opus","e8593ee46abf219ecc13":"audio/e8593ee46abf219ecc13.opus","f3e7740a045f5d34cc84":"audio/f3e7740a045f5d34cc84.opus","566444305b14c953719f":"audio/566444305b14c953719f.opus","8be4cea4fcee7cd1dc1d":"audio/8be4cea4fcee7cd1dc1d.opus","84764c66b57e0b99bf31":"audio/84764c66b57e0b99bf31.opus","688a5fe8ecc4b0484b75":"audio/688a5fe8ecc4b0484b75.opus","8bb0114a24cdb625ed95":"audio/8bb0114a24cdb625ed95.opus","8d13c8e542b30ad503ad":"audio/8d13c8e542b30ad503ad.opus","91a36885435428a9d287":"audio/91a36885435428a9d287.opus","3a4f009acc6a98155151":"audio/3a4f009acc6a98155151.opus","ac9c323669d25180dd8a":"audio/ac9c323669d25180dd8a.opus","50c9df32966ae2021b9e":"audio/50c9df32966ae2021b9e.opus","275ed532307572bd1bfd":"audio/275ed532307572bd1bfd.opus","75482dbe9bd93aa2da4d":"audio/75482dbe9bd93aa2da4d.opus","2bc840b2606b226f3077":"audio/2bc840b2606b226f3077.opus","81a3a81d24cf67b64c12":"audio/81a3a81d24cf67b64c12.opus","23deca07c8650275cae4":"audio/23deca07c8650275cae4.opus","b8270c5d7f3a295f2cce":"audio/b8270c5d7f3a295f2cce.opus","75f00962ab556d381286":"audio/75f00962ab556d381286.opus","68be1773c35778d196cd":"audio/68be1773c35778d196cd.opus","96255442c74039495932":"audio/96255442c74039495932.opus","805e2cdf9c386d4e228a":"audio/805e2cdf9c386d4e228a.opus","2ce1e5b26272f9233ff9":"audio/2ce1e5b26272f9233ff9.opus","72ee4d59c82d54a262fe":"audio/72ee4d59c82d54a262fe.opus","fa3c2c5f93870d643a53":"audio/fa3c2c5f93870d643a53.opus","838cf4913d326ad82144":"audio/838cf4913d326ad82144.opus","e7e076ee632585ace062":"audio/e7e076ee632585ace062.opus","e235231729629f1875fa":"audio/e235231729629f1875fa.opus","1d27c949889648ad332b":"audio/1d27c949889648ad332b.opus","12a87f3b445473a0ad66":"audio/12a87f3b445473a0ad66.opus","2da1410db99f5ba7cc9e":"audio/2da1410db99f5ba7cc9e.opus","ca64d7e8179b99b11c82":"audio/ca64d7e8179b99b11c82.opus","96954ebf16aafe1e0331":"audio/96954ebf16aafe1e0331.opus","ef5bf50f785670d46798":"audio/ef5bf50f785670d46798.opus","99c38571cc208bd2ba5d":"audio/99c38571cc208bd2ba5d.opus","2b488fb2b08ae9b7a37b":"audio/2b488fb2b08ae9b7a37b.opus","534493e5f3956894ff89":"audio/534493e5f3956894ff89.opus","c01aab9b1a1c28623180":"audio/c01aab9b1a1c28623180.opus","4a5cbcac569c96dded25":"audio/4a5cbcac569c96dded25.opus","75640eaff753280dedf3":"audio/75640eaff753280dedf3.opus","02cf2210cec427d00fc8":"audio/02cf2210cec427d00fc8.opus","a71bc1ecb576d66a8124":"audio/a71bc1ecb576d66a8124.opus","1a998deb1f16782c9c2e":"audio/1a998deb1f16782c9c2e.opus","24df247981806d4d103b":"audio/24df247981806d4d103b.opus","06dcf1ae496d53405c28":"audio/06dcf1ae496d53405c28.opus","56dc0dc8448722ec59b1":"audio/56dc0dc8448722ec59b1.opus","521007cd42a132fde2d2":"audio/521007cd42a132fde2d2.opus","61d049787916010c07bb":"audio/61d049787916010c07bb.opus","5c40ec07fb70418c3f7c":"audio/5c40ec07fb70418c3f7c.opus","7b872ef2433b3261da41":"audio/7b872ef2433b3261da41.opus","521755e9c7a10d20db98":"audio/521755e9c7a10d20db98.opus","0861ec34e075315c9716":"audio/0861ec34e075315c9716.opus","3d4f63d8fc611ecb6fa0":"audio/3d4f63d8fc611ecb6fa0.opus","d8dade2183da92004c29":"audio/d8dade2183da92004c29.opus","a34657b9abd31c41ecb9":"audio/a34657b9abd31c41ecb9.opus","008bb0941b009cce2d89":"audio/008bb0941b009cce2d89.opus","6eea7c71e5549ebb2598":"audio/6eea7c71e5549ebb2598.opus","cb756ad4b115dff70296":"audio/cb756ad4b115dff70296.opus","62030ccbf31a6f4c035f":"audio/62030ccbf31a6f4c035f.opus","56b62b8ac8faab0ef3b9":"audio/56b62b8ac8faab0ef3b9.opus","563ba40b085418151e58":"audio/563ba40b085418151e58.opus","b1dcc8d86185a321aac9":"audio/b1dcc8d86185a321aac9.opus","337528cb1d68a013296f":"audio/337528cb1d68a013296f.opus","f9920f67cbcdd9af77f5":"audio/f9920f67cbcdd9af77f5.opus","95cb24c6c2b0b3380833":"audio/95cb24c6c2b0b3380833.opus","700422d568019bb7e7a6":"audio/700422d568019bb7e7a6.opus","4347ad7ad89c22adb2b6":"audio/4347ad7ad89c22adb2b6.opus","cd626cd7beed00c4cd34":"audio/cd626cd7beed00c4cd34.opus","118175013d0f306129bd":"audio/118175013d0f306129bd.opus","c89ba46140d31b9d229b":"audio/c89ba46140d31b9d229b.opus","9fbf179442d2662fa77f":"audio/9fbf179442d2662fa77f.opus","9d112f6043e30aff0f0b":"audio/9d112f6043e30aff0f0b.opus","70d1eb4d26f6b583369d":"audio/70d1eb4d26f6b583369d.opus","d30270ec0e83da24dd4e":"audio/d30270ec0e83da24dd4e.opus","920c0d171a96b4226c22":"audio/920c0d171a96b4226c22.opus","5a30834919079333963f":"audio/5a30834919079333963f.opus","a0dff0c106d8a59573a8":"audio/a0dff0c106d8a59573a8.opus","59be7927d172e34bf43f":"audio/59be7927d172e34bf43f.opus","59a08e01c14a2a19b72d":"audio/59a08e01c14a2a19b72d.opus","43969860cb15c3a75b4c":"audio/43969860cb15c3a75b4c.opus","fd1d58c12faa8cad332e":"audio/fd1d58c12faa8cad332e.opus","726f60640e69c9094c81":"audio/726f60640e69c9094c81.opus","0978e9b6a731a1e2c1ea":"audio/0978e9b6a731a1e2c1ea.opus","591b7a2258cb407623df":"audio/591b7a2258cb407623df.opus","9d3b9fb6e429230d8525":"audio/9d3b9fb6e429230d8525.opus","27ac3c0486379b68f0e5":"audio/27ac3c0486379b68f0e5.opus","50d1eacf79c9826bb647":"audio/50d1eacf79c9826bb647.opus","6248c3efe53a7a197862":"audio/6248c3efe53a7a197862.opus","b2a7b652e6d29a788ae1":"audio/b2a7b652e6d29a788ae1.opus","18b25e4e7ba29d7b980c":"audio/18b25e4e7ba29d7b980c.opus","4f0a62e3456bfd572836":"audio/4f0a62e3456bfd572836.opus","4238f65e5d2623315b98":"audio/4238f65e5d2623315b98.opus","4aee636ee5437c82ebf4":"audio/4aee636ee5437c82ebf4.opus","cbed7135313540bdd3af":"audio/cbed7135313540bdd3af.opus","3d7affbe0f51b52c1344":"audio/3d7affbe0f51b52c1344.opus","79195d1cd701f22b3d56":"audio/79195d1cd701f22b3d56.opus","149321626d81f431e81b":"audio/149321626d81f431e81b.opus","acd536d5cac2bf5ddfb6":"audio/acd536d5cac2bf5ddfb6.opus","ad50aca6140e320cedda":"audio/ad50aca6140e320cedda.opus","3f9f4618e00114c7c1ed":"audio/3f9f4618e00114c7c1ed.opus","179f0d6061c59af9251f":"audio/179f0d6061c59af9251f.opus","ef53ee11df2279552740":"audio/ef53ee11df2279552740.opus","2d0ff4cb3c2d0e4bf910":"audio/2d0ff4cb3c2d0e4bf910.opus","30b0cfa6f34332988ad4":"audio/30b0cfa6f34332988ad4.opus","6ca9d7cc882620e7bb30":"audio/6ca9d7cc882620e7bb30.opus","0028e091dc78a433ed1c":"audio/0028e091dc78a433ed1c.opus","cefae396fab9b0fa77b7":"audio/cefae396fab9b0fa77b7.opus","0bb93af7f6b7985d3e07":"audio/0bb93af7f6b7985d3e07.opus","28e3982abf288dd9314d":"audio/28e3982abf288dd9314d.opus","41fd64941f163a69c61e":"audio/41fd64941f163a69c61e.opus","6a8a21fbe0fa0860c504":"audio/6a8a21fbe0fa0860c504.opus","f267465ca22bba3d7695":"audio/f267465ca22bba3d7695.opus","5d17fa3386c97b1347e9":"audio/5d17fa3386c97b1347e9.opus","55b1bc7b3a82303ac514":"audio/55b1bc7b3a82303ac514.opus","7c21b654bbefc85877ce":"audio/7c21b654bbefc85877ce.opus","74c575f2e901604989eb":"audio/74c575f2e901604989eb.opus","b1fe143d5ea9641401d8":"audio/b1fe143d5ea9641401d8.opus","74de83deaa5c5b54f987":"audio/74de83deaa5c5b54f987.opus","f35ee9566f7cd66cfcf2":"audio/f35ee9566f7cd66cfcf2.opus","5c954473ab0403b7ddd0":"audio/5c954473ab0403b7ddd0.opus","f8e1856e608d89847ba3":"audio/f8e1856e608d89847ba3.opus","0403571ded8d05035450":"audio/0403571ded8d05035450.opus","8ac37ef41986511b4348":"audio/8ac37ef41986511b4348.opus","c32db9a46b97929be092":"audio/c32db9a46b97929be092.opus","f7e6a3e660e237a80ac8":"audio/f7e6a3e660e237a80ac8.opus","7663d2f1920fa967eefe":"audio/7663d2f1920fa967eefe.opus","5bd4bdeae6cd5f46a1b6":"audio/5bd4bdeae6cd5f46a1b6.opus","5893e70cf14933516da3":"audio/5893e70cf14933516da3.opus","5e0720f4abfca3cf8b6c":"audio/5e0720f4abfca3cf8b6c.opus","fc53bc8e21b6855678a9":"audio/fc53bc8e21b6855678a9.opus","0ba06ce869e692efe315":"audio/0ba06ce869e692efe315.opus","e2c8461674dcf7f4e830":"audio/e2c8461674dcf7f4e830.opus","af082911eb30779cf23d":"audio/af082911eb30779cf23d.opus","5716a26e7aede2ca6e03":"audio/5716a26e7aede2ca6e03.opus","f5cdd4084936b32ef06b":"audio/f5cdd4084936b32ef06b.opus","ef4dc6cb2cddf4afff4a":"audio/ef4dc6cb2cddf4afff4a.opus","43124992efc14eefa50a":"audio/43124992efc14eefa50a.opus","c620ceeaa990cff2608a":"audio/c620ceeaa990cff2608a.opus","a12a4e41d10050a054a6":"audio/a12a4e41d10050a054a6.opus","eb38a608d9f66b6f9dd2":"audio/eb38a608d9f66b6f9dd2.opus","39e85c18e6e28bde7f01":"audio/39e85c18e6e28bde7f01.opus","c5a27f3effa6f0e8bcf0":"audio/c5a27f3effa6f0e8bcf0.opus","716750414b2388ac03f2":"audio/716750414b2388ac03f2.opus","c2a58f34e9f7caff28b9":"audio/c2a58f34e9f7caff28b9.opus","d6e2f45276353d2f22b4":"audio/d6e2f45276353d2f22b4.opus","ad22ad67fb7814c30146":"audio/ad22ad67fb7814c30146.opus","495cd5222e11ce543dfe":"audio/495cd5222e11ce543dfe.opus","81daf59da369b4d178d2":"audio/81daf59da369b4d178d2.opus","487d633fbc349ead4923":"audio/487d633fbc349ead4923.opus","ec9e8705b3cbcbeb0b08":"audio/ec9e8705b3cbcbeb0b08.opus","3cd1f22346d2443404c4":"audio/3cd1f22346d2443404c4.opus","8384d2af975d62535f4f":"audio/8384d2af975d62535f4f.opus","25596c8db61fcd12e7cf":"audio/25596c8db61fcd12e7cf.opus","4578147314826576f5b4":"audio/4578147314826576f5b4.opus","97b085efa8ebb2a3c817":"audio/97b085efa8ebb2a3c817.opus","d5cfc904c10a77f5eb44":"audio/d5cfc904c10a77f5eb44.opus","b6a882908e424f2bea9b":"audio/b6a882908e424f2bea9b.opus","118ea0f1e0df0151eacd":"audio/118ea0f1e0df0151eacd.opus","2d48399fc4d2d4ff04a6":"audio/2d48399fc4d2d4ff04a6.opus","5744d5856979cde70124":"audio/5744d5856979cde70124.opus","70ae0c90bf04d87afe62":"audio/70ae0c90bf04d87afe62.opus","1f52f61544a340d21ed6":"audio/1f52f61544a340d21ed6.opus","7d2cbd27e627ebd25400":"audio/7d2cbd27e627ebd25400.opus","f94e95bf22a32a7967b2":"audio/f94e95bf22a32a7967b2.opus","6207641c0868c0fe6a76":"audio/6207641c0868c0fe6a76.opus","8427989e74c4a348521d":"audio/8427989e74c4a348521d.opus","e33edc3b3338f139c14b":"audio/e33edc3b3338f139c14b.opus","c910a55e994129648b6e":"audio/c910a55e994129648b6e.opus","fd9ffc3903937a9c5633":"audio/fd9ffc3903937a9c5633.opus","65b874d897b679604d7e":"audio/65b874d897b679604d7e.opus","7aa2773b1e0585c8bc79":"audio/7aa2773b1e0585c8bc79.opus","71d4ed8050dd4f710fa8":"audio/71d4ed8050dd4f710fa8.opus","acc9cf53228a779a8547":"audio/acc9cf53228a779a8547.opus","9f725be82d4a2efc7635":"audio/9f725be82d4a2efc7635.opus","e8abc1e029c08725544f":"audio/e8abc1e029c08725544f.opus","77f986eb501201f463d8":"audio/77f986eb501201f463d8.opus","fdafbec0ba2ced1aea6f":"audio/fdafbec0ba2ced1aea6f.opus","2df11f8ef80384e5dd8d":"audio/2df11f8ef80384e5dd8d.opus","ec09b4742c801d413b02":"audio/ec09b4742c801d413b02.opus","e54a55afeb76ab866d04":"audio/e54a55afeb76ab866d04.opus","2a57230350c7ed67223b":"audio/2a57230350c7ed67223b.opus","9a47ce383ed51abf35da":"audio/9a47ce383ed51abf35da.opus","839d58fa855ff736645f":"audio/839d58fa855ff736645f.opus","ed86b1c72fff2f06abd0":"audio/ed86b1c72fff2f06abd0.opus","013930e2fdce8cf58e8f":"audio/013930e2fdce8cf58e8f.opus","8bf8899b1af08b3c403f":"audio/8bf8899b1af08b3c403f.opus","0cbbb470fb348eaa0d16":"audio/0cbbb470fb348eaa0d16.opus","1abba9b2aaf390390a0d":"audio/1abba9b2aaf390390a0d.opus","b0d36396a940f28e73f2":"audio/b0d36396a940f28e73f2.opus","7d72655576f764b6444d":"audio/7d72655576f764b6444d.opus","6b79eb4a7e3c297b0b56":"audio/6b79eb4a7e3c297b0b56.opus","33d1a82bed08fc8a64d8":"audio/33d1a82bed08fc8a64d8.opus","eaf789de4bed81ed42c6":"audio/eaf789de4bed81ed42c6.opus","5343d91a383e492a5d36":"audio/5343d91a383e492a5d36.opus","aa56d24b237ad65a5dc1":"audio/aa56d24b237ad65a5dc1.opus","24181a1d5ec8ba9da130":"audio/24181a1d5ec8ba9da130.opus","ec088d4cdbf328a7142e":"audio/ec088d4cdbf328a7142e.opus","6ac10ac2230951446331":"audio/6ac10ac2230951446331.opus","99b0fed392682740aede":"audio/99b0fed392682740aede.opus","6964535aecf3e7c529f6":"audio/6964535aecf3e7c529f6.opus","2e2551a9f0c62b877867":"audio/2e2551a9f0c62b877867.opus","3b3deed14f2fdebf580d":"audio/3b3deed14f2fdebf580d.opus","05507a2e7cd173519524":"audio/05507a2e7cd173519524.opus","0bf6ce7d495bcab08667":"audio/0bf6ce7d495bcab08667.opus","2dc48bd2c9fa1bccf31e":"audio/2dc48bd2c9fa1bccf31e.opus","88a762331ab8fa93da8f":"audio/88a762331ab8fa93da8f.opus","9f09e3119bd9d9384648":"audio/9f09e3119bd9d9384648.opus","0c5c62f5a2640d2a21b9":"audio/0c5c62f5a2640d2a21b9.opus","92a3106599112034ac06":"audio/92a3106599112034ac06.opus","7acb5f3b97ba2c3dcd5f":"audio/7acb5f3b97ba2c3dcd5f.opus","42cf778c13f764c35ef6":"audio/42cf778c13f764c35ef6.opus","905c6879010759241372":"audio/905c6879010759241372.opus","6f33853de11cc01a3d1c":"audio/6f33853de11cc01a3d1c.opus","0cf93ddedffc61462698":"audio/0cf93ddedffc61462698.opus","f8e1139e4fa94dccad57":"audio/f8e1139e4fa94dccad57.opus","9937d66dbf1304cecacd":"audio/9937d66dbf1304cecacd.opus","eaea4c103c47ede102fa":"audio/eaea4c103c47ede102fa.opus","f3b7e3ab6bf49aba2d58":"audio/f3b7e3ab6bf49aba2d58.opus","8e79d18a73ff72e2e626":"audio/8e79d18a73ff72e2e626.opus","6ae6bccfb7f4f8258036":"audio/6ae6bccfb7f4f8258036.opus","c0b4ec1b105170d4263d":"audio/c0b4ec1b105170d4263d.opus","0310d35573b2e6856d58":"audio/0310d35573b2e6856d58.opus","b7bdefc4478feec00495":"audio/b7bdefc4478feec00495.opus","7660c72e4d287980e9bf":"audio/7660c72e4d287980e9bf.opus","7bea9b056e4897f7ba10":"audio/7bea9b056e4897f7ba10.opus","d840e54f1c98d0a18f10":"audio/d840e54f1c98d0a18f10.opus","bfa75a63b9d3cb47578f":"audio/bfa75a63b9d3cb47578f.opus","ff5bc0dc1c3024c132a8":"audio/ff5bc0dc1c3024c132a8.opus","23d35f21143715a05eb4":"audio/23d35f21143715a05eb4.opus","95af3d2869b7be9a8a80":"audio/95af3d2869b7be9a8a80.opus","cc8e3d43f7dfa53aa1cf":"audio/cc8e3d43f7dfa53aa1cf.opus","5bce93e0ba93563a92b8":"audio/5bce93e0ba93563a92b8.opus","d15f839df5be8916c36a":"audio/d15f839df5be8916c36a.opus","534f5c06bdccac6d29c7":"audio/534f5c06bdccac6d29c7.opus","3eeb9be39d5cd9a90749":"audio/3eeb9be39d5cd9a90749.opus","1f775bb7b7258480aba5":"audio/1f775bb7b7258480aba5.opus","3337df75e8182c97e89e":"audio/3337df75e8182c97e89e.opus","e0ea244365b76a62bbcf":"audio/e0ea244365b76a62bbcf.opus","45f9c8fb50b9bf866346":"audio/45f9c8fb50b9bf866346.opus","928a1660d096ebc99c78":"audio/928a1660d096ebc99c78.opus","b4b4c8b2947fe5617a09":"audio/b4b4c8b2947fe5617a09.opus","27556a4a0dfc2241cc18":"audio/27556a4a0dfc2241cc18.opus","ba3bb92f868dab9096d8":"audio/ba3bb92f868dab9096d8.opus","dea84a6dd9701a73ed53":"audio/dea84a6dd9701a73ed53.opus","c42454de287cc4604a46":"audio/c42454de287cc4604a46.opus","be389a1a69e22a6fbf01":"audio/be389a1a69e22a6fbf01.opus","fec3a2234ac0eec2a518":"audio/fec3a2234ac0eec2a518.opus","33b8d65287291e30361b":"audio/33b8d65287291e30361b.opus","fd20f65bfc3f9f623585":"audio/fd20f65bfc3f9f623585.opus","eaf52238b7cd303796d2":"audio/eaf52238b7cd303796d2.opus","bc375d8420125494b932":"audio/bc375d8420125494b932.opus","a8d6c3ca14373089458f":"audio/a8d6c3ca14373089458f.opus","0ad1b84c652dacaa245d":"audio/0ad1b84c652dacaa245d.opus","01d9422428f8f94dfc9d":"audio/01d9422428f8f94dfc9d.opus","580476c3755bd014b9f2":"audio/580476c3755bd014b9f2.opus","68291673aec25f2acb78":"audio/68291673aec25f2acb78.opus","ffc16050f0dce4f62251":"audio/ffc16050f0dce4f62251.opus","8042c1ef818391d88917":"audio/8042c1ef818391d88917.opus","5717cc3aec169b16f31c":"audio/5717cc3aec169b16f31c.opus","8db0f1517a830bc17cfc":"audio/8db0f1517a830bc17cfc.opus","d1db18250f4bdfc755fd":"audio/d1db18250f4bdfc755fd.opus","bfea96719d427a391b0c":"audio/bfea96719d427a391b0c.opus","84612cec4000c1c62b5a":"audio/84612cec4000c1c62b5a.opus","1432155d1d315fcfa3c5":"audio/1432155d1d315fcfa3c5.opus","47549f99f9e2769145e2":"audio/47549f99f9e2769145e2.opus","c6641431d198fc33ac48":"audio/c6641431d198fc33ac48.opus","3ad526e7180bdf2950ed":"audio/3ad526e7180bdf2950ed.opus","fd3eaf20f5e23eb11396":"audio/fd3eaf20f5e23eb11396.opus","85ac6e2559a6cea7060f":"audio/85ac6e2559a6cea7060f.opus","9d4df2bef6e502fd92f9":"audio/9d4df2bef6e502fd92f9.opus","8476d02b453997c64a4a":"audio/8476d02b453997c64a4a.opus","33f013b8906a8e364c1c":"audio/33f013b8906a8e364c1c.opus","2fbc37b71169695e2411":"audio/2fbc37b71169695e2411.opus","6d4a5fd974fd7bd02984":"audio/6d4a5fd974fd7bd02984.opus","7bab6d12328ab77be4fc":"audio/7bab6d12328ab77be4fc.opus","bcc32ddde7b48ca16cea":"audio/bcc32ddde7b48ca16cea.opus","f73b6e54e36e4447c363":"audio/f73b6e54e36e4447c363.opus","b07dd2c9253af4a27c4f":"audio/b07dd2c9253af4a27c4f.opus","058a189920699c7d4002":"audio/058a189920699c7d4002.opus","9ef8cc386a91421e5d4e":"audio/9ef8cc386a91421e5d4e.opus","b356ea16e770e3bc4976":"audio/b356ea16e770e3bc4976.opus","dcd58231f68a8e43e531":"audio/dcd58231f68a8e43e531.opus","6b84b0f5f2e3f3736308":"audio/6b84b0f5f2e3f3736308.opus","8e023452b31d243f96fc":"audio/8e023452b31d243f96fc.opus","1c5833f52e68cadb22cd":"audio/1c5833f52e68cadb22cd.opus","5749f4e38bb5ece75591":"audio/5749f4e38bb5ece75591.opus","9d425ba03389b09fe37f":"audio/9d425ba03389b09fe37f.opus","2281afc268caecf9bf46":"audio/2281afc268caecf9bf46.opus","0ad702bb4f8352638074":"audio/0ad702bb4f8352638074.opus","def17ba6f9e038203160":"audio/def17ba6f9e038203160.opus"};</script>
+<script>globalThis.MILACQ_BUILD_ID="d0ce228f1c7a";globalThis.MILACQ_PACKAGED_AUDIO={"welcome-intro":"audio/welcome-intro.opus","welcome-assignment":"audio/welcome-assignment.opus","266ee3d82bd94a57e4f5":"audio/266ee3d82bd94a57e4f5.opus","1d82f44a6a5b296d8102":"audio/1d82f44a6a5b296d8102.opus","193d9366ba15b9503d88":"audio/193d9366ba15b9503d88.opus","9a3e401facc54dac3d78":"audio/9a3e401facc54dac3d78.opus","6793a94fdd04adfba700":"audio/6793a94fdd04adfba700.opus","b44fbe6fe8cde2ba672f":"audio/b44fbe6fe8cde2ba672f.opus","03d5ec7a32733f22de96":"audio/03d5ec7a32733f22de96.opus","da49b9c48d9fa72511d9":"audio/da49b9c48d9fa72511d9.opus","563115c4a976a7aae166":"audio/563115c4a976a7aae166.opus","21a2624749b564ef2c6d":"audio/21a2624749b564ef2c6d.opus","c4b399632eda867be3a5":"audio/c4b399632eda867be3a5.opus","cd35ea22b4a2ff3567b8":"audio/cd35ea22b4a2ff3567b8.opus","5b397da577c0ec32bf2a":"audio/5b397da577c0ec32bf2a.opus","2661df58949edd495dd9":"audio/2661df58949edd495dd9.opus","926af6f88e2a33d4177b":"audio/926af6f88e2a33d4177b.opus","ac73b03c23fc88d4de44":"audio/ac73b03c23fc88d4de44.opus","997a368b8b981d128c26":"audio/997a368b8b981d128c26.opus","1342a64b949187a15be4":"audio/1342a64b949187a15be4.opus","a22187f830765aa0b27c":"audio/a22187f830765aa0b27c.opus","1603aa084bf357b88b74":"audio/1603aa084bf357b88b74.opus","c9540209ac581e1b8d3c":"audio/c9540209ac581e1b8d3c.opus","finance-estimate":"audio/finance-estimate.opus","16f74b7446fc86b800c2":"audio/16f74b7446fc86b800c2.opus","e2defef7eea6b1242b6a":"audio/e2defef7eea6b1242b6a.opus","4814387d23aa6e28e18b":"audio/4814387d23aa6e28e18b.opus","a47e6e9c435678c3d1ef":"audio/a47e6e9c435678c3d1ef.opus","6854afcc9fc1b232acb2":"audio/6854afcc9fc1b232acb2.opus","bf4cde64d6b66fbf89af":"audio/bf4cde64d6b66fbf89af.opus","7d8f0e83e07c5bf16edd":"audio/7d8f0e83e07c5bf16edd.opus","46a2db24179cc0bfb01f":"audio/46a2db24179cc0bfb01f.opus","06c1be34f4d5b33032d9":"audio/06c1be34f4d5b33032d9.opus","425fe37c32b193e1654a":"audio/425fe37c32b193e1654a.opus","f6eecefac92720b615a2":"audio/f6eecefac92720b615a2.opus","4f03edcae4ba2f06cf2b":"audio/4f03edcae4ba2f06cf2b.opus","51c20d0f26b265c98fa9":"audio/51c20d0f26b265c98fa9.opus","8ca3d5f42925e08ae659":"audio/8ca3d5f42925e08ae659.opus","d5a0472b20697adb9984":"audio/d5a0472b20697adb9984.opus","4a1b79041e6a4ec23837":"audio/4a1b79041e6a4ec23837.opus","471377f66e772c887d72":"audio/471377f66e772c887d72.opus","7fe528f71e8c4902a467":"audio/7fe528f71e8c4902a467.opus","3b71b01f4795125f0fab":"audio/3b71b01f4795125f0fab.opus","9c129a5d4f0363a431bb":"audio/9c129a5d4f0363a431bb.opus","c165502487c83de191a0":"audio/c165502487c83de191a0.opus","6584939b8b6c5d5cd81c":"audio/6584939b8b6c5d5cd81c.opus","602432574ffd07d2fc3d":"audio/602432574ffd07d2fc3d.opus","891564f558bf9d8863a4":"audio/891564f558bf9d8863a4.opus","9e818caf5ccbd1c44e93":"audio/9e818caf5ccbd1c44e93.opus","9be7df1d7c1821f4a580":"audio/9be7df1d7c1821f4a580.opus","dbbc59bd97d74dbc2d03":"audio/dbbc59bd97d74dbc2d03.opus","ad6e843b35f480ca7361":"audio/ad6e843b35f480ca7361.opus","bb7ad610688be65a050f":"audio/bb7ad610688be65a050f.opus","122872a969d6ec5b709b":"audio/122872a969d6ec5b709b.opus","f0dd571cd5b18935a35f":"audio/f0dd571cd5b18935a35f.opus","e1eb3cfb720a98e70be8":"audio/e1eb3cfb720a98e70be8.opus","be9852d15edf796d043e":"audio/be9852d15edf796d043e.opus","56655722ec5d7a8bdbb1":"audio/56655722ec5d7a8bdbb1.opus","a52e126204d6d9a6d4ef":"audio/a52e126204d6d9a6d4ef.opus","dcf2c916ba67a895f98c":"audio/dcf2c916ba67a895f98c.opus","c1d7c8f06bd8050b32d0":"audio/c1d7c8f06bd8050b32d0.opus","076b99045945a67d4ec1":"audio/076b99045945a67d4ec1.opus","75c8ebd6d86f60b343d6":"audio/75c8ebd6d86f60b343d6.opus","3ba4548219732ff50833":"audio/3ba4548219732ff50833.opus","d69eded51909d81d35a8":"audio/d69eded51909d81d35a8.opus","9192f268469c93cc247c":"audio/9192f268469c93cc247c.opus","908bb441978cb49ea066":"audio/908bb441978cb49ea066.opus","699fe56b0ad6d15f485e":"audio/699fe56b0ad6d15f485e.opus","9317ee29cc46c62c23c5":"audio/9317ee29cc46c62c23c5.opus","e44929dbe9a7644da96a":"audio/e44929dbe9a7644da96a.opus","d7a3d5982e7e834c30cd":"audio/d7a3d5982e7e834c30cd.opus","a9b6a1cff6b260f48bab":"audio/a9b6a1cff6b260f48bab.opus","spd-routing":"audio/spd-routing.opus","e8a55e5bf7937da7976c":"audio/e8a55e5bf7937da7976c.opus","f4413b784b386e960098":"audio/f4413b784b386e960098.opus","85fffdfb7a58978938d2":"audio/85fffdfb7a58978938d2.opus","d97f2fa1a92b39dc6f17":"audio/d97f2fa1a92b39dc6f17.opus","c566318bccfb19651034":"audio/c566318bccfb19651034.opus","1bae5a8a9b8dd8799a3c":"audio/1bae5a8a9b8dd8799a3c.opus","ad44b0d4b30f49389400":"audio/ad44b0d4b30f49389400.opus","d15a0caf574cc79a3420":"audio/d15a0caf574cc79a3420.opus","e8593ee46abf219ecc13":"audio/e8593ee46abf219ecc13.opus","f3e7740a045f5d34cc84":"audio/f3e7740a045f5d34cc84.opus","566444305b14c953719f":"audio/566444305b14c953719f.opus","8be4cea4fcee7cd1dc1d":"audio/8be4cea4fcee7cd1dc1d.opus","84764c66b57e0b99bf31":"audio/84764c66b57e0b99bf31.opus","688a5fe8ecc4b0484b75":"audio/688a5fe8ecc4b0484b75.opus","8bb0114a24cdb625ed95":"audio/8bb0114a24cdb625ed95.opus","8d13c8e542b30ad503ad":"audio/8d13c8e542b30ad503ad.opus","91a36885435428a9d287":"audio/91a36885435428a9d287.opus","3a4f009acc6a98155151":"audio/3a4f009acc6a98155151.opus","ac9c323669d25180dd8a":"audio/ac9c323669d25180dd8a.opus","50c9df32966ae2021b9e":"audio/50c9df32966ae2021b9e.opus","275ed532307572bd1bfd":"audio/275ed532307572bd1bfd.opus","75482dbe9bd93aa2da4d":"audio/75482dbe9bd93aa2da4d.opus","2bc840b2606b226f3077":"audio/2bc840b2606b226f3077.opus","81a3a81d24cf67b64c12":"audio/81a3a81d24cf67b64c12.opus","23deca07c8650275cae4":"audio/23deca07c8650275cae4.opus","b8270c5d7f3a295f2cce":"audio/b8270c5d7f3a295f2cce.opus","75f00962ab556d381286":"audio/75f00962ab556d381286.opus","68be1773c35778d196cd":"audio/68be1773c35778d196cd.opus","96255442c74039495932":"audio/96255442c74039495932.opus","805e2cdf9c386d4e228a":"audio/805e2cdf9c386d4e228a.opus","2ce1e5b26272f9233ff9":"audio/2ce1e5b26272f9233ff9.opus","72ee4d59c82d54a262fe":"audio/72ee4d59c82d54a262fe.opus","fa3c2c5f93870d643a53":"audio/fa3c2c5f93870d643a53.opus","838cf4913d326ad82144":"audio/838cf4913d326ad82144.opus","e7e076ee632585ace062":"audio/e7e076ee632585ace062.opus","e235231729629f1875fa":"audio/e235231729629f1875fa.opus","1d27c949889648ad332b":"audio/1d27c949889648ad332b.opus","12a87f3b445473a0ad66":"audio/12a87f3b445473a0ad66.opus","2da1410db99f5ba7cc9e":"audio/2da1410db99f5ba7cc9e.opus","ca64d7e8179b99b11c82":"audio/ca64d7e8179b99b11c82.opus","96954ebf16aafe1e0331":"audio/96954ebf16aafe1e0331.opus","ef5bf50f785670d46798":"audio/ef5bf50f785670d46798.opus","99c38571cc208bd2ba5d":"audio/99c38571cc208bd2ba5d.opus","2b488fb2b08ae9b7a37b":"audio/2b488fb2b08ae9b7a37b.opus","534493e5f3956894ff89":"audio/534493e5f3956894ff89.opus","c01aab9b1a1c28623180":"audio/c01aab9b1a1c28623180.opus","4a5cbcac569c96dded25":"audio/4a5cbcac569c96dded25.opus","75640eaff753280dedf3":"audio/75640eaff753280dedf3.opus","02cf2210cec427d00fc8":"audio/02cf2210cec427d00fc8.opus","a71bc1ecb576d66a8124":"audio/a71bc1ecb576d66a8124.opus","1a998deb1f16782c9c2e":"audio/1a998deb1f16782c9c2e.opus","24df247981806d4d103b":"audio/24df247981806d4d103b.opus","06dcf1ae496d53405c28":"audio/06dcf1ae496d53405c28.opus","56dc0dc8448722ec59b1":"audio/56dc0dc8448722ec59b1.opus","521007cd42a132fde2d2":"audio/521007cd42a132fde2d2.opus","61d049787916010c07bb":"audio/61d049787916010c07bb.opus","5c40ec07fb70418c3f7c":"audio/5c40ec07fb70418c3f7c.opus","7b872ef2433b3261da41":"audio/7b872ef2433b3261da41.opus","521755e9c7a10d20db98":"audio/521755e9c7a10d20db98.opus","0861ec34e075315c9716":"audio/0861ec34e075315c9716.opus","3d4f63d8fc611ecb6fa0":"audio/3d4f63d8fc611ecb6fa0.opus","d8dade2183da92004c29":"audio/d8dade2183da92004c29.opus","a34657b9abd31c41ecb9":"audio/a34657b9abd31c41ecb9.opus","008bb0941b009cce2d89":"audio/008bb0941b009cce2d89.opus","6eea7c71e5549ebb2598":"audio/6eea7c71e5549ebb2598.opus","cb756ad4b115dff70296":"audio/cb756ad4b115dff70296.opus","62030ccbf31a6f4c035f":"audio/62030ccbf31a6f4c035f.opus","56b62b8ac8faab0ef3b9":"audio/56b62b8ac8faab0ef3b9.opus","563ba40b085418151e58":"audio/563ba40b085418151e58.opus","b1dcc8d86185a321aac9":"audio/b1dcc8d86185a321aac9.opus","337528cb1d68a013296f":"audio/337528cb1d68a013296f.opus","f9920f67cbcdd9af77f5":"audio/f9920f67cbcdd9af77f5.opus","95cb24c6c2b0b3380833":"audio/95cb24c6c2b0b3380833.opus","700422d568019bb7e7a6":"audio/700422d568019bb7e7a6.opus","4347ad7ad89c22adb2b6":"audio/4347ad7ad89c22adb2b6.opus","cd626cd7beed00c4cd34":"audio/cd626cd7beed00c4cd34.opus","118175013d0f306129bd":"audio/118175013d0f306129bd.opus","c89ba46140d31b9d229b":"audio/c89ba46140d31b9d229b.opus","9fbf179442d2662fa77f":"audio/9fbf179442d2662fa77f.opus","9d112f6043e30aff0f0b":"audio/9d112f6043e30aff0f0b.opus","70d1eb4d26f6b583369d":"audio/70d1eb4d26f6b583369d.opus","d30270ec0e83da24dd4e":"audio/d30270ec0e83da24dd4e.opus","920c0d171a96b4226c22":"audio/920c0d171a96b4226c22.opus","5a30834919079333963f":"audio/5a30834919079333963f.opus","a0dff0c106d8a59573a8":"audio/a0dff0c106d8a59573a8.opus","59be7927d172e34bf43f":"audio/59be7927d172e34bf43f.opus","59a08e01c14a2a19b72d":"audio/59a08e01c14a2a19b72d.opus","43969860cb15c3a75b4c":"audio/43969860cb15c3a75b4c.opus","fd1d58c12faa8cad332e":"audio/fd1d58c12faa8cad332e.opus","726f60640e69c9094c81":"audio/726f60640e69c9094c81.opus","0978e9b6a731a1e2c1ea":"audio/0978e9b6a731a1e2c1ea.opus","591b7a2258cb407623df":"audio/591b7a2258cb407623df.opus","9d3b9fb6e429230d8525":"audio/9d3b9fb6e429230d8525.opus","27ac3c0486379b68f0e5":"audio/27ac3c0486379b68f0e5.opus","50d1eacf79c9826bb647":"audio/50d1eacf79c9826bb647.opus","6248c3efe53a7a197862":"audio/6248c3efe53a7a197862.opus","b2a7b652e6d29a788ae1":"audio/b2a7b652e6d29a788ae1.opus","18b25e4e7ba29d7b980c":"audio/18b25e4e7ba29d7b980c.opus","4f0a62e3456bfd572836":"audio/4f0a62e3456bfd572836.opus","4238f65e5d2623315b98":"audio/4238f65e5d2623315b98.opus","4aee636ee5437c82ebf4":"audio/4aee636ee5437c82ebf4.opus","cbed7135313540bdd3af":"audio/cbed7135313540bdd3af.opus","3d7affbe0f51b52c1344":"audio/3d7affbe0f51b52c1344.opus","79195d1cd701f22b3d56":"audio/79195d1cd701f22b3d56.opus","149321626d81f431e81b":"audio/149321626d81f431e81b.opus","acd536d5cac2bf5ddfb6":"audio/acd536d5cac2bf5ddfb6.opus","ad50aca6140e320cedda":"audio/ad50aca6140e320cedda.opus","3f9f4618e00114c7c1ed":"audio/3f9f4618e00114c7c1ed.opus","179f0d6061c59af9251f":"audio/179f0d6061c59af9251f.opus","ef53ee11df2279552740":"audio/ef53ee11df2279552740.opus","2d0ff4cb3c2d0e4bf910":"audio/2d0ff4cb3c2d0e4bf910.opus","30b0cfa6f34332988ad4":"audio/30b0cfa6f34332988ad4.opus","6ca9d7cc882620e7bb30":"audio/6ca9d7cc882620e7bb30.opus","0028e091dc78a433ed1c":"audio/0028e091dc78a433ed1c.opus","cefae396fab9b0fa77b7":"audio/cefae396fab9b0fa77b7.opus","0bb93af7f6b7985d3e07":"audio/0bb93af7f6b7985d3e07.opus","28e3982abf288dd9314d":"audio/28e3982abf288dd9314d.opus","41fd64941f163a69c61e":"audio/41fd64941f163a69c61e.opus","6a8a21fbe0fa0860c504":"audio/6a8a21fbe0fa0860c504.opus","f267465ca22bba3d7695":"audio/f267465ca22bba3d7695.opus","5d17fa3386c97b1347e9":"audio/5d17fa3386c97b1347e9.opus","55b1bc7b3a82303ac514":"audio/55b1bc7b3a82303ac514.opus","7c21b654bbefc85877ce":"audio/7c21b654bbefc85877ce.opus","74c575f2e901604989eb":"audio/74c575f2e901604989eb.opus","b1fe143d5ea9641401d8":"audio/b1fe143d5ea9641401d8.opus","74de83deaa5c5b54f987":"audio/74de83deaa5c5b54f987.opus","f35ee9566f7cd66cfcf2":"audio/f35ee9566f7cd66cfcf2.opus","5c954473ab0403b7ddd0":"audio/5c954473ab0403b7ddd0.opus","f8e1856e608d89847ba3":"audio/f8e1856e608d89847ba3.opus","0403571ded8d05035450":"audio/0403571ded8d05035450.opus","8ac37ef41986511b4348":"audio/8ac37ef41986511b4348.opus","c32db9a46b97929be092":"audio/c32db9a46b97929be092.opus","f7e6a3e660e237a80ac8":"audio/f7e6a3e660e237a80ac8.opus","7663d2f1920fa967eefe":"audio/7663d2f1920fa967eefe.opus","5bd4bdeae6cd5f46a1b6":"audio/5bd4bdeae6cd5f46a1b6.opus","5893e70cf14933516da3":"audio/5893e70cf14933516da3.opus","5e0720f4abfca3cf8b6c":"audio/5e0720f4abfca3cf8b6c.opus","fc53bc8e21b6855678a9":"audio/fc53bc8e21b6855678a9.opus","0ba06ce869e692efe315":"audio/0ba06ce869e692efe315.opus","e2c8461674dcf7f4e830":"audio/e2c8461674dcf7f4e830.opus","af082911eb30779cf23d":"audio/af082911eb30779cf23d.opus","5716a26e7aede2ca6e03":"audio/5716a26e7aede2ca6e03.opus","f5cdd4084936b32ef06b":"audio/f5cdd4084936b32ef06b.opus","ef4dc6cb2cddf4afff4a":"audio/ef4dc6cb2cddf4afff4a.opus","43124992efc14eefa50a":"audio/43124992efc14eefa50a.opus","c620ceeaa990cff2608a":"audio/c620ceeaa990cff2608a.opus","a12a4e41d10050a054a6":"audio/a12a4e41d10050a054a6.opus","eb38a608d9f66b6f9dd2":"audio/eb38a608d9f66b6f9dd2.opus","39e85c18e6e28bde7f01":"audio/39e85c18e6e28bde7f01.opus","c5a27f3effa6f0e8bcf0":"audio/c5a27f3effa6f0e8bcf0.opus","716750414b2388ac03f2":"audio/716750414b2388ac03f2.opus","c2a58f34e9f7caff28b9":"audio/c2a58f34e9f7caff28b9.opus","d6e2f45276353d2f22b4":"audio/d6e2f45276353d2f22b4.opus","ad22ad67fb7814c30146":"audio/ad22ad67fb7814c30146.opus","495cd5222e11ce543dfe":"audio/495cd5222e11ce543dfe.opus","81daf59da369b4d178d2":"audio/81daf59da369b4d178d2.opus","487d633fbc349ead4923":"audio/487d633fbc349ead4923.opus","ec9e8705b3cbcbeb0b08":"audio/ec9e8705b3cbcbeb0b08.opus","3cd1f22346d2443404c4":"audio/3cd1f22346d2443404c4.opus","8384d2af975d62535f4f":"audio/8384d2af975d62535f4f.opus","25596c8db61fcd12e7cf":"audio/25596c8db61fcd12e7cf.opus","4578147314826576f5b4":"audio/4578147314826576f5b4.opus","97b085efa8ebb2a3c817":"audio/97b085efa8ebb2a3c817.opus","d5cfc904c10a77f5eb44":"audio/d5cfc904c10a77f5eb44.opus","b6a882908e424f2bea9b":"audio/b6a882908e424f2bea9b.opus","118ea0f1e0df0151eacd":"audio/118ea0f1e0df0151eacd.opus","2d48399fc4d2d4ff04a6":"audio/2d48399fc4d2d4ff04a6.opus","5744d5856979cde70124":"audio/5744d5856979cde70124.opus","70ae0c90bf04d87afe62":"audio/70ae0c90bf04d87afe62.opus","1f52f61544a340d21ed6":"audio/1f52f61544a340d21ed6.opus","7d2cbd27e627ebd25400":"audio/7d2cbd27e627ebd25400.opus","f94e95bf22a32a7967b2":"audio/f94e95bf22a32a7967b2.opus","6207641c0868c0fe6a76":"audio/6207641c0868c0fe6a76.opus","8427989e74c4a348521d":"audio/8427989e74c4a348521d.opus","e33edc3b3338f139c14b":"audio/e33edc3b3338f139c14b.opus","c910a55e994129648b6e":"audio/c910a55e994129648b6e.opus","fd9ffc3903937a9c5633":"audio/fd9ffc3903937a9c5633.opus","65b874d897b679604d7e":"audio/65b874d897b679604d7e.opus","7aa2773b1e0585c8bc79":"audio/7aa2773b1e0585c8bc79.opus","71d4ed8050dd4f710fa8":"audio/71d4ed8050dd4f710fa8.opus","acc9cf53228a779a8547":"audio/acc9cf53228a779a8547.opus","9f725be82d4a2efc7635":"audio/9f725be82d4a2efc7635.opus","e8abc1e029c08725544f":"audio/e8abc1e029c08725544f.opus","77f986eb501201f463d8":"audio/77f986eb501201f463d8.opus","fdafbec0ba2ced1aea6f":"audio/fdafbec0ba2ced1aea6f.opus","2df11f8ef80384e5dd8d":"audio/2df11f8ef80384e5dd8d.opus","ec09b4742c801d413b02":"audio/ec09b4742c801d413b02.opus","e54a55afeb76ab866d04":"audio/e54a55afeb76ab866d04.opus","2a57230350c7ed67223b":"audio/2a57230350c7ed67223b.opus","9a47ce383ed51abf35da":"audio/9a47ce383ed51abf35da.opus","839d58fa855ff736645f":"audio/839d58fa855ff736645f.opus","ed86b1c72fff2f06abd0":"audio/ed86b1c72fff2f06abd0.opus","013930e2fdce8cf58e8f":"audio/013930e2fdce8cf58e8f.opus","8bf8899b1af08b3c403f":"audio/8bf8899b1af08b3c403f.opus","0cbbb470fb348eaa0d16":"audio/0cbbb470fb348eaa0d16.opus","1abba9b2aaf390390a0d":"audio/1abba9b2aaf390390a0d.opus","b0d36396a940f28e73f2":"audio/b0d36396a940f28e73f2.opus","7d72655576f764b6444d":"audio/7d72655576f764b6444d.opus","6b79eb4a7e3c297b0b56":"audio/6b79eb4a7e3c297b0b56.opus","33d1a82bed08fc8a64d8":"audio/33d1a82bed08fc8a64d8.opus","eaf789de4bed81ed42c6":"audio/eaf789de4bed81ed42c6.opus","5343d91a383e492a5d36":"audio/5343d91a383e492a5d36.opus","aa56d24b237ad65a5dc1":"audio/aa56d24b237ad65a5dc1.opus","24181a1d5ec8ba9da130":"audio/24181a1d5ec8ba9da130.opus","ec088d4cdbf328a7142e":"audio/ec088d4cdbf328a7142e.opus","6ac10ac2230951446331":"audio/6ac10ac2230951446331.opus","99b0fed392682740aede":"audio/99b0fed392682740aede.opus","6964535aecf3e7c529f6":"audio/6964535aecf3e7c529f6.opus","2e2551a9f0c62b877867":"audio/2e2551a9f0c62b877867.opus","3b3deed14f2fdebf580d":"audio/3b3deed14f2fdebf580d.opus","05507a2e7cd173519524":"audio/05507a2e7cd173519524.opus","0bf6ce7d495bcab08667":"audio/0bf6ce7d495bcab08667.opus","2dc48bd2c9fa1bccf31e":"audio/2dc48bd2c9fa1bccf31e.opus","88a762331ab8fa93da8f":"audio/88a762331ab8fa93da8f.opus","9f09e3119bd9d9384648":"audio/9f09e3119bd9d9384648.opus","0c5c62f5a2640d2a21b9":"audio/0c5c62f5a2640d2a21b9.opus","92a3106599112034ac06":"audio/92a3106599112034ac06.opus","7acb5f3b97ba2c3dcd5f":"audio/7acb5f3b97ba2c3dcd5f.opus","42cf778c13f764c35ef6":"audio/42cf778c13f764c35ef6.opus","905c6879010759241372":"audio/905c6879010759241372.opus","6f33853de11cc01a3d1c":"audio/6f33853de11cc01a3d1c.opus","0cf93ddedffc61462698":"audio/0cf93ddedffc61462698.opus","f8e1139e4fa94dccad57":"audio/f8e1139e4fa94dccad57.opus","9937d66dbf1304cecacd":"audio/9937d66dbf1304cecacd.opus","eaea4c103c47ede102fa":"audio/eaea4c103c47ede102fa.opus","f3b7e3ab6bf49aba2d58":"audio/f3b7e3ab6bf49aba2d58.opus","8e79d18a73ff72e2e626":"audio/8e79d18a73ff72e2e626.opus","6ae6bccfb7f4f8258036":"audio/6ae6bccfb7f4f8258036.opus","c0b4ec1b105170d4263d":"audio/c0b4ec1b105170d4263d.opus","0310d35573b2e6856d58":"audio/0310d35573b2e6856d58.opus","b7bdefc4478feec00495":"audio/b7bdefc4478feec00495.opus","7660c72e4d287980e9bf":"audio/7660c72e4d287980e9bf.opus","7bea9b056e4897f7ba10":"audio/7bea9b056e4897f7ba10.opus","d840e54f1c98d0a18f10":"audio/d840e54f1c98d0a18f10.opus","bfa75a63b9d3cb47578f":"audio/bfa75a63b9d3cb47578f.opus","ff5bc0dc1c3024c132a8":"audio/ff5bc0dc1c3024c132a8.opus","23d35f21143715a05eb4":"audio/23d35f21143715a05eb4.opus","95af3d2869b7be9a8a80":"audio/95af3d2869b7be9a8a80.opus","cc8e3d43f7dfa53aa1cf":"audio/cc8e3d43f7dfa53aa1cf.opus","5bce93e0ba93563a92b8":"audio/5bce93e0ba93563a92b8.opus","d15f839df5be8916c36a":"audio/d15f839df5be8916c36a.opus","534f5c06bdccac6d29c7":"audio/534f5c06bdccac6d29c7.opus","3eeb9be39d5cd9a90749":"audio/3eeb9be39d5cd9a90749.opus","1f775bb7b7258480aba5":"audio/1f775bb7b7258480aba5.opus","3337df75e8182c97e89e":"audio/3337df75e8182c97e89e.opus","e0ea244365b76a62bbcf":"audio/e0ea244365b76a62bbcf.opus","45f9c8fb50b9bf866346":"audio/45f9c8fb50b9bf866346.opus","928a1660d096ebc99c78":"audio/928a1660d096ebc99c78.opus","b4b4c8b2947fe5617a09":"audio/b4b4c8b2947fe5617a09.opus","27556a4a0dfc2241cc18":"audio/27556a4a0dfc2241cc18.opus","ba3bb92f868dab9096d8":"audio/ba3bb92f868dab9096d8.opus","dea84a6dd9701a73ed53":"audio/dea84a6dd9701a73ed53.opus","c42454de287cc4604a46":"audio/c42454de287cc4604a46.opus","be389a1a69e22a6fbf01":"audio/be389a1a69e22a6fbf01.opus","fec3a2234ac0eec2a518":"audio/fec3a2234ac0eec2a518.opus","33b8d65287291e30361b":"audio/33b8d65287291e30361b.opus","fd20f65bfc3f9f623585":"audio/fd20f65bfc3f9f623585.opus","eaf52238b7cd303796d2":"audio/eaf52238b7cd303796d2.opus","bc375d8420125494b932":"audio/bc375d8420125494b932.opus","a8d6c3ca14373089458f":"audio/a8d6c3ca14373089458f.opus","0ad1b84c652dacaa245d":"audio/0ad1b84c652dacaa245d.opus","01d9422428f8f94dfc9d":"audio/01d9422428f8f94dfc9d.opus","580476c3755bd014b9f2":"audio/580476c3755bd014b9f2.opus","68291673aec25f2acb78":"audio/68291673aec25f2acb78.opus","ffc16050f0dce4f62251":"audio/ffc16050f0dce4f62251.opus","8042c1ef818391d88917":"audio/8042c1ef818391d88917.opus","5717cc3aec169b16f31c":"audio/5717cc3aec169b16f31c.opus","8db0f1517a830bc17cfc":"audio/8db0f1517a830bc17cfc.opus","d1db18250f4bdfc755fd":"audio/d1db18250f4bdfc755fd.opus","bfea96719d427a391b0c":"audio/bfea96719d427a391b0c.opus","84612cec4000c1c62b5a":"audio/84612cec4000c1c62b5a.opus","1432155d1d315fcfa3c5":"audio/1432155d1d315fcfa3c5.opus","47549f99f9e2769145e2":"audio/47549f99f9e2769145e2.opus","c6641431d198fc33ac48":"audio/c6641431d198fc33ac48.opus","3ad526e7180bdf2950ed":"audio/3ad526e7180bdf2950ed.opus","fd3eaf20f5e23eb11396":"audio/fd3eaf20f5e23eb11396.opus","85ac6e2559a6cea7060f":"audio/85ac6e2559a6cea7060f.opus","9d4df2bef6e502fd92f9":"audio/9d4df2bef6e502fd92f9.opus","8476d02b453997c64a4a":"audio/8476d02b453997c64a4a.opus","33f013b8906a8e364c1c":"audio/33f013b8906a8e364c1c.opus","2fbc37b71169695e2411":"audio/2fbc37b71169695e2411.opus","6d4a5fd974fd7bd02984":"audio/6d4a5fd974fd7bd02984.opus","7bab6d12328ab77be4fc":"audio/7bab6d12328ab77be4fc.opus","bcc32ddde7b48ca16cea":"audio/bcc32ddde7b48ca16cea.opus","f73b6e54e36e4447c363":"audio/f73b6e54e36e4447c363.opus","b07dd2c9253af4a27c4f":"audio/b07dd2c9253af4a27c4f.opus","058a189920699c7d4002":"audio/058a189920699c7d4002.opus","9ef8cc386a91421e5d4e":"audio/9ef8cc386a91421e5d4e.opus","b356ea16e770e3bc4976":"audio/b356ea16e770e3bc4976.opus","dcd58231f68a8e43e531":"audio/dcd58231f68a8e43e531.opus","6b84b0f5f2e3f3736308":"audio/6b84b0f5f2e3f3736308.opus","8e023452b31d243f96fc":"audio/8e023452b31d243f96fc.opus","1c5833f52e68cadb22cd":"audio/1c5833f52e68cadb22cd.opus","5749f4e38bb5ece75591":"audio/5749f4e38bb5ece75591.opus","9d425ba03389b09fe37f":"audio/9d425ba03389b09fe37f.opus","2281afc268caecf9bf46":"audio/2281afc268caecf9bf46.opus","0ad702bb4f8352638074":"audio/0ad702bb4f8352638074.opus","def17ba6f9e038203160":"audio/def17ba6f9e038203160.opus"};</script>
 </head>
 <body>
   <main id="title-screen" aria-labelledby="game-title">
@@ -2797,7 +2801,7 @@ const MilAcqRisk=(()=>{
        (other?'<p>'+esc(other.title+' · '+other.feedback)+'</p>':'')+'<p>'+esc(result.prose)+'</p>');
      side='<h3 tabindex="-1" data-c2-focus="risk-result" aria-describedby="risk-outcome">Review judgment</h3>'+b(id==='lead'?'Save and rate B →':'Save and name owners →','rio-save',d.stage,true)+
        b('Revise placement','cal-view',id+'|judge')+b('Check again','cal-check',id)+
-       '<p>'+(result.supported?'Follow-up still required.':'You can revise or keep this judgment for instructor review.')+'</p>';
+       '<p>'+(result.supported?(c.followUp.roleId&&c.followUp.triggerId?'Follow-up recorded.':'Follow-up still required.'):'You can revise or keep this judgment for instructor review.')+'</p>';
    }
    return ['<div class="risk-heading">'+title+subnav(id,view)+'</div>'+main,side];
  }
@@ -2829,7 +2833,7 @@ const MilAcqRisk=(()=>{
    // UI03 · A recorded register asks who follows up. The draft review keeps its original wording.
    const main=(d?head('Review before recording','Who answers for the next step?'):'<h3 class="result-title" tabindex="-1">Who follows up?</h3>')+
      row(...rioDeck(a).slots.map(s=>'<div class="risk-token">'+icon(s.id==='issue'?'form':'rig',a)+'<div>'+esc(s.sub)+'<br><b>'+esc(t[prototypeOwnerFields[s.id]]||'Open')+'</b></div></div>'))+
-     paper('Your statement','If '+(t.condition||'…')+', then '+(t.consequence||'…'))+row(...ratings)+extra('Reasons, evidence and limits',calibrationSummary(a));
+     paper('Your statement',executionConditionText(t.condition,t.consequence,'…'))+row(...ratings)+extra('Reasons, evidence and limits',calibrationSummary(a));
    const next=d?problem?'<p>'+esc(problem.text)+'</p>'+b('Review '+stages[problem.stage],'risk-repair',problem.stage,true):
      b(isRioPractice()?'Record practice':'Record register → 2.3','rio-record','',true):
      isRioPractice()?b('Return to Modules','rio-modules','',true):b('Continue to 2.3 · Choose work →','rio-continue','',true);
@@ -2973,7 +2977,8 @@ const MilAcqCrew=(()=>{
    const lost=rehearsalSlotIssue(plan);
    let days='';
    for(let i=1;i<=plan.limit+prototypePreWorkSlip(a);i++){
-     const label=i>plan.limit?'Week lost':i<=plan.weeks?m.actions[w.action][0]:slot?.week===i?'Baseline slot':'Margin';
+     // CN01 · A lost week says what cost it: the 2.1 scope re-decision first, then delay carried from an earlier attempt.
+     const label=i>plan.limit?(i-plan.limit<=prototypePlanningSlip(a)?'Week lost · 2.1 scope decision':'Week lost · earlier attempt'):i<=plan.weeks?m.actions[w.action][0]:slot?.week===i?'Baseline slot':'Margin';
      const state=lost?'Unavailable':w.window?'Confirmed':'Offered';
      days+='<li><small>Week '+i+'</small><b class="'+(i>plan.limit?'lost':i>plan.weeks?'free':'')+'">'+e(label)+'</b>'+
        (slot?.week===i?'<span class="'+(lost?'lost':w.window?'booked':'')+'">'+state+' · '+e(slot.duration)+'</span>':'')+'</li>';
@@ -3018,7 +3023,7 @@ const MilAcqCrew=(()=>{
      });
      main=title(shift?'Existing duty shift':'Compare work','What do you need to learn?')+
        '<div class="crew-options">'+row(...options)+'</div>';
-     side=paper('Your register','If '+a.triage.condition+', then '+a.triage.consequence)+facts;
+     side=paper('Your register',executionConditionText(a.triage.condition,a.triage.consequence))+facts;
    }else if(c.view==='calendar'){
      const problem=plan.resourceProblems[0],slot=prototypeWindow(a,m),balance=prototypeLedger(a).released-plan.cost;
      const msg=problem?.text||(slot?(w.window?'Access confirmed. ':'Confirm access. ')+(slot.concurrent?'Separate shift alongside the test.':'Baseline slot off the critical path.'):'No separate rehearsal. Keep the remaining gap visible.');
@@ -4194,8 +4199,13 @@ function executionFollowRecord(a) {
   const selected=structuredClone(a.work.followUpBuild.selected),words=executionResultRules.slotKeys.map(slot=>executionChoices(a,slot).find(x=>x.id===selected[slot]).text);
   return {version:executionResultRules.followVersion,resultId:a.work.outcome.id,selected,owner:words[0],text:words[0]+' · '+words[1]+'. '+words[2]+'. '+words[3]+'.',note:a.work.followUp};
 }
-function executionConditionText(condition,consequence) {
-  const clean=(text,word)=>text.trim().replace(new RegExp('^'+word+'(?=\\s|[,:])\\s*[:,]?\\s*','i'),'').replace(/[.,;:]+$/,'').trim();
+// CN06 · The one formatter for a student's If/then statement, used by every renderer.
+// Strips a typed leading "if" or "then" and trailing punctuation, and lowercases an ordinary first word (not an acronym).
+function executionConditionText(condition,consequence,blank='') {
+  const clean=(text,word)=>{
+    const t=String(text??'').trim().replace(new RegExp('^'+word+'(?=\\s|[,:])\\s*[:,]?\\s*','i'),'').replace(/[.,;:]+$/,'').trim();
+    return (/^[A-Z][a-z]+(?![\w-])/.test(t)?t[0].toLowerCase()+t.slice(1):t)||blank;
+  };
   return 'If '+clean(condition,'if')+', then '+clean(consequence,'then')+'.';
 }
 function prototypeRegister(a) {
@@ -5168,7 +5178,7 @@ function consultationEntryFields(state) { const record=chapterOneConsultations(s
 function consultationHistoryView(state) {
   const record=chapterOneConsultations(state);return record?entryConsultationsView({proposedConsultations:record}):'';
 }
-function entryConsultationsView(entry) { const record=entry.proposedConsultations;return record?'<div class="c2-record"><h3>Chapter 1 proposed follow-up</h3><p>These are proposed questions/actions carried with the package, not completed work or authority.</p><ul>'+record.proposed.map(x=>'<li>'+escapePrototype(stakeholderRules.roles.find(r=>r.id===x.role).name+' · '+x.text)+'<br>'+escapePrototype('Original context: '+x.source.stage+' / '+x.source.route+' / '+x.source.scope)+'</li>').join('')+'</ul></div>':''; }
+function entryConsultationsView(entry) { const record=entry.proposedConsultations;return record?'<div class="c2-record"><h3>Chapter 1 proposed follow-up</h3><p>These are proposed questions/actions carried with the package, not completed work or authority.</p><ul>'+record.proposed.map(x=>'<li>'+escapePrototype(stakeholderRules.roles.find(r=>r.id===x.role).name+' · '+x.text)+'</li>').join('')+'</ul></div>':''; }
 function validateEntryConsultations(entry) { if(entry.proposedConsultations===undefined)return;const r=entry.proposedConsultations;requireSaveField(r?.version===stakeholderRules.version);for(const key of ['fromFunding','fromRouting','proposed'])validateConsultationFollowUps(r[key]); }
 function planningLogPanel() { return MilAcqDirector.launch()+MilAcqDirector.log()+legacyPlanningLogPanel()+consultationHistoryView(planning); }
 function fundingPanel() { return MilAcqFiscal.launch()+MilAcqFiscal.history()+legacyFundingPanel()+consultationHistoryView(planning); }
@@ -7600,6 +7610,8 @@ const MilAcqSchool=(()=>{
     get open(){return modal.open},get name(){return state.studentName},
     get label(){return checkpointLabel(state)},
     read,stored,save,
+    // SV02 · A new student on a shared computer starts clean; the previous record is not kept here.
+    forget(){try{localStorage.removeItem(key)}catch{}baseline=undefined;},
     snapshot(){return {game:'MilAcq',scenarioVersion:state.scenarioVersion,version:MilAcqResumePolicy.bundleVersion,
       studentName:state.studentName,activeSlot:'otc',slots:{otc:JSON.stringify(state)}}},
     decode(snapshot,version){
@@ -8365,9 +8377,13 @@ const MilAcqLab=(()=>{
        const verdict=latest.pass?'Target met in sample':'Target missed in sample';
        const explanation=recovery?(c.partial?'Timely notice alone says nothing about restoration.':
          'The update missed the limit by '+(rules.restoredAt-restoreLimit)+' minute. Crew handoff time is separate.'+(latest.missing.length?' Sampled '+rules.case+'. Untested · '+latest.missing.join(', ')+'.':'')):
-         rules.matched+' of '+sample+' matched before correction. '+(c.clauses.length>1?'The separate missing-field probe produced no identifying exception.':'An incomplete input is outside this nominal check.');
+         rules.matched+' of '+sample+' matched before correction. '+(c.clauses.length>1?'The separate missing-field probe produced no identifying exception.':'This check used normal, complete inputs only, so an incomplete input was not tested.');
+       // CN01 · Say whether the prediction held, and why, before the detail.
+       const actual=latest.pass?'pass':'miss';
+       const why=latest.prediction===actual?'Your prediction held. ':latest.prediction==='unknown'?'You asked for more evidence. That is fair: this sample answers only the case it tested. ':
+         'Your prediction didn’t hold. You predicted a '+labels[latest.prediction].toLowerCase()+' and the sample '+(latest.pass?'met':'missed')+' the target. ';
        field+=plot+card('Prediction · '+labels[latest.prediction]+' / '+verdict,latest.clauses.map((v,i)=>v.id+' · '+(latest.rows[i]?'Pass':'Miss')).join('   /   '))+
-         cue(explanation)+(f.results.length>1?'<p>First prediction · '+labels[f.results[0].prediction]+'</p>':'');
+         cue(why+explanation)+(f.results.length>1?'<p>First prediction · '+labels[f.results[0].prediction]+'</p>':'');
        panel='<p>Keep the target for a future test or compare another draft.</p>'+button('plan','Plan the test →',true)+button('again','Predict again');
      }else{
        goal=ready(f)?'Ready for review':'Plan the test';
@@ -9070,7 +9086,7 @@ const MilAcqDirector=(()=>{
    const q=planning.brief;
    if(!q?.submissions.length)return '';
    return detail('Briefing attempts · '+q.submissions.length,q.submissions.map(a=>'<p><b>'+a.guests.map(k=>names[k]).join(' + ')+'</b> · '+
-     studyPathways[a.path].label+'<br>'+context(a).defense[a.answer][1]+'<br>'+(a.request==='route'?'Endorsed for routing':'Returned · authority needed')+'</p>').join(''));
+     studyPathways[a.path].label+'<br>'+context(a).defense[a.answer][1]+'<br>'+(a.request==='route'?'Endorsed for routing':'Returned · You asked for targeted work first, so the requirements authority, portfolio authority and finance have not acted yet')+'</p>').join(''));
  }
  function paint(focus){
    const q=planning.brief,c=context(q),[lead,second]=q.guests;
@@ -9873,7 +9889,7 @@ function mountAdvisor(){
     document.addEventListener('toggle',event=>{
       const surface=event.target;
       if(surface.id==='investigation'||surface.id==='orders-review'||surface.id==='career-record'||surface.id==='feedback-box'||surface.id==='advisor-panel'||surface.tagName!=='DIALOG'||!surface.open||!voice?.stableTransport)return;
-      if(['school','options-dialog','modules-dialog','meeting-planner','resume-load-dialog'].includes(surface.id)){voice.pause();return;}
+      if(['school','options-dialog','modules-dialog','meeting-planner','resume-load-dialog','new-run-dialog','glossary-dialog'].includes(surface.id)){voice.pause();return;}
       if(voice.dialog!==surface){voice.clear();voice.dialog=surface;voice.enhance(surface,surface);}
     },true);
     root.addEventListener?.('pageshow',render);
@@ -10417,8 +10433,8 @@ if(typeof module!=='undefined')module.exports=root.MilAcqListenGate;
 #chapter-two-activity.result-view .interaction-task [data-task-status] { color:#a0e6d1; font-weight:700 }
 #chapter-two-activity.result-view .interaction-task [data-task-status]::before { content:"✓ " / "" }
 #chapter-two-activity.result-view #activity-status { position:absolute; top:0; left:0; width:1px; height:1px; min-height:0; padding:0; margin:-1px; border:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
-/* UI02 · Shared controls. One row: name and chapter, save state, full code, Copy code and Menu. */
-.visually-hidden,#game-tools #resume-online-status,#game-tools #save-status,#game-tools label[for="resume-code"] {
+/* UI02 · Shared controls. One row: name and chapter, save state and Menu; the code is in the Menu (D1). */
+.visually-hidden,#game-tools #resume-online-status,#game-tools #save-status {
   position:absolute !important; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; border:0 }
 #game-tools { flex-wrap:nowrap }
 #game-tools::after { display:none }
@@ -10468,6 +10484,24 @@ if(typeof module!=='undefined')module.exports=root.MilAcqListenGate;
 #chapter-two-activity.result-view .risk-panels>* { align-content:start; justify-content:flex-start; overflow:visible }
 #chapter-two-activity.result-view .risk-panels { align-items:start }
 #chapter-two-activity.result-view .port-plan>aside,#chapter-two-activity.result-view .risk-panels>aside { align-self:stretch }
+/* D1 · The resume code lives in the Menu, above the save actions, with its label in view. */
+#game-tools .game-menu-code label[for="resume-code"] { display:block }
+#game-tools .game-menu-code #copy-resume-code { padding:6px 10px; font-size:13px; border:1px solid #6489a2; border-radius:5px; background:#203f55; color:#eff6ff }
+.game-menu-code { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px; align-items:center }
+.game-menu-code label { grid-column:1 / -1; font-size:12px; color:#d8e7f1 }
+#game-tools .game-menu-code input { width:100%; min-width:0; padding:6px; border-radius:4px; font:12px Consolas,monospace; text-align:center }
+/* CN03 · Terms: a dotted underline opens a one-line definition. */
+abbr.term { text-decoration:underline dotted; text-underline-offset:3px; cursor:help }
+.term-card { margin:0; position:fixed; inset:auto; max-width:320px; padding:10px 12px; border:1px solid #8ad9c0; border-radius:8px;
+  background:#15293a; color:#eef6fb; font:14px/1.4 "Segoe UI",sans-serif; box-shadow:0 10px 30px #000a }
+.term-card strong { display:block; color:#a8ecd6; margin-bottom:4px }
+.term-card p { margin:0 }
+#glossary-dialog { width:min(720px,calc(100vw - 40px)); max-height:min(80vh,760px); overflow:auto; line-height:1.45 }
+.glossary-list { display:grid; grid-template-columns:minmax(120px,max-content) 1fr; gap:8px 16px; margin:12px 0 16px }
+.glossary-list dt { font-weight:700 }
+.glossary-list dt span { font-weight:400; color:#b8cfdd; display:block; font-size:13px }
+.glossary-list dd { margin:0 }
+
 
 </style>
   <script>
@@ -10480,8 +10514,8 @@ function mountGameWindow() {
   if(resume) tools.insertBefore(resume,byId('save-game'));
   byId('game-settings').addEventListener('click',()=>byId('game-options').click());
 
-  // UI02 · One Menu holds saving, settings, fullscreen, keyboard help and Modules.
-  // The bar keeps the name, chapter, save state, full code and Copy code in sight.
+  // UI02 · One Menu holds the resume code, saving, settings, fullscreen, keyboard help and Modules.
+  // The bar keeps the name, chapter and a short save state in sight (PO decision D1, 18 Dec 2026).
   const menuButton=document.createElement('button');
   menuButton.type='button';menuButton.id='game-menu-button';menuButton.className='game-menu-button';
   menuButton.setAttribute('aria-haspopup','true');menuButton.setAttribute('aria-controls','game-menu');menuButton.setAttribute('aria-expanded','false');
@@ -10500,12 +10534,17 @@ function mountGameWindow() {
     item.classList.add('game-menu-item');menu.append(item);
   }
   (copy||byId('game-fullscreen')).after(menuButton,menu);
-  const codeLabel=document.querySelector('label[for="resume-code"]');
-  (codeLabel||copy||menuButton).before(chip);
+  const codeLabel=document.querySelector('label[for="resume-code"]'),codeInput=byId('resume-code');
+  if(codeInput){
+    const code=document.createElement('div');code.className='game-menu-code';
+    code.append(...[codeLabel,codeInput,copy].filter(Boolean));
+    menu.querySelector('[data-menu-status]').after(code);
+  }
+  menuButton.before(chip);
   // Picking an item closes the menu, except a failed retry, which keeps its message in view.
   menu.addEventListener('click',event=>{
     const item=event.target.closest('button');
-    if(item&&item!==online&&menu.matches(':popover-open'))menu.hidePopover();
+    if(item&&item!==online&&item!==copy&&menu.matches(':popover-open'))menu.hidePopover();
   });
   menuButton.addEventListener('click',()=>menu.togglePopover());
   // Escape closes the menu alone and returns focus to it. The game's own Escape handling never sees it.
@@ -10609,6 +10648,112 @@ function mountGameWindow() {
     watch.observe(host,{attributes:true,attributeFilter:['open'],childList:true});
   }
   placeTools();
+}
+
+</script>
+  <script>
+// CN03 · One glossary for the whole game. Plain definitions, written for a new officer.
+// `match` lists the exact words marked on screen (whole words, case as written). Terms without `match` appear only in the Glossary.
+(function(root){
+'use strict';
+const glossary=Object.freeze({version:1,terms:Object.freeze([
+  {id:'spd',term:'SPD',full:'System Program Director',match:['SPD'],text:'The officer who leads the program office and answers for its cost, schedule and performance.'},
+  {id:'pae',term:'PAE',full:'Portfolio Acquisition Executive',match:['PAE'],text:'The senior official who authorizes, funds and oversees a portfolio of related programs. Your program reports to the PAE.'},
+  {id:'peo',term:'PEO',full:'Program Executive Officer',match:['PEO'],text:'The senior official who oversees a group of related program offices. In this game that role belongs to the PAE.'},
+  {id:'pom',term:'POM',full:'Program Objective Memorandum',match:['POM'],text:'The service’s five-year funding plan, built each year. It asks for future money; it does not release money you can spend this year.'},
+  {id:'ppbe',term:'PPBE',full:'Planning, Programming, Budgeting and Execution',match:['PPBE'],text:'The yearly Department of Defense process that turns strategy into funded programs: plan, build the POM, pass the budget, then spend it.'},
+  {id:'mta',term:'MTA',full:'Middle Tier of Acquisition',match:['MTA','Middle Tier'],text:'A faster pathway for rapid prototyping or rapid fielding, meant to deliver a working capability within about five years.'},
+  {id:'mission-delta',term:'Mission Delta',match:['Mission Delta'],text:'The Space Force unit that operates a mission. It explains the operational gap and validates what the crew needs.'},
+  {id:'system-delta',term:'System Delta',match:['System Delta'],text:'The Space Force unit that turns a validated need into a capability: acquisition planning, cost and schedule, and sustainment.'},
+  {id:'requirements-authority',term:'Requirements authority',match:['Requirements authority','requirements authority'],text:'The office that approves a requirement as a real, validated need. It acts on your draft; it does not fund it.'},
+  {id:'portfolio-authority',term:'Portfolio authority',match:['Portfolio authority','portfolio authority','portfolio decision authority'],text:'The official who decides whether to authorize the effort and its scope. Authorization comes before money can be released.'},
+  {id:'ov1',term:'OV-1',full:'Operational view',match:['OV-1'],text:'A one-page picture of how a system is used: who sends what to whom, and what support and authority the operation depends on.'},
+  {id:'rio',term:'RIO',full:'Risks, issues and opportunities',match:['RIO'],text:'A risk could hurt the program, an issue already has, and an opportunity could help. Each gets an owner and a trigger to look again.'},
+  {id:'trd',term:'TRD',full:'Technical requirements document',match:['TRD'],text:'The document that states what the system must do, in measurable terms, and how each requirement will be verified.'},
+  {id:'threshold',term:'Threshold and objective',match:['threshold'],text:'The threshold is the minimum acceptable value. The objective is the better value you would like. Meeting the threshold is required.'},
+  {id:'nominal',term:'Nominal',match:['nominal'],text:'Under normal, expected conditions. A nominal check does not test unusual loads, failures or interruptions.'},
+  {id:'analogy',term:'Analogy estimate',match:['analogy'],text:'A cost estimate scaled from a similar system that has already been built. Quick, but only as good as the comparison.'},
+  {id:'buildup',term:'Build-up estimate',match:['build-up'],text:'A cost estimate added up from the detailed pieces of work. Slower, but it shows where the money goes.'},
+  {id:'om',term:'O&M',full:'Operation and Maintenance',match:['O&M'],text:'Money for running and sustaining what already exists. Generally available to obligate for one year.'},
+  {id:'rdte',term:'RDT&E',full:'Research, Development, Test and Evaluation',match:['RDT&E'],text:'Money for developing and testing new capability. Generally available to obligate for two years.'},
+  {id:'procurement',term:'Procurement',text:'Money for buying production items. Generally available to obligate for three years.'},
+  {id:'fy',term:'FY',full:'Fiscal year',match:['FY1','FY2','FY3','FY4','FY5'],text:'The government’s budget year, October 1 to September 30. FY1 is the first year of your plan; FY5 is the fifth.'},
+  {id:'release',term:'Release',text:'Making funds available for the program to use. Released money is not yet committed to anyone.'},
+  {id:'obligation',term:'Obligation',match:['obligated','obligation'],text:'A binding commitment to pay, such as a signed contract or order. Only the Contracting Officer can obligate funds.'},
+  {id:'expenditure',term:'Expenditure',text:'The actual payment of money, which usually trails the obligation by weeks or months.'},
+  {id:'cdrl',term:'CDRL',full:'Contract Data Requirements List',match:['CDRL'],text:'The list of reports and data a contractor must deliver, with due dates.'},
+  {id:'otc',term:'OTC',full:'Officer Training Course',match:['OTC'],text:'The ungraded practice course at the start of the game.'},
+  {id:'setc',term:'SETC',full:'Space Education and Training Center',match:['SETC'],text:'Where officer training happens in Chapter 0.'}
+])});
+root.MilAcqGlossary=glossary;
+if(typeof module!=='undefined')module.exports=glossary;
+})(globalThis);
+
+</script>
+  <script>
+// CN03 · Marks game terms with a dotted underline that opens a one-line definition, and lists them all in a Glossary.
+// Reads terms.js; the words on screen are wrapped, never changed, so text, voice matching and saves read the same.
+function mountGlossary({document=globalThis.document,menu=null}={}){
+  const data=globalThis.MilAcqGlossary;if(!data)return null;
+  const byId=new Map(data.terms.map(t=>[t.id,t]));
+  const words=data.terms.flatMap(t=>(t.match||[]).map(w=>[w,t.id])).sort((a,b)=>b[0].length-a[0].length);
+  const lookup=new Map(words);
+  const pattern=new RegExp('(?<![\\w&-])('+words.map(([w])=>w.replace(/[.*+?^${}()|[\]\\&]/g,'\\$&')).join('|')+')(?![\\w&-])','g');
+  const probe=new RegExp(pattern.source);
+  const skip='button,a,label,summary,select,option,textarea,input,svg,script,style,code,abbr.term,[contenteditable],.term-card,h1,h2';
+  const areas='#dialog-text,#activity-body,#board-page,#otc-stage aside,#otc-stage .otc-terminal,#investigation,#stakeholder-dialog,#returned-dialog,#chapter-completion';
+  const describe=t=>(t.full?t.full+'. ':'')+t.text;
+
+  const card=document.createElement('div');card.id='term-card';card.className='term-card';card.setAttribute('popover','auto');card.setAttribute('role','note');
+  document.body.append(card);
+  function show(abbr){
+    const t=byId.get(abbr.dataset.term);if(!t)return;
+    card.innerHTML='';const h=document.createElement('strong');h.textContent=t.term+(t.full?' · '+t.full:'');
+    const p=document.createElement('p');p.textContent=t.text;card.append(h,p);
+    const host=abbr.closest('dialog[open]')||document.body;if(card.parentNode!==host)host.append(card);
+    card.showPopover?.();
+    const r=abbr.getBoundingClientRect(),w=card.offsetWidth,h2=card.offsetHeight;
+    card.style.left=Math.max(8,Math.min(innerWidth-w-8,r.left))+'px';
+    card.style.top=(r.bottom+h2+8<innerHeight?r.bottom+6:Math.max(8,r.top-h2-6))+'px';
+  }
+  document.addEventListener('click',e=>{const abbr=e.target.closest?.('abbr.term');if(abbr){e.preventDefault();show(abbr);}},true);
+
+  function mark(root){
+    const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>!n.nodeValue.trim()||n.parentElement?.closest(skip)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+    const nodes=[];for(let n=walker.nextNode();n;n=walker.nextNode())if(probe.test(n.nodeValue))nodes.push(n);
+    for(const node of nodes){
+      const text=node.nodeValue,frag=document.createDocumentFragment();let at=0;
+      text.replace(pattern,(word,_,index)=>{
+        frag.append(text.slice(at,index));
+        const t=byId.get(lookup.get(word)),abbr=document.createElement('abbr');
+        abbr.className='term';abbr.dataset.term=t.id;abbr.title=describe(t);abbr.textContent=word;frag.append(abbr);
+        at=index+word.length;return word;
+      });
+      frag.append(text.slice(at));node.replaceWith(frag);
+    }
+  }
+  let queued=false;
+  function sweep(){queued=false;for(const area of document.querySelectorAll(areas))mark(area);}
+  new MutationObserver(records=>{
+    if(queued||records.every(r=>r.target.closest?.('abbr.term,.term-card')||r.target.parentElement?.closest?.('abbr.term,.term-card')))return;
+    queued=true;requestAnimationFrame(sweep);
+  }).observe(document.body,{subtree:true,childList:true,characterData:true});
+  sweep();
+
+  // The Glossary lists every term, for keyboard and screen-reader users too.
+  const dialog=document.createElement('dialog');dialog.id='glossary-dialog';dialog.className='menu-dialog';dialog.setAttribute('aria-labelledby','glossary-title');
+  const list=[...data.terms].sort((a,b)=>a.term.localeCompare(b.term)).map(t=>'<dt>'+esc(t.term)+(t.full?' <span>· '+esc(t.full)+'</span>':'')+'</dt><dd>'+esc(t.text)+'</dd>').join('');
+  dialog.innerHTML='<h2 id="glossary-title" tabindex="-1">Glossary</h2><dl class="glossary-list">'+list+'</dl><button type="button" class="title-choice" id="close-glossary">Close</button>';
+  document.body.append(dialog);
+  dialog.querySelector('#close-glossary').addEventListener('click',()=>dialog.close());
+  function open(){dialog.showModal();dialog.querySelector('#glossary-title').focus();}
+  if(menu){
+    const item=document.createElement('button');item.type='button';item.id='game-glossary';item.className='game-menu-item';item.textContent='Glossary';
+    item.addEventListener('click',open);
+    const help=menu.querySelector('#game-keyboard-help');(help||menu.lastElementChild).before(item);
+  }
+  function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);}
+  return {open,mark,dialog};
 }
 
 </script>
@@ -12802,6 +12947,11 @@ function mountFeedback(){
     function studyMoney(thousands) {
       return dollars.format(thousands * 1000);
     }
+    // CN06 · The article as the amount is read aloud: "an $8,000,000", "an $11,000", "a $690,000".
+    function articleMoney(thousands) {
+      const text = studyMoney(thousands), lead = text.replace(/^\$/, "").split(",")[0];
+      return (/^8/.test(lead) || lead === "11" || lead === "18" ? "an " : "a ") + text;
+    }
 
     function studyEstimate(optionKey, methodKey, requirementId) {
       const option = studyOptions[optionKey];
@@ -12910,7 +13060,7 @@ function mountFeedback(){
       if (option === "current") return "Keep the current service and track the unmet need. The package carries no request for new prototype work. Verification of the draft remains open for a later scope and funding decision.";
       if (scope === "study") {
         const { request } = studyProposal(option, method, requirementId, scope);
-        return "Route a " + studyMoney(request) + " FY1 lab feasibility request. Added service and operational testing stay open for a later decision.";
+        return "Route " + articleMoney(request) + " FY1 lab feasibility request. Added service and operational testing stay open for a later decision.";
       }
       const target = option === "reuse" ? "provider access and integration" : "spacecraft development and ground integration";
       const { request, shortfall } = studyProposal(option, method, requirementId, scope);
@@ -14416,7 +14566,7 @@ function mountFeedback(){
           const owner=initial.saved.studentName;
           if(!owner || owner!==MilAcqSchool.name || initial.saved.planning?.personnel?.run!==personnel.run){
             showTitleMenu();
-            menuStatus.textContent="Training saved separately. This browser has "+(owner?owner+"’s":"an existing")+" campaign. Load your own campaign code or use Modules.";
+            menuStatus.textContent="Training is saved. This computer holds another campaign. Load yours with your resume code, or start a new run.";
             return;
           }
           return openRun("campaign");
@@ -14617,6 +14767,9 @@ function mountFeedback(){
       resetCampaignButton.hidden = !campaign.saved && !campaign.error;
       titleResumeSlot = "campaign";
       const prototypeError = prototypeModuleStatus(campaignDone, Boolean(campaign.saved));
+      // SV02 · With a run saved here, the name box offers its own Start a new run.
+      const startNewRun = document.getElementById("start-new-run");
+      if (startNewRun) startNewRun.hidden = !newGameButton.hidden;
       returnedReplayModules();
       const error = [campaign, replay, ground].find(run => run.error)?.error ?? prototypeError;
       menuStatus.textContent = error ?? (campaign.accessible ? "" : storageUnavailable);
@@ -14956,10 +15109,12 @@ function mountFeedback(){
     });
     document.querySelector("#open-modules").addEventListener("click", showModuleMenu);
     document.querySelector("#game-options").addEventListener("click", () => optionsDialog.showModal());
-    newGameButton.addEventListener("click", () => startCampaign());
+    newGameButton.addEventListener("click", () => { if (nameReady()) startCampaign(); });
     document.getElementById("revisit-otc").addEventListener("click",()=>{
-      const saved=MilAcqSchool.read(scenarioVersion);
-      const name=resumeCodes.nameInput.value.trim()||readRun("campaign").saved?.studentName||"Student";
+      const saved=MilAcqSchool.read(scenarioVersion),typed=resumeCodes.nameInput.value.trim(),owner=readRun("campaign").saved?.studentName;
+      // SV02 · A different name means a different student: offer a new run, never someone else's campaign.
+      if(typed&&owner&&typed!==owner&&typed!==saved?.studentName)return askNewRun();
+      const name=typed||owner||"Student";
       startCampaign(false,saved||MilAcqSchool.fresh(name,scenarioVersion));
     });
     resumeButton.addEventListener("click", () => openRun(titleResumeSlot));
@@ -17200,7 +17355,7 @@ function mountFeedback(){
     // asks about every other card. Reuse lines are the approved storyboard's; satellite and current follow the approved owner table.
     const prototypeOwnerRoles = {
       co: ["Contracting Officer", "Holds provider and vendor terms"], tl: ["Test Lead", "Plans checks and reports results"],
-      el: ["Engineering Lead", "Owns the spacecraft design and its qualification"], gno: ["Ground-Network Owner", "Hosts the interface and its fixtures"],
+      el: ["Engineering Lead", "Owns the system design and its qualification"], gno: ["Ground-Network Owner", "Hosts the interface and its fixtures"],
       ops: ["Ops Lead", "Runs the duty shift and its roster"], ro: ["Receiving Operator", "Works the console on shift"]
     };
     const prototypeOwnerDecks = {
@@ -17458,6 +17613,8 @@ function mountFeedback(){
       return prototypeMapCanonical({likelihood:r.likelihood??null,consequence:r.consequence??null,why:r.why??"",statement:id==="lead"?[a.triage.draft?.condition??a.triage.condition,a.triage.draft?.consequence??a.triage.consequence]:[],evidence:c.evidence,interpretationId:c.interpretationId,uncertainty:c.uncertainty,followUp:c.followUp});
     }
     function calibrationChecked(a,id) {return calibrationRating(a,id).calibration.checkToken===calibrationSignature(a,id);}
+    function calibrationSourceTitle(pack,id){return pack.records.find(source=>source.id===id)?.title??id;}
+    function calibrationAxisName(axis){return axis==="likelihood"?"Likelihood":"Consequence";}
     function calibrationAssess(a,id) {
       const pack=calibrationCase(a),cfg=pack.risks[id],r=calibrationRating(a,id),c=r.calibration,stage=id==="lead"?"rate0":"rate1",errors=[];
       const add=(key,text,view="judge")=>errors.push({stage,field:"ratings."+id+".calibration."+key,text,focus:key.startsWith("evidence.")?"cal-view|"+id+"|"+view:"triage.draft.ratings."+id+".calibration."+key});
@@ -17475,9 +17632,18 @@ function mountFeedback(){
       const complete=!errors.length&&validCell&&Boolean(r.why?.trim())&&r.why.length<=pack.limits.writing;
       if(band){if(!band.likelihood.includes(r.likelihood))feedback.push(cfg.feedback.likelihoodMismatch);if(!band.consequence.includes(r.consequence))feedback.push(cfg.feedback.consequenceMismatch);
         if(!band.likelihood.includes(r.likelihood)||!band.consequence.includes(r.consequence))feedback.push(cfg.feedback.interpretationMismatch);
-        if(!["likelihood","consequence"].every(axis=>band[axis==="likelihood"?"requiredLikelihood":"requiredConsequence"].every(source=>c.evidence[axis].includes(source))))feedback.push("Link every required basis and conditional SME estimate for this interpretation. "+cfg.feedback.wrongAxis);
+        // CN01 · Name the missing source and the rating it belongs to, not the rule.
+        for(const axis of ["likelihood","consequence"])for(const source of band[axis==="likelihood"?"requiredLikelihood":"requiredConsequence"])
+          if(!c.evidence[axis].includes(source))feedback.push("This reading also needs “"+calibrationSourceTitle(pack,source)+"” linked to "+calibrationAxisName(axis)+".");
       }
-      if(["likelihood","consequence"].some(axis=>c.evidence[axis].some(source=>!cfg[axis+"Evidence"].includes(source))))feedback.push(cfg.feedback.wrongAxis);
+      // CN01 · A source on the wrong rating says which rating it belongs to.
+      for(const axis of ["likelihood","consequence"])for(const source of c.evidence[axis]){
+        if(cfg[axis+"Evidence"].includes(source))continue;
+        const other=axis==="likelihood"?"consequence":"likelihood",title=calibrationSourceTitle(pack,source);
+        feedback.push(cfg[other+"Evidence"].includes(source)
+          ?"You linked “"+title+"” to "+calibrationAxisName(axis)+", but it speaks to "+calibrationAxisName(other)+". Move it to "+calibrationAxisName(other)+"."
+          :"“"+title+"” doesn’t support either rating for this risk. Remove it, then attach a source that does.");
+      }
       if(!follow)feedback.push(cfg.feedback.missingFollowUp);
       const supported=complete&&!!band&&!feedback.length;
       return {complete,supported,errors,feedback:supported?[band.feedback]:feedback.length?feedback:["Complete the required fields and inspect the evidence before relying on this judgment."],prose:"Your exact explanation and personal note remain for instructor review."};
@@ -18192,8 +18358,8 @@ function mountFeedback(){
         get beats() {
           const attempt = activePrototypeAttempt();
           const turns = returnedActivityIntroduction(attempt,key) ?? (key === "brief" && hasPaeJudgment(attempt) ? [["Senior PM", "Give me the decision you recommend and the records behind it. Inspect the team’s positions if that helps; we will keep your request separate from the PAE’s decision."]] : key === "funding" && attempt.funding.review ? [
-            ["Senior PM", "Your SPD-endorsed " + prototypeRouteLabel(attempt) + " package arrived. At Week 0 the PAE authorized only " + prototypeAuthorizedWork(attempt) + " Review the proposal against the competing work before the separate funds decision."],
-            ["Financial Manager", "This POM proposal review uses a " + studyMoney(prototypeProposalScenarios[attempt.funding.review.scenarioVersion].target) + " FY1 planning target. Compare the unchanged request, a different estimate basis, or a narrower scope where available. The target is not spendable money."]
+            ["Senior PM", "Your SPD-endorsed " + prototypeRouteLabel(attempt) + " package arrived. At Week 0 the PAE authorized only " + prototypeAuthorizedWork(attempt).replace(/^A /, "a ") + " Review the proposal against the competing work before the separate funds decision."],
+            ["Financial Manager", "This POM proposal review uses " + articleMoney(prototypeProposalScenarios[attempt.funding.review.scenarioVersion].target) + " FY1 planning target. Compare the unchanged request, a different estimate basis, or a narrower scope where available. The target is not spendable money."]
           ] : key === "work" ? prototypeWorkDialogue(attempt) : beats);
           return turns.map(([speaker, text]) => ({ speaker, text }));
         },
@@ -20169,7 +20335,61 @@ function mountFeedback(){
       getSnapshot:resumeSnapshot,validate:validateResumeSnapshot,label:resumeCheckpointLabel,
       currentSignature:resumeLocalSignature,restore:restoreResumeSnapshot,flush:()=>saveGame(),pauseMovement:()=>held.clear()
     });
+    // SV02 · One student, one run on a shared computer. The name box is a form, so Enter starts the run.
+    // With a run already saved here, starting a new one asks first and never shows the other student's name.
+    const newRunDialog = document.createElement("dialog");
+    function nameReady() {
+      if (!resumeCodes || resumeCodes.nameInput.value.trim() || MilAcqSchool.read(scenarioVersion)) return true;
+      menuStatus.textContent = "Type your name to start.";
+      resumeCodes.nameInput.focus();
+      return false;
+    }
+    function localRunPresent() {
+      return Object.keys(runKeys).some(slot => readRun(slot).source != null) || MilAcqSchool.stored() != null;
+    }
+    function forgetLocalRuns() {
+      try { for (const key of [...Object.values(runKeys), legacySaveKey]) localStorage.removeItem(key); } catch {}
+      MilAcqSchool.forget();
+      sessionCheckpoints.clear(); sessionCheckpointBases.clear(); interactionConflicts.clear(); interactionConflictBases.clear();
+    }
+    function askNewRun() {
+      const name = resumeCodes.nameInput.value.trim();
+      if (!name) { nameReady(); return; }
+      if (!localRunPresent()) { startCampaign(); return; }
+      newRunDialog.querySelector("#new-run-heading").textContent = "Start a new run as " + name + "?";
+      newRunDialog.showModal();
+      newRunDialog.querySelector("#keep-saved-run").focus();
+    }
+    if (resumeCodes) {
+      const label = resumeCodes.nameInput.closest("label"), form = document.createElement("form");
+      form.id = "new-run-form"; form.className = "new-run-form";
+      label.before(form); form.append(label);
+      const start = document.createElement("button");
+      start.type = "submit"; start.id = "start-new-run"; start.className = "title-choice"; start.textContent = "Start a new run";
+      form.append(start);
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+        if (readRun("campaign").saved || readRun(chapterTwo.campaign).saved || readRun(chapterTwo.assigned).saved) askNewRun();
+        else if (nameReady()) startCampaign();
+      });
+      newRunDialog.id = "new-run-dialog"; newRunDialog.className = "menu-dialog";
+      newRunDialog.setAttribute("aria-labelledby", "new-run-heading");
+      newRunDialog.innerHTML = '<h2 id="new-run-heading"></h2><p>This computer keeps one run at a time. Starting replaces the run saved here.</p>' +
+        '<p>If the saved run isn’t yours, its owner can load it again with the resume code they kept.</p>' +
+        '<div class="menu-actions"><button type="button" class="title-choice primary" id="confirm-new-run">Start my new run</button>' +
+        '<button type="button" class="title-choice" id="keep-saved-run">Keep the saved run</button></div>';
+      document.body.append(newRunDialog);
+      newRunDialog.querySelector("#keep-saved-run").addEventListener("click", () => newRunDialog.close());
+      newRunDialog.querySelector("#confirm-new-run").addEventListener("click", () => {
+        newRunDialog.close();
+        forgetLocalRuns();
+        studentName = resumeCodes.nameInput.value.trim();
+        menuStatus.textContent = "";
+        startCampaign(true);
+      });
+    }
     mountGameWindow();
+    const glossary = mountGlossary({ document, menu: document.getElementById("game-menu") });
     drawOffice();
     showTitleMenu();
     requestAnimationFrame(frame);

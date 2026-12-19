@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261218-ui02
-  ARCHIVE_SHA256: 45297c7f9b51b267c46d8bbd82bb074e620f9b909b8d1ffd5150ef1ef17ab06b
+  RELEASE_TAG: preview-20261218-money01
+  ARCHIVE_SHA256: a68517a80e1ee7f3fef141b8bf913a5ecd0b0c89b6e98de6a2a57cfb1682004b
 jobs:
   deploy:
     runs-on: ubuntu-latest
