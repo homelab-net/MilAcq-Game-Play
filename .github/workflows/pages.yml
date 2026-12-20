@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261220-card-narration
-  ARCHIVE_SHA256: 6730a093092de5632b1b17a4b9ee39d44e5bfcbf64b8eb47c22f142fb5c68279
+  RELEASE_TAG: preview-20261220-key02
+  ARCHIVE_SHA256: a09de564300a0a25f6c3d789204cd0fa26efadba12bc77ca01f3b3119206c73e
 jobs:
   deploy:
     runs-on: ubuntu-latest
