@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261221-voice-cleanup
-  ARCHIVE_SHA256: 2f94fd758ee925ea919ead519468f3e7035b72731ee805414b09d436c3b607d2
+  RELEASE_TAG: preview-20261221-first-shift
+  ARCHIVE_SHA256: 1b62f648873fb9e570255d5d66b329fc9edc701e57c5ec8e0f86da9cfa9a17bd
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -31,7 +31,7 @@ jobs:
           assert hashlib.sha256(archive.read_bytes()).hexdigest() == os.environ['ARCHIVE_SHA256'], 'Archive hash mismatch'
           with zipfile.ZipFile(archive) as z:
               names = z.namelist()
-              assert len(names) == len(set(names)) == 615, 'Unexpected artifact count'
+              assert len(names) == len(set(names)) == 612, 'Unexpected artifact count'
               assert 'index.html' in names
               for info in z.infolist():
                   assert info.filename == 'index.html' or re.fullmatch(r'audio/[A-Za-z0-9_-]+\.opus', info.filename), 'Unexpected artifact path'
