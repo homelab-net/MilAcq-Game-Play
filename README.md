@@ -9,4 +9,6 @@ The player loads each of its 611 compressed recordings on demand. The player ret
 
 In Chapter 1.1, follow a simulated satellite report to the ground crew. Choose whether to study manual checks or the interruption first. Ask the team what a delivery test can show and who can authorize restarting reports. The meeting is optional. Open the saved test access note directly from the conversation. Revised operator and meeting lines are text only.
 
+In Chapter 1.3, pin an estimate to compare it with your draft. Review shows the draft and the amount you would request. Ask the operator about dates or Contracting about acceptance before choosing. The director reviews your proposal in 1.4.
+
 The game includes distance-synchronized walking, faster NPC patrols, cached artwork and anonymous resume codes. Students enter a name, keep the code shown at the top of the game, and use Load with a resume code to resume the exact saved checkpoint on another device. No player account is needed. The game is hosted on Pages; issued codes use private storage. Keep codes private if you do not want others to load your run. Some revised dialogue remains text-only while narration rework is pending.
