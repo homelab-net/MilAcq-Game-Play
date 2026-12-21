@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261221-voice-scan
-  ARCHIVE_SHA256: 5edf5684e69c42e21c7d8c6f1fdbac94452d6636ed9302d1b6fdda366c290e2f
+  RELEASE_TAG: preview-20261221-school
+  ARCHIVE_SHA256: c8c72fa781925a3bca272660e5452f1ba3bc2467b352e16f807836c6ee0f0e0d
 jobs:
   deploy:
     runs-on: ubuntu-latest
