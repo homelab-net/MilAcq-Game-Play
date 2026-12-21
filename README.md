@@ -4,8 +4,9 @@ Play without an account: https://homelab-net.github.io/MilAcq-Game-Play/
 
 This repository holds the player page and deployment workflow. Development documents and history are maintained in the separate private MilAcq-Game repository.
 
-The player loads each of its 611 compressed recordings on demand. The player retains narration for the first report, Chapter 1 recommendations and estimates, Chapter 2 decisions and optional ground practice. Use the voice controls to mute, pause or replay a line. Text remains available with sound off.
+The player loads each of its 610 compressed recordings on demand. The player retains narration for the first report, Chapter 1 recommendations and estimates, Chapter 2 decisions and optional ground practice. Use the voice controls to mute, pause or replay a line. Text remains available with sound off.
 
+You arrive as Deputy Program Manager. Go straight to the Briefing Room or choose Walk there myself. Chapter plan shows the four steps ahead. The arrival card is text only. The director's welcome plays on request.
 
 In Chapter 1.1, follow a simulated satellite report to the ground crew. Go straight to the operator, open the Program Board or explore the office. Choose Briefing & audio to hear the welcome or Office controls for movement help. Choose whether to study manual checks or the interruption first. Ask the team what a delivery test can show and who can authorize restarting reports. The meeting is optional. Open the saved test access note directly from the conversation. Revised operator and meeting lines are text only. You can choose immediately. Listen will appear for a meeting exchange when all its recordings are available and sound is on.
 
