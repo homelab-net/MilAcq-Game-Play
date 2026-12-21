@@ -9,7 +9,7 @@ The player loads each of its 611 compressed recordings on demand. The player ret
 
 In Chapter 1.1, follow a simulated satellite report to the ground crew. Go straight to the operator, open the Program Board or explore the office. Choose Briefing & audio to hear the welcome or Office controls for movement help. Choose whether to study manual checks or the interruption first. Ask the team what a delivery test can show and who can authorize restarting reports. The meeting is optional. Open the saved test access note directly from the conversation. Revised operator and meeting lines are text only.
 
-In Chapter 1.3, pin an estimate to compare it with your draft. Review shows the draft and the amount you would request. Ask the operator about dates or Contracting about acceptance before choosing. The director reviews your proposal in 1.4.
+In Chapter 1.3, pin an estimate to compare it with your draft. If your conversation plan and comparison differ, open either one without losing the other. Recording one plan replaces the other draft. Ask the operator about dates or Contracting about acceptance before choosing. The director reviews your proposal in 1.4.
 
 In Chapter 1.3, ask the optional Finance team what a full plan or a lab study would tell the crew. Keep a suggested task with its estimate, return to your comparison, or skip the meeting. Hear prices again on demand.
 
