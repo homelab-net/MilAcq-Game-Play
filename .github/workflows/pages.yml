@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261221-finance-plans
-  ARCHIVE_SHA256: 2abaf0eb17083ea2c09baf715335eb8e2e66677c15b2fd6a6dd7801b540679a3
+  RELEASE_TAG: preview-20261221-meeting-controls
+  ARCHIVE_SHA256: 96499f57c41eb8ec999443a1e8f133b1f2549daa4be03931748fe21c6f85da9f
 jobs:
   deploy:
     runs-on: ubuntu-latest
