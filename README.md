@@ -4,7 +4,7 @@ Play without an account: https://homelab-net.github.io/MilAcq-Game-Play/
 
 This repository holds the player page and deployment workflow. Development documents and history are maintained in the separate private MilAcq-Game repository.
 
-The player loads each of its 610 compressed recordings on demand. The player retains narration for the first report, Chapter 1 recommendations and estimates, Chapter 2 decisions and optional ground practice. Use the voice controls to mute, pause or replay a line. Text remains available with sound off.
+The player loads each of its 609 compressed recordings on demand. The player retains narration for the first report, Chapter 1 recommendations and estimates, Chapter 2 decisions and optional ground practice. Use the voice controls to mute, pause or replay a line. Text remains available with sound off.
 
 You arrive as Deputy Program Manager. Go straight to the Briefing Room or choose Walk there myself. Chapter plan shows the four steps ahead. The arrival card is text only. The director's welcome plays on request.
 
@@ -13,5 +13,7 @@ In Chapter 1.1, follow a simulated satellite report to the ground crew. Go strai
 In Chapter 1.3, pin an estimate to compare it with your draft. If your conversation plan and comparison differ, open either one without losing the other. Recording one plan replaces the other draft. Ask the operator about dates or Contracting about acceptance before choosing. The director reviews your proposal in 1.4.
 
 In Chapter 1.3, ask the optional Finance team what a full plan or a lab study would tell the crew. Keep a suggested task with its estimate, return to your comparison, or skip the meeting. Hear prices again on demand.
+
+In Chapter 2, check the proposal your director sent forward or start with the supplied satellite study. Review the first-year increase and planning limit, then go to Finance & Contracts. Planning a request does not release funds. The opening card is text only.
 
 The game includes distance-synchronized walking, faster NPC patrols, cached artwork and anonymous resume codes. Students enter a name, keep the code shown at the top of the game, and use Load with a resume code to resume the exact saved checkpoint on another device. No player account is needed. The game is hosted on Pages; issued codes use private storage. Keep codes private if you do not want others to load your run. Some revised dialogue remains text-only while narration rework is pending.
