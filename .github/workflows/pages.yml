@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261221-plan-the-check
-  ARCHIVE_SHA256: 6f5bd9f2ef1e4756584eba26de9501f296673a23f47bdf28a1ef040c5bc03c66
+  RELEASE_TAG: preview-20261221-read-the-record
+  ARCHIVE_SHA256: 2cbc3c56239a35af49fbf8d6c128e0756b4a58c2a00531deff3e38d02de1ad98
 jobs:
   deploy:
     runs-on: ubuntu-latest
