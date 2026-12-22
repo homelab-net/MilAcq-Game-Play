@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: preview-20261221-meeting-openers
-  ARCHIVE_SHA256: 764c85b5147f1a2f410d1b7bf96a06f1cd1d3eff8a7384a23ee01169ee30e233
+  RELEASE_TAG: preview-20261221-chapter-two-context
+  ARCHIVE_SHA256: a82531e8911bd5d32b7ad94aecf32396d35532408203418f19faba74903059b3
 jobs:
   deploy:
     runs-on: ubuntu-latest
