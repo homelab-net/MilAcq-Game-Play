@@ -41,6 +41,8 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      - name: Allow GitHub Pages to index the verified artifact
+        run: sleep 30
       - name: Publish the public player page
         id: deployment
         uses: actions/deploy-pages@v4
