@@ -9,8 +9,8 @@ concurrency:
   group: pages
   cancel-in-progress: false
 env:
-  RELEASE_TAG: chapters-0-3-90ba425f
-  ARCHIVE_SHA256: 98e2b1430bbb7da9fef25ba3f0ddc704c03712b1576cdb4e34f96143a9ee1900
+  RELEASE_TAG: chapters-0-3-feb71a8a
+  ARCHIVE_SHA256: b4fe36e3a2b31ad7a0c9a308a7a806a313c5ffd87ea64803083713e0e792538f
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -31,10 +31,10 @@ jobs:
           assert hashlib.sha256(archive.read_bytes()).hexdigest() == os.environ['ARCHIVE_SHA256'], 'Archive hash mismatch'
           with zipfile.ZipFile(archive) as z:
               names = z.namelist()
-              assert len(names) == len(set(names)) == 610, 'Unexpected artifact count'
+              assert len(names) == len(set(names)) == 611, 'Unexpected artifact count'
               assert 'index.html' in names
               for info in z.infolist():
-                  assert info.filename == 'index.html' or re.fullmatch(r'audio/[A-Za-z0-9_-]+\.opus', info.filename), 'Unexpected artifact path'
+                  assert info.filename == 'index.html' or re.fullmatch(r'after-title-[0-9a-f]{16}\.js', info.filename) or re.fullmatch(r'audio/[A-Za-z0-9_-]+\.opus', info.filename), 'Unexpected artifact path'
                   assert not stat.S_ISLNK(info.external_attr >> 16), 'Symlink is forbidden'
               z.extractall('site')
           PY

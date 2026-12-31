@@ -1,25 +1,15 @@
 # MilAcq public player
 
-Play without an account: https://homelab-net.github.io/MilAcq-Game-Play/
+**Play without an account: https://homelab-net.github.io/MilAcq-Game-Play/**
 
-This repository holds the player page and deployment workflow. Development documents and history are maintained in the separate private MilAcq-Game repository.
+MilAcq is a training game for new Space Force officers taking a first Government acquisitions course. You lead a small team that buys, tests and launches a missile warning satellite. The people, prices and dates are made up.
 
-The player loads each of its 609 compressed recordings on demand. The player retains narration for the first report, Chapter 1 recommendations and estimates, Chapter 2 decisions and optional ground practice. Use the voice controls to mute, pause or replay a line. Text remains available with sound off.
+**What's here:** Chapter 0, a short trial week at school, and Chapters 1 to 3. This repository only holds the page and the workflow that publishes it.
 
-You arrive as Deputy Program Manager. Go straight to the Briefing Room or choose Walk there myself. Chapter plan shows the four steps ahead. The arrival card is text only. The director's welcome plays on request.
+**Playing:** a mouse or a keyboard works. Walk with the arrow keys or WASD, or click where you want to go. It's made for a desktop or laptop screen of at least 1024 by 640.
 
-In Chapter 1.1, follow a simulated satellite report to the ground crew. Go straight to the operator, open the Program Board or explore the office. Choose Briefing & audio to hear the welcome or Office controls for movement help. Choose whether to study manual checks or the interruption first. Before you record your recommendation, check the crew’s need, the evidence you picked and what will wait. You can still revise it. The recorded need appears beside the drafts in 1.2. Ask the team what a delivery test can show and who can authorize restarting reports. The meeting is optional. Open the saved test access note directly from the conversation. Revised operator and meeting lines are text only. You can choose immediately. Listen will appear for a meeting exchange when all its recordings are available and sound is on.
+**Saving:** the game saves in your browser. For another computer, open the menu and copy your code after the game says it saved online. Use Load to open it there. Keep the code private, because anyone who has it can load that save. Online saves can expire after 14 days without use. Your browser's copy stays.
 
-In Chapter 1.2, choose **Try a draft in the lab** while the operator speaks, or wait for the numbered replies. Use simulated reports to compare drafts. Practice predictions leave your recorded requirement alone. Choose a verification method and include both system owners before recording a draft.
+**Sound:** some lines have recordings and the rest are text. You can play the whole game with sound off.
 
-In Chapter 1.3, pin an estimate to compare it with your draft. In Ask the team, select Test Lead and “What would settle it?” to see a proposed check for your requirement. If you keep the current service, ask Finance the same question to see a handoff example. No drill is booked. If your conversation plan and comparison differ, open either one without losing the other. Recording one plan replaces the other draft. Ask the operator about dates or Contracting about acceptance before choosing. The director reviews your proposal in 1.4.
-
-In Chapter 1.3, ask the optional Finance team what a full plan or a lab study would tell the crew. Keep a suggested task with its estimate, return to your comparison, or skip the meeting. Hear prices again on demand.
-
-In Chapter 2, check the proposal your director sent forward or start with the supplied satellite study. Review the first-year increase and planning limit, then go to Finance & Contracts. Planning a request does not release funds. The opening card is text only. If the request exceeds the limit, choose beside the bar whether to move the extra work to year two or leave it unfunded. The budget office releases this year’s testing funds separately. In 2.1 and 2.3, after the first speaker finishes, press 1 to open your draft or 2 to ask the next specialist a question. Opening the draft does not submit it or book the crew. For an optional briefing, open the Program Board and choose Call a meeting. Each Chapter 2 invitation shows who will speak and which questions they can help with. Choose Resume my work to continue a task you started or Replay opening to hear or read the discussion again. On the OV-1 map, trace how a missile position report reaches the crew. Look at what could stop delivery and who can restart it. Try different checks in the evidence plan. Drafting spends nothing and reserves no time. On Explain, choose the assumption behind your risk rating. Open **Review my pins** to see the records you pinned for likelihood and consequence beside your answer. Use Sources to change a pin. Decide whether you can plan with your estimate or a missing fact could change it. Choose when to check again. When preparing your leadership briefing, consult the team or go straight to Assemble brief. You recommend the next step. The Portfolio Acquisition Executive decides.
-
-**Online saves and private feedback are available again.** Some older codes remain unavailable. If an older code fails, keep the original browser profile and choose Continue on the title screen if available. Avoid starting another run in that profile until you recover your work.
-
-**Keep your run active.** New online checkpoints can expire after 14 days without a successful online save or code lookup for that run. Playing offline does not reset the timer. This cleanup leaves your browser copy alone.
-
-The game includes distance-synchronized walking, faster NPC patrols and cached artwork. Open Menu and copy the code after the game confirms the save. Use Load with a resume code to open that exact checkpoint on another device. Newer work stays out of older codes. Choose **Retry online save** to try again immediately. No player account is needed. GitHub Pages hosts the game. A private service stores your checkpoints. Keep your codes private because anyone with a code can load that checkpoint. Some revised dialogue remains text-only while narration rework is pending.
+**Feedback:** use the Feedback button on any screen. Please leave out names and anything private.
