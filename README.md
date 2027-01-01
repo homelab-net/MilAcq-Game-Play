@@ -4,7 +4,7 @@
 
 MilAcq is a training game for new Space Force officers taking a first Government acquisitions course. You lead a small team that buys, tests and launches a missile warning satellite. The people, prices and dates are made up.
 
-**What's here:** Chapter 0, a short trial week at school, and Chapters 1 to 3. This repository only holds the page and the workflow that publishes it.
+**What's here:** Chapter 0, a short trial week at school, and Chapters 1 to 5 for student playtesting. Please treat grades as provisional. Keep a copy of your save code. This repository only holds the page and the workflow that publishes it.
 
 **Playing:** a mouse or a keyboard works. Walk with the arrow keys or WASD, or click where you want to go. It's made for a desktop or laptop screen of at least 1024 by 640.
 
