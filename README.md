@@ -10,6 +10,8 @@ MilAcq is a training game for new Space Force officers taking a first Government
 
 **Saving:** the game saves in your browser. For another computer, open the menu and copy your code after the game says it saved online. Use Load to open it there. Keep the code private, because anyone who has it can load that save. Online saves can expire after 14 days without use. Your browser's copy stays.
 
+**Films:** three short films play at the start, after graduation and after Chapter 1. Skip, mute or pause them at any time.
+
 **Sound:** some lines have recordings and the rest are text. You can play the whole game with sound off.
 
 **Feedback:** use the Feedback button on any screen. Please leave out names and anything private.
